@@ -728,3 +728,8 @@ html,body{overflow-x:clip}
 .match figcaption{margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
 .space-player{margin-top:clamp(20px,3vh,32px);border-radius:10px;overflow:hidden}
 @media (max-width:620px){.match{grid-template-columns:1fr}}
+
+.hero-laurels{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.4vw,18px);margin-top:clamp(18px,2.4vh,28px)}
+.hero-laurels img{height:clamp(44px,4.4vw,62px);width:auto;display:block;opacity:.92;transition:opacity .3s}
+.hero-laurels:hover img{opacity:1}
+@media (max-width:620px){.hero-laurels{gap:10px}.hero-laurels img{height:40px}}

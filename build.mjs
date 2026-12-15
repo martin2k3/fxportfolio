@@ -720,8 +720,9 @@ ${nav(d, 'work', page)}
     <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>Ramen for Two</span></p>
     <h1 class="p-title" data-split>Ramen for Two</h1>
     <div class="p-sub">
-      <p class="lede rv">${t('Un corto de animación estilizado sobre una pareja, una cocina y un fuego que se come la escena. Fue mi proyecto de final de carrera, y yo me encargué de los efectos.',
+      <div><p class="lede rv">${t('Un corto de animación estilizado sobre una pareja, una cocina y un fuego que se come la escena. Fue mi proyecto de final de carrera, y yo me encargué de los efectos.',
         'A stylized animated short about a couple, a kitchen and a fire that takes over the scene. It was my graduation project, and I was in charge of the effects.')}</p>
+      <a class="hero-laurels rv" href="#aw-title" aria-label="${t('Ver premios y festivales', 'See awards and festivals')}">${['goya|' + t('goya', 'goya-en'), 'mundos|mundos', 'barciff|barciff', 'kursaal|kursaal', 'forque|forque'].map(x => `<img src="${a}img/laurels/${x.split('|')[1]}.webp" alt="" loading="eager">`).join('')}</a></div>
       <div class="rv rv-d1">${specsBlock([[t('Contexto', 'Context'), t('Proyecto final de grado · La Salle URL · Brooder Lab', 'Graduation film · La Salle URL · Brooder Lab')], [t('Año', 'Year'), '2024 – 2025'], [t('Mi papel', 'My role'), 'Lead FX Artist'], ['Software', 'Houdini · Maya · Nuke']])}</div>
     </div>
   </div>
