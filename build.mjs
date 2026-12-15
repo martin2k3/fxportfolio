@@ -205,9 +205,12 @@ function projects() {
             ['brainrot-menu', t('Menú retro', 'Retro menu'), t('La interfaz, diseñada en Photoshop como un ordenador antiguo y animada en After Effects.', 'The interface, designed in Photoshop like an old computer and animated in After Effects.'), '2048/858'],
             ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('El escáner del encendido sale del Visible Human Project: cortes muy finos de una cabeza real que, puestos uno detrás de otro, recorren su interior. De izquierda a derecha: las imágenes originales, el mismo vídeo sin fondo y cortado para que acabe en la cabeza, y el resultado con mi efecto ASCII.', 'The boot scan comes from the Visible Human Project: very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed and cut to end at the head, and the result with my ASCII effect.'), '2048/858', 'wide'],
           ] },
-          { h: t('El cerebro dentro de la tele', 'The brain inside the TV'), items: [
-            ['brainrot-bobross', 'Bob Ross', t('Metí al personaje en lo que ve: en este vídeo de Bob Ross, el cuadro que pinta es el propio cerebro.', 'I put the character inside what it watches: in this Bob Ross video, the painting he’s working on is the brain itself.'), '2048/858', 'side'],
-            ['brainrot-familyguy', t('Padre de Familia', 'Family Guy'), t('Una escena de Padre de Familia con el cerebro sentado a la mesa, integrado y animado en After Effects. Para los dos partí de una imagen generada con IA, que retoqué en Photoshop. El cerebro también aparece en las portadas que le recomienda la tele.', 'A Family Guy scene with the brain sitting at the table, integrated and animated in After Effects. For both I started from an AI-generated image, which I fixed in Photoshop. The brain also shows up in the thumbnails the TV recommends.'), '3/2', 'side'],
+          { h: t('El cerebro dentro de la tele', 'The brain inside the TV'),
+            note: t('Para que el personaje se viera a sí mismo en lo que consume, lo metí dentro de dos vídeos: en uno de Bob Ross, el cuadro que pinta es el cerebro, y en un clip de Padre de Familia está sentado a la mesa. Partí de una imagen generada con IA, la retoqué en Photoshop y la integré y animé en After Effects. Estos vídeos son luego parte de lo que el cerebro ve en la tele, y también aparece en las portadas que le recomienda.',
+              'So the character would see itself in what it consumes, I put it inside two videos: in a Bob Ross one, the painting he’s working on is the brain, and in a Family Guy clip it’s sitting at the table. I started from an AI-generated image, fixed it in Photoshop and integrated and animated it in After Effects. These videos then become part of what the brain watches on TV, and it also shows up in the thumbnails it gets recommended.'),
+            items: [
+            ['brainrot-bobross', '', '', '16/9'],
+            ['brainrot-familyguy', '', '', '16/9'],
           ] },
           { h: t('Los estímulos', 'The stimuli'), items: [
             ['brainrot-dopamine', t('Estimulación rápida de dopamina', 'Fast dopamine stimulation'), t('Un mosaico de vídeos como los que nos llegan a todos: TikTok, videojuegos y series. Abajo, el nivel de dopamina que el personaje sube con el mando.', 'A wall of videos like the ones that reach all of us: TikTok, video games and TV shows. Below, the dopamine level the character turns up with the remote.'), '2048/858'],
@@ -619,11 +622,12 @@ ${p.tv ? `<section class="p-block" aria-labelledby="tv-title">
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="tv-title">${p.tv.title}</h2><p class="rv rv-d1 ash">${p.tv.note}</p></div>
     ${p.tv.groups.map(g => `<div class="tv-group">
-      <h3 class="tv-h rv">${g.h}</h3>
+      <h3 class="tv-h rv">${g.h}</h3>${g.note ? `
+      <p class="tv-note rv">${g.note}</p>` : ''}
       <div class="clips">
         ${g.items.map(([f, h, tx, ar, cls], i) => `<div class="clip${cls ? ' ' + cls : ''} rv${i % 2 ? ' rv-d1' : ''}">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/${f}.mp4" data-poster="${a}img/${f}.jpg" style="--ar:${ar}"></div>
-          ${cls === 'side' ? `<div><h3>${h}</h3><p>${tx}</p></div>` : `<h3>${h}</h3><p>${tx}</p>`}
+          ${!h ? '' : cls === 'side' ? `<div><h3>${h}</h3><p>${tx}</p></div>` : `<h3>${h}</h3><p>${tx}</p>`}
         </div>`).join('\n        ')}
       </div>
     </div>`).join('\n    ')}

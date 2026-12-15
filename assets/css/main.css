@@ -535,3 +535,4 @@ html,body{overflow-x:clip}
 .gal-steps span{display:block;font-size:11px;color:var(--ember);margin-top:10px;letter-spacing:.08em}
 .gal-steps p{margin-top:4px;font-size:13px}
 @media (max-width:860px){.gal{grid-template-columns:1fr}.gal-steps{grid-template-columns:repeat(2,1fr)}}
+.tv-note{color:var(--ash);font-size:15px;max-width:68ch;margin:-4px 0 20px}
