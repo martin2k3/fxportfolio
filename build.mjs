@@ -9,7 +9,7 @@ const SITE = {
   youtube: 'https://www.youtube.com/watch?v=erKNSIRIPvA',
   // Dominio propio (sin barra final). Vacío = se sirve en martin2k3.github.io/fxportfolio.
   // Al ponerlo, el build escribe CNAME, sitemap.xml y las URL absolutas para compartir.
-  url: '',
+  url: 'https://martincidvfx.com',
 };
 
 let L = 'es';

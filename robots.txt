@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://martincidvfx.com/sitemap.xml
