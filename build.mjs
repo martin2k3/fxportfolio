@@ -738,8 +738,8 @@ ${nav(d, 'work', page)}
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="role-title">${t('Mi papel', 'My role')}</h2><p class="kicker rv rv-d1">Lead FX Artist</p></div>
     <div class="prose">
-      <p class="rv">${t('Era nuestro proyecto de final de carrera. Como <strong>Lead FX Artist</strong> desarrollé el look de los efectos, monté el pipeline de FX, revisé los planos del equipo e <strong>hice yo la mayoría</strong>.',
-        'It was our graduation film. As <strong>Lead FX Artist</strong> I developed the look of the effects, set up the FX pipeline, reviewed the team’s shots and <strong>delivered most of them myself</strong>.')}</p>
+      <p class="rv">${t('Era nuestro proyecto de final de carrera. Como <strong>Lead FX Artist</strong> organicé el departamento: repartí y revisé planos y monté un pipeline para que todos trabajáramos igual. Hice el I+D del look de los efectos y de cómo hacerlos, y <strong>la mayoría de los planos los hice yo</strong>.',
+        'It was our graduation film. As <strong>Lead FX Artist</strong> I ran the department: I assigned and reviewed shots and set up a pipeline so everyone worked the same way. I did the R&amp;D on the look of the effects and how to build them, and <strong>made most of the shots myself</strong>.')}</p>
       <ul class="did">
         <li class="rv"><span class="t">Pyro</span><p>${t('Fuego estilizado, llamas de gas, velas y vapor.', 'Stylized fire, gas flames, candles and steam.')}</p></li>
         <li class="rv"><span class="t">Flip</span><p>${t('Espuma y agua que se desborda en la olla.', 'Foam and water boiling over in the pot.')}</p></li>
