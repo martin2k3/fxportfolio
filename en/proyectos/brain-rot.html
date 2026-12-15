@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../../en/proyectos/brain-rot.html">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=mxophilf">
+<link rel="stylesheet" href="../../assets/css/main.css?v=mxoplwdz">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,7 @@
       <p class="rv">I made it to experiment with Houdini tools I hadn’t used yet, above all <strong>Vellum</strong>, its softbody simulation system. That’s why the main character is a jelly-like brain.</p>
       <p class="rv">The character and the set are mine. I sculpted the brain in <strong>ZBrush</strong> and retopologized it in <strong>Maya</strong>. Its home, the inside of a head with a tunnel, a couch and a flesh TV, I modeled in Maya. I textured everything in <strong>Substance Painter</strong> and rendered it in <strong>Maya with Arnold</strong>.</p>
       <p class="rv">For the simulations I set up one Houdini scene per shot. I brought in what I needed from Maya, simplified the geometry so it would simulate well and, once done, transferred the original geometry and its UVs onto the simulated version to take it back to Maya for rendering.</p>
-      <p class="rv"><strong>The legs.</strong> Instead of building a rig and animating it by hand, I adapted a CGWiki procedural setup to my scene. I draw a <strong>path</strong> for the brain to walk along and project it onto the floor so it picks up the steps and bumps. With <strong>VEX</strong>, the system turns that moving point into hair-like lines that step on the ground. Then I turn them into geometry and give them a <strong>Vellum</strong> pass so they’re soft too. Once it works, a new version of the legs is just a matter of changing the path and how fast it’s walked.</p>
+      <p class="rv"><strong>The legs.</strong> Instead of building a rig and animating it by hand, I adapted a CGWiki procedural setup to my scene. I draw a <strong>path</strong> for the brain to walk along, the system extends it so there’s one per leg, and projects them onto the floor so they follow the steps and bumps. With <strong>VEX</strong>, the system turns that moving point into hair-like lines that step on the ground. Then I turn them into geometry and give them a <strong>Vellum</strong> pass so they’re soft too. Once it works, a new version of the legs is just a matter of changing the path and how fast it’s walked.</p>
       <p class="rv"><strong>The brain.</strong> It has no animation of its own: I place it on the legs on the first frame and glue its base to them with an <strong>attach constraint</strong>. When simulated, the legs drag it through the scene while it wobbles like jelly. Then I use it as a collider for the membrane at the entrance, a Vellum cloth with pre-cut lines that tear open once the brain pushes hard enough.</p>
       <p class="rv"><strong>Melting.</strong> This was the biggest challenge. By default, Vellum takes the properties from the first frame and keeps them for the whole simulation, so I couldn’t soften the brain at the end. I went inside the solver and changed it so the <strong>stiffness</strong> depended on a constraint I could animate with keyframes, what’s known as <strong>dynamic constraints</strong>. That let me control how elastic or soft the brain was in each shot, and in the last one I dropped the stiffness so it deflated and collapsed into the couch.</p>
       <p class="rv">Everything on the TV screen is mine too, and it’s also what lights the room. I show it further down. I did the final edit and sound design in Premiere.</p>
@@ -104,14 +104,14 @@
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="gal-title">From model to leg system</h2></div>
     <div class="gal">
-      <figure class="gal-model rv"><img src="../../img/brainrot-model.jpg?v=mxophilf" alt="The brain, sculpted in ZBrush and textured in Substance Painter." loading="lazy" width="800" height="544"><figcaption>The brain, sculpted in ZBrush and textured in Substance Painter.</figcaption></figure>
+      <figure class="gal-model rv"><img src="../../img/brainrot-model.jpg?v=mxoplwdz" alt="The brain, sculpted in ZBrush and textured in Substance Painter." loading="lazy" width="800" height="544"><figcaption>The brain, sculpted in ZBrush and textured in Substance Painter.</figcaption></figure>
       <ol class="gal-steps">
-        <li class="rv"><img src="../../img/brainrot-legs-1.jpg?v=mxophilf" alt="The set, brought in from Maya." loading="lazy"><span class="mono">01</span><p>The set, brought in from Maya.</p></li>
-        <li class="rv rv-d1"><img src="../../img/brainrot-legs-2.jpg?v=mxophilf" alt="The path it walks along." loading="lazy"><span class="mono">02</span><p>The path it walks along.</p></li>
-        <li class="rv"><img src="../../img/brainrot-legs-3.jpg?v=mxophilf" alt="The legs the system generates." loading="lazy"><span class="mono">03</span><p>The legs the system generates.</p></li>
-        <li class="rv rv-d1"><img src="../../img/brainrot-legs-4.jpg?v=mxophilf" alt="The steps projected onto the floor." loading="lazy"><span class="mono">04</span><p>The steps projected onto the floor.</p></li>
-        <li class="rv"><img src="../../img/brainrot-legs-5.jpg?v=mxophilf" alt="They adapt to the steps." loading="lazy"><span class="mono">05</span><p>They adapt to the steps.</p></li>
-        <li class="rv rv-d1"><img src="../../img/brainrot-legs-6.jpg?v=mxophilf" alt="The final tentacle geometry." loading="lazy"><span class="mono">06</span><p>The final tentacle geometry.</p></li>
+        <li class="rv"><img src="../../img/brainrot-legs-1.jpg?v=mxoplwdz" alt="The set, brought in from Maya." loading="lazy"><span class="mono">01</span><p>The set, brought in from Maya.</p></li>
+        <li class="rv rv-d1"><img src="../../img/brainrot-legs-2.jpg?v=mxoplwdz" alt="The path it walks along." loading="lazy"><span class="mono">02</span><p>The path it walks along.</p></li>
+        <li class="rv"><img src="../../img/brainrot-legs-3.jpg?v=mxoplwdz" alt="The legs the system generates." loading="lazy"><span class="mono">03</span><p>The legs the system generates.</p></li>
+        <li class="rv rv-d1"><img src="../../img/brainrot-legs-4.jpg?v=mxoplwdz" alt="The path is extended to every leg: one per leg." loading="lazy"><span class="mono">04</span><p>The path is extended to every leg: one per leg.</p></li>
+        <li class="rv"><img src="../../img/brainrot-legs-5.jpg?v=mxoplwdz" alt="Projected onto the floor, they follow the steps and any bumps." loading="lazy"><span class="mono">05</span><p>Projected onto the floor, they follow the steps and any bumps.</p></li>
+        <li class="rv rv-d1"><img src="../../img/brainrot-legs-6.jpg?v=mxoplwdz" alt="The final tentacle geometry." loading="lazy"><span class="mono">06</span><p>The final tentacle geometry.</p></li>
       </ol>
     </div>
   </div>
@@ -223,6 +223,6 @@
   </div>
 </section>
 </main>
-<script src="../../assets/js/main.js?v=mxophilf" defer></script>
+<script src="../../assets/js/main.js?v=mxoplwdz" defer></script>
 </body>
 </html>
