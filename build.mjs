@@ -220,7 +220,7 @@ const ramenCard = () => ({
 });
 const zorboCard = () => ({
   slug: 'zorbos-repairs', key: 'zorbo', title: 'Zorbo’s Repairs', year: '2026',
-  what: t('Videojuego cooperativo en desarrollo. Diseño, arte y programación', 'Co-op video game in development. Design, art and programming'),
+  what: t('Juego indie cooperativo, en desarrollo', 'Indie co-op game, in development'),
   tags: 'Game design · Godot · Maya',
 });
 const nodalCard = () => ({
@@ -355,7 +355,7 @@ const shotModal = () => `<div class="modal" id="shot-modal" aria-hidden="true" r
   <div class="modal-box">
     <button class="modal-close" data-close>${t('Cerrar', 'Close')} <i>✕</i></button>
     <video class="shot-video" controls playsinline loop preload="none"></video>
-    <div class="shot-info"><p class="shot-title"></p><p class="shot-desc"><span class="mono">${t('Lo que hice', 'What I did')}</span> <span class="d"></span></p></div>
+    <div class="shot-info"><p class="shot-title"></p><p class="shot-desc"><span class="d"></span></p></div>
   </div>
 </div>`;
 
@@ -744,7 +744,7 @@ ${nav(d, 'work', page)}
         <li class="rv"><span class="t">Flip</span><p>${t('Espuma y agua que se desborda en la olla.', 'Foam and water boiling over in the pot.')}</p></li>
         <li class="rv"><span class="t">Vellum</span><p>${t('Los fideos del ramen, como softbody.', 'The ramen noodles, as softbody.')}</p></li>
         <li class="rv"><span class="t">POP</span><p>${t('Burbujas bajo el agua.', 'Underwater bubbles.')}</p></li>
-        <li class="rv"><span class="t">${t('Más', 'Also')}</span><p>${t('Modelado y texturas de la cocina de gas, comp y edición.', 'Modeling and texturing of the gas stove, comp and editing.')}</p></li>
+        <li class="rv"><span class="t">${t('Más', 'Also')}</span><p>${t('Modelado y texturas del horno, comp y edición.', 'Modeling and texturing of the oven, comp and editing.')}</p></li>
       </ul>
     </div>
   </div>
@@ -776,24 +776,6 @@ ${nav(d, 'work', page)}
       <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/process/ramen-fire-lookdev.mp4" data-poster="${a}media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
       <span class="cmp-tag l">${t('Comp acuarela', 'Watercolor comp')}</span><span class="cmp-tag r">${t('Render de Maya', 'Maya render')}</span>
     </figure>
-    <details class="more rv">
-      <summary><span>${t('Ver el proceso', 'See the process')}</span><i aria-hidden="true">+</i></summary>
-      <div class="more-body">
-        <figure><div class="more-pair"><img src="${a}img/ramen-fire/p11_1.jpg" alt="${t('El mismo fuego con comp de acuarela y sin comp', 'The same fire with watercolor comp and without comp')}" loading="lazy"><img src="${a}img/ramen-fire/p11_2.jpg" alt="${t('El fuego con la comp realista', 'The fire with the realistic comp')}" loading="lazy"></div>
-          <figcaption>${t('Una misma simulación y tres acabados: comp acuarela, sin comp y comp realista.', 'One simulation, three finishes: watercolor comp, no comp and realistic comp.')}</figcaption></figure>
-        <figure><img src="${a}img/ramen-fire/p16_1.jpg" alt="${t('Red de nodos de Houdini con una salida por plano', 'Houdini node network with one output per shot')}" loading="lazy">
-          <figcaption>${t('En Houdini, una salida por plano con sus capas de render, para que todos los planos compartan el mismo setup.', 'In Houdini, one output per shot with its render layers, so every shot shares the same setup.')}</figcaption></figure>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section class="p-block" aria-labelledby="props-title">
-  <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="props-title">${t('La cocina de gas', 'The gas stove')}</h2><p class="rv rv-d1 ash">${t('Un asset de principio a fin: modelado, topología, UVs y texturas.', 'One asset from start to finish: modeling, topology, UVs and textures.')}</p></div>
-    <ul class="props">
-      ${[['modelo', t('Modelado', 'Modeling')], ['topologia', t('Topología', 'Topology')], ['uvs', 'UVs'], ['texturas', t('Texturas', 'Textures')]].map(([f, c], i) => `<li class="rv${i ? ' rv-d' + Math.min(i, 3) : ''}"><img src="${a}img/ramen-stove/${f}.jpg" alt="${t('Cocina de gas', 'Gas stove')}: ${c}" loading="lazy"><span>${c}</span></li>`).join('\n      ')}
-    </ul>
   </div>
 </section>
 
@@ -822,11 +804,6 @@ ${scripts(d)}`;
 function zorboPage() {
   const d = L === 'es' ? 1 : 2, a = A(d);
   const page = 'proyectos/zorbos-repairs.html';
-  const loops = [
-    ['tower', t('La torre', 'The tower'), t('Dos aliens, uno encima del otro y una gabardina: así pasan por humanos.', 'Two aliens, one on top of the other, and a trench coat: that’s how they pass as human.')],
-    ['gun', t('La pistola antigravedad', 'The anti-gravity gun'), t('Las piezas grandes pesan. Entre varios se mueven mejor.', 'Big parts are heavy. They move better with a few of you.')],
-    ['road', t('La carretera', 'The road'), t('Cuanto más cargas, más lento vas. Y los coches no frenan.', 'The more you carry, the slower you go. And cars don’t brake.')],
-  ];
   return `${head({ depth: d, page, og: 'zorbo', title: t('Zorbo’s Repairs · Martín Cid', 'Zorbo’s Repairs · Martín Cid'),
     desc: t('Zorbo’s Repairs, videojuego cooperativo en desarrollo de Martín Cid: diseño de juego, modelado, rig, animación y teaser.', 'Zorbo’s Repairs, a co-op video game in development by Martín Cid: game design, modeling, rigging, animation and teaser.') })}
 <body>
@@ -837,8 +814,8 @@ ${nav(d, 'work', page)}
     <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>Zorbo’s Repairs</span></p>
     <h1 class="p-title" data-split>Zorbo’s Repairs</h1>
     <div class="p-sub">
-      <p class="lede rv">${t('Un juego cooperativo de aliens torpes que reparan naves estrelladas en la Tierra, disfrazados de humanos. Lo estoy desarrollando yo: el diseño, el arte y el juego.',
-        'A co-op game about clumsy aliens who repair crashed ships on Earth, disguised as humans. I’m developing it myself: the design, the art and the game.')}</p>
+      <p class="lede rv">${t('Un juego indie cooperativo de aliens torpes que reparan naves estrelladas en la Tierra, disfrazados de humanos.',
+        'An indie co-op game about clumsy aliens who repair crashed ships on Earth, disguised as humans.')}</p>
       <div class="rv rv-d1">${specsBlock([[t('Tipo', 'Type'), t('Videojuego · proyecto personal', 'Video game · personal project')], [t('Estado', 'Status'), t('En desarrollo', 'In development')], [t('Jugadores', 'Players'), t('1 a 6, cooperativo', '1 to 6, co-op')], ['Software', 'Godot · Maya · ZBrush · Substance · Premiere']])}</div>
     </div>
   </div>
@@ -847,7 +824,7 @@ ${nav(d, 'work', page)}
 <section class="p-main" aria-label="Teaser">
   <div class="wrap">
     <div class="player rv" data-player data-mode="preview" data-label="${t('Ver teaser', 'Watch teaser')}" data-src="${a}media/zorbo/teaser.mp4" data-src-sm="${a}media/zorbo/teaser-sm.mp4" data-poster="${a}img/zorbo-teaser.jpg" style="aspect-ratio:16/9"></div>
-    <div class="caption mono"><span>Teaser · 0:47</span><span>${t('Capturado dentro del juego', 'Captured in-game')}</span></div>
+    <div class="caption mono"><span>Teaser · 0:47</span><span>${t('Un vistazo al juego en desarrollo, no la versión final', 'A look at the game in development, not the final version')}</span></div>
   </div>
 </section>
 
@@ -865,15 +842,6 @@ ${nav(d, 'work', page)}
         <li class="rv"><span class="t">Teaser</span><p>${t('Grabación en el juego, montaje y sonido.', 'In-game capture, editing and sound.')}</p></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<section class="p-block" aria-labelledby="play-title">
-  <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="play-title">${t('Cómo se juega', 'How it plays')}</h2></div>
-    <ul class="loops">
-      ${loops.map(([f, h, tx], i) => `<li class="rv${i ? ' rv-d' + i : ''}"><div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/zorbo/${f}.mp4" data-poster="${a}img/zorbo/${f}.jpg" style="aspect-ratio:16/9"></div><h3>${h}</h3><p>${tx}</p></li>`).join('\n      ')}
-    </ul>
   </div>
 </section>
 
