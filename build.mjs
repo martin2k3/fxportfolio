@@ -388,7 +388,7 @@ ${nav(d, '', 'index.html')}
 
 <section class="hero" aria-label="${t('Presentación', 'Intro')}">
   <div class="hero-media" aria-hidden="true">
-    <video src="${a}media/hero-loop.mp4" poster="${a}img/hero.jpg" autoplay muted loop playsinline></video>
+    <video poster="${a}img/hero.jpg" autoplay muted loop playsinline><source src="${a}media/hero-loop-sm.mp4" type="video/mp4" media="(max-width: 800px)"><source src="${a}media/hero-loop.mp4" type="video/mp4"></video>
   </div>
   <div class="hero-inner">
     <div class="hero-meta">
