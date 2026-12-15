@@ -657,3 +657,37 @@ html,body{overflow-x:clip}
 .st-paper img{object-fit:contain;padding:6%}
 .steps figcaption{margin-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ash)}
 @media (min-width:701px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}}
+/* NODAL: la marca */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:700;src:url(../fonts/space-grotesk-latin-700.woff2) format('woff2');}
+@font-face{font-family:'Geist Mono';font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/geist-mono-latin-500.woff2) format('woff2');}
+.brand-board{margin-top:clamp(28px,4vh,44px);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.brand-board>div{background:#F4F4F2;color:#000;border-radius:10px;padding:clamp(20px,2.4vw,34px);min-height:220px}
+.bn-n line{stroke:currentColor;stroke-width:5}.bn-n circle{fill:currentColor}
+.bb-logo{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px)}
+.bb-logo>svg{width:clamp(64px,7vw,96px);height:auto;flex:none}
+.bb-word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5vw,72px);line-height:.9;letter-spacing:-.01em;margin:0}
+.bb-tag{font-family:'Geist Mono',monospace;font-weight:500;font-size:clamp(12px,1.1vw,15px);margin:.6em 0 0;letter-spacing:.02em}
+.brand-board .bb-colors{padding:0;display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.bb-sw{display:flex;justify-content:space-between;align-items:flex-end;padding:16px 18px;font-family:'Geist Mono',monospace;font-size:12px}
+.bb-bone{background:#F4F4F2;color:#000}.bb-ink{background:#000;color:#F4F4F2;border:1px solid #000}
+.bb-type{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center}
+.bb-aa{margin:0;font-size:clamp(44px,4.6vw,68px);line-height:1}
+.bb-grotesk{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.bb-mono{font-family:'Geist Mono',monospace;font-weight:500}
+.bb-meta{font-family:'Geist Mono',monospace;font-size:11px;line-height:1.45;margin:10px 0 0;opacity:.65}
+.brand-idea{margin-top:clamp(12px,1.4vw,20px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,48px);align-items:center;background:#F4F4F2;color:#000;border-radius:10px;padding:clamp(20px,2.6vw,40px)}
+.bi-graph{width:100%;height:auto;display:block}
+.bi-wire{fill:none;stroke:#000;stroke-width:1.5;stroke-dasharray:4 6;animation:biFlow 1.6s linear infinite}
+@keyframes biFlow{to{stroke-dashoffset:-20}}
+.bi-node rect{fill:#F4F4F2;stroke:#000;stroke-width:1.5}
+.bi-node text{font-family:'Geist Mono',monospace;font-weight:500;font-size:17px;letter-spacing:.08em;text-anchor:middle;fill:#000}
+.bi-hub{fill:#F4F4F2;stroke:#000;stroke-width:1.5}
+.bi-graph .bn-n{color:#000}
+.bi-def{font-family:'Geist Mono',monospace;font-size:13px;line-height:1.55;margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid rgba(0,0,0,.15)}
+.brand-idea .did li{border-color:rgba(0,0,0,.15)}
+.brand-idea .did .t{color:#000;opacity:.55}
+.brand-idea .did p{color:#000}
+@media (prefers-reduced-motion:reduce){.bi-wire{animation:none}}
+@media (max-width:900px){.brand-board{grid-template-columns:1fr 1fr}.bb-logo{grid-column:1/-1}.brand-idea{grid-template-columns:1fr}}
+@media (max-width:620px){.brand-board{grid-template-columns:1fr}.brand-board>div{min-height:0}.brand-board .bb-colors{min-height:150px}}
+.brand-idea .did p{font-family:'Geist Mono',monospace;font-weight:500;font-size:13px;line-height:1.55}

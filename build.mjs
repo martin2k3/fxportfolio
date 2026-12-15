@@ -899,6 +899,49 @@ ${nav(d, 'work', page)}
   </div>
 </section>
 
+<section class="p-block" aria-labelledby="brand-title">
+  <div class="wrap p-block-grid">
+    <div><h2 class="rv" id="brand-title">${t('La marca', 'The brand')}</h2><p class="kicker rv rv-d1">${t('Dos colores y una idea', 'Two colors and one idea')}</p></div>
+    <div class="prose"><p class="rv">${t('Una imagen moderna pero seria: minimalista, monocroma y con una sola idea detrás, el nodo.', 'A modern but serious image: minimal, monochrome and built on a single idea, the node.')}</p></div>
+  </div>
+  <div class="wrap">
+    <div class="brand-board rv">
+      <div class="bb-logo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g class="bn-n"><line x1="21.5" y1="21.5" x2="21.5" y2="78.5"/><line x1="78.5" y1="21.5" x2="78.5" y2="78.5"/><line x1="21.5" y1="21.5" x2="78.5" y2="78.5"/><circle cx="21.5" cy="21.5" r="21.5"/><circle cx="78.5" cy="21.5" r="21.5"/><circle cx="21.5" cy="78.5" r="21.5"/><circle cx="78.5" cy="78.5" r="21.5"/></g></svg>
+        <div><p class="bb-word">NODAL</p><p class="bb-tag">Intelligence applied.</p></div>
+      </div>
+      <div class="bb-colors">
+        <div class="bb-sw bb-bone"><span>#F4F4F2</span><span>${t('Fondo', 'Background')}</span></div>
+        <div class="bb-sw bb-ink"><span>#000000</span><span>${t('Tinta', 'Ink')}</span></div>
+      </div>
+      <div class="bb-type">
+        <div><p class="bb-aa bb-grotesk">AA</p><p class="bb-meta">Space Grotesk Bold<br>${t('Títulos, siempre en mayúsculas', 'Titles, always uppercase')}</p></div>
+        <div><p class="bb-aa bb-mono">Aa</p><p class="bb-meta">Geist Mono Medium<br>${t('Todo lo demás', 'Everything else')}</p></div>
+      </div>
+    </div>
+    <div class="brand-idea rv">
+      <svg class="bi-graph" viewBox="40 34 520 296" role="img" aria-label="${t('Diseño, tecnología e IA conectados en un nodo: la N de NODAL', 'Design, technology and AI connected in one node: the N of NODAL')}">
+        <path class="bi-wire" d="M150 96 C 150 150, 230 170, 300 170"/>
+        <path class="bi-wire" d="M450 96 C 450 150, 370 170, 300 170"/>
+        <path class="bi-wire" d="M300 270 L 300 170"/>
+        <g class="bi-node"><rect x="50" y="46" width="200" height="50" rx="25"/><text x="150" y="78">${t('DISEÑO', 'DESIGN')}</text></g>
+        <g class="bi-node"><rect x="350" y="46" width="200" height="50" rx="25"/><text x="450" y="78">${t('TECNOLOGÍA', 'TECHNOLOGY')}</text></g>
+        <g class="bi-node"><rect x="230" y="270" width="140" height="50" rx="25"/><text x="300" y="302">IA</text></g>
+        <circle class="bi-hub" cx="300" cy="170" r="52"/>
+        <svg x="270" y="140" width="60" height="60" viewBox="0 0 100 100"><g class="bn-n"><line x1="21.5" y1="21.5" x2="21.5" y2="78.5"/><line x1="78.5" y1="21.5" x2="78.5" y2="78.5"/><line x1="21.5" y1="21.5" x2="78.5" y2="78.5"/><circle cx="21.5" cy="21.5" r="21.5"/><circle cx="78.5" cy="21.5" r="21.5"/><circle cx="21.5" cy="78.5" r="21.5"/><circle cx="78.5" cy="78.5" r="21.5"/></g></svg>
+      </svg>
+      <div class="bi-text">
+        <p class="bi-def"><b>nodo</b> · ${t('del latín <i>nodus</i>, «nudo». Punto de conexión donde confluyen los elementos de un sistema.', 'from Latin <i>nodus</i>, “knot”. A point of connection where the parts of a system meet.')}</p>
+        <ul class="did">
+          <li><span class="t">${t('Equipo', 'Team')}</span><p>${t('Somos tres socios con tres oficios: diseño, desarrollo y sistemas con IA. NODAL es el punto donde se unen.', 'Three partners, three crafts: design, development and AI systems. NODAL is where they meet.')}</p></li>
+          <li><span class="t">${t('Oficio', 'Craft')}</span><p>${t('Las herramientas con las que trabajamos, de Houdini y Nuke a los flujos de IA, funcionan por nodos.', 'The tools we work with, from Houdini and Nuke to AI workflows, are node-based.')}</p></li>
+          <li><span class="t">${t('Estética', 'Look')}</span><p>${t('La N del logo son cuatro nodos y tres conexiones. En la web, las secciones orbitan alrededor de la mascota unidas por hilos.', 'The N in the logo is four nodes and three links. On the site, the sections orbit the mascot, tied to it by threads.')}</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="p-block" aria-labelledby="mascot-title">
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="mascot-title">${t('La mascota', 'The mascot')}</h2><p class="kicker rv rv-d1">${t('Del papel a la web', 'From paper to the web')}</p></div>
@@ -906,6 +949,7 @@ ${nav(d, 'work', page)}
       <p class="rv">${t('La portada la diseñé yo, y su protagonista es la mascota de la agencia. Nació de un <strong>dibujo mío</strong>: lo pasé a digital y lo animé y programé con ayuda de IA para darle personalidad.',
         'I designed the homepage, and its star is the agency mascot. It started as <strong>one of my drawings</strong>: I took it digital, then animated and coded it with AI help to give it a personality.')}</p>
       <ul class="did">
+        <li class="rv"><span class="t">${t('Menú', 'Menu')}</span><p>${t('No es solo decorativa: es el menú de la web. A su alrededor orbitan las secciones, unidas a ella por nodos, y desde la portada llevan a cualquier parte. Una forma original de moverse por la web.', 'It isn’t just decoration: it’s the site’s menu. The sections orbit around it, tied to it by nodes, and take you anywhere from the homepage. An original way to get around the site.')}</p></li>
         <li class="rv"><span class="t">${t('Sola', 'Idle')}</span><p>${t('Flota, gira las antenas y parpadea.', 'It floats, spins its antennae and blinks.')}</p></li>
         <li class="rv"><span class="t">${t('Cursor', 'Cursor')}</span><p>${t('Se sorprende cuando lo mueves y lo sigue con la mirada.', 'It gets startled when you move it and follows it with its eye.')}</p></li>
         <li class="rv"><span class="t">${t('Botón', 'Button')}</span><p>${t('Al pasar por «Contacta ya», la pupila se agranda: está atenta.', 'Hover “Contacta ya” and its pupil widens: it’s paying attention.')}</p></li>
