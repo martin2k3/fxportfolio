@@ -403,8 +403,8 @@ function indexAt(d) {
   const a = A(d), r = R(d);
   const ALL = order();
   return `${head({ depth: d, page: 'index.html', title: t('Martín Cid · FX Artist', 'Martín Cid · FX Artist'),
-    desc: t('Portfolio de Martín Cid, FX artist en Houdini: fuego, humo, agua y destrucción. Reel 2026, planos del máster de FX de Double Jump Academy y Lead FX de «Ramen for Two».',
-      'Portfolio of Martín Cid, Houdini FX artist: fire, smoke, water and destruction. 2026 reel, shots from the Double Jump Academy FX Masters and Lead FX on “Ramen for Two”.') })}
+    desc: t('Portfolio de Martín Cid, FX artist en Houdini: fuego, humo, agua y destrucción. Reel 2026, planos del máster de FX de Double Jump Academy y Lead FX Artist de «Ramen for Two».',
+      'Portfolio of Martín Cid, Houdini FX artist: fire, smoke, water and destruction. 2026 reel, shots from the Double Jump Academy FX Masters and Lead FX Artist on “Ramen for Two”.') })}
 <body>
 ${nav(d, '', 'index.html')}
 <main id="main">
@@ -457,7 +457,7 @@ ${nav(d, '', 'index.html')}
     </div>
     ${[
       [t('Planos de FX', 'FX shots'), t('Máster de FX · Double Jump Academy', 'FX Masters · Double Jump Academy'), ALL.slice(0, 4)],
-      [t('Cortometraje de animación', 'Animated short film'), t('Lead FX · Candidato a los Goya', 'Lead FX · Goya Awards candidate'), ALL.slice(4, 5)],
+      [t('Cortometraje de animación', 'Animated short film'), t('Lead FX Artist · Candidato a los Goya', 'Lead FX Artist · Goya Awards candidate'), ALL.slice(4, 5)],
       [t('Animación experimental', 'Experimental animation'), t('Proyecto personal · Houdini procedural', 'Personal project · Procedural Houdini'), ALL.slice(5, 6)],
       [t('Videojuego', 'Video game'), t('Proyecto personal · en desarrollo', 'Personal project · in development'), ALL.slice(6, 7)],
       [t('Diseño web', 'Web design'), t('Director creativo · NODAL', 'Creative director · NODAL'), ALL.slice(7, 8)],
@@ -738,8 +738,8 @@ ${nav(d, 'work', page)}
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="role-title">${t('Mi papel', 'My role')}</h2><p class="kicker rv rv-d1">Lead FX Artist</p></div>
     <div class="prose">
-      <p class="rv">${t('Era nuestro proyecto de final de carrera. Como <strong>Lead FX</strong> desarrollé el look de los efectos, monté el pipeline de FX, revisé los planos del equipo e <strong>hice yo la mayoría</strong>.',
-        'It was our graduation film. As <strong>Lead FX</strong> I developed the look of the effects, set up the FX pipeline, reviewed the team’s shots and <strong>delivered most of them myself</strong>.')}</p>
+      <p class="rv">${t('Era nuestro proyecto de final de carrera. Como <strong>Lead FX Artist</strong> desarrollé el look de los efectos, monté el pipeline de FX, revisé los planos del equipo e <strong>hice yo la mayoría</strong>.',
+        'It was our graduation film. As <strong>Lead FX Artist</strong> I developed the look of the effects, set up the FX pipeline, reviewed the team’s shots and <strong>delivered most of them myself</strong>.')}</p>
       <ul class="did">
         <li class="rv"><span class="t">Pyro</span><p>${t('Fuego estilizado, llamas de gas, velas y vapor.', 'Stylized fire, gas flames, candles and steam.')}</p></li>
         <li class="rv"><span class="t">Flip</span><p>${t('Espuma y agua que se desborda en la olla.', 'Foam and water boiling over in the pot.')}</p></li>
