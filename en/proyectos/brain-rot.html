@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brain Rot · Martín Cid, FX Artist</title>
-<meta name="description" content="A brain with eyes comes home, sits down in front of the TV and turns the dopamine up with the remote until it melts. Not a single frame is hand-animated: all the motion comes from a procedural system in Houdini. The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound. Houdini · Maya · ZBrush · Substance Painter · After Effects · Premiere.">
+<meta name="description" content="A brain with eyes comes home, sits down in front of the TV and turns the dopamine up with the remote until it melts. Not a single frame is hand-animated: all the motion comes from a procedural system in Houdini. The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound. Houdini · ZBrush · Maya · Arnold · Substance Painter · After Effects · Premiere.">
 <meta name="theme-color" content="#0b0a09">
 <meta property="og:title" content="Brain Rot · Martín Cid, FX Artist">
-<meta property="og:description" content="A brain with eyes comes home, sits down in front of the TV and turns the dopamine up with the remote until it melts. Not a single frame is hand-animated: all the motion comes from a procedural system in Houdini. The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound. Houdini · Maya · ZBrush · Substance Painter · After Effects · Premiere.">
+<meta property="og:description" content="A brain with eyes comes home, sits down in front of the TV and turns the dopamine up with the remote until it melts. Not a single frame is hand-animated: all the motion comes from a procedural system in Houdini. The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound. Houdini · ZBrush · Maya · Arnold · Substance Painter · After Effects · Premiere.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="../../img/brainrot.jpg">
@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../../en/proyectos/brain-rot.html">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=mxoorf5o">
+<link rel="stylesheet" href="../../assets/css/main.css?v=mxoosdsb">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,7 @@
     <h1 class="p-title" data-split>Brain Rot</h1>
     <div class="p-sub">
       <p class="lede rv">A brain with eyes comes home, sits down in front of the TV and turns the dopamine up with the remote until it melts. Not a single frame is hand-animated: all the motion comes from a procedural system in Houdini.</p>
-      <div class="rv rv-d1"><dl class="specs"><div><dt>Context</dt><dd>Experimental animated short · solo project</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>My role</dt><dd>The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound</dd></div><div><dt>Software</dt><dd>Houdini · Maya · ZBrush · Substance Painter · After Effects · Premiere</dd></div></dl></div>
+      <div class="rv rv-d1"><dl class="specs"><div><dt>Context</dt><dd>Experimental animated short · solo project</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>My role</dt><dd>The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound</dd></div><div><dt>Software</dt><dd>Houdini · ZBrush · Maya · Arnold · Substance Painter · After Effects · Premiere</dd></div></dl></div>
     </div>
   </div>
 </section>
@@ -78,15 +78,18 @@
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="how-title">How I made it</h2><p class="kicker rv rv-d1">Experimental animated short · solo project</p></div>
     <div class="prose">
-      <p class="rv">The character is mine from start to finish: I designed, modeled and textured it. It’s a jelly-like brain with two huge eyes that walks on tentacle legs.</p>
+      <p class="rv">The character is mine from start to finish: a jelly-like brain with two huge eyes that walks on tentacle legs. I designed it, sculpted it in <strong>ZBrush</strong>, retopologized it in <strong>Maya</strong> and textured it in <strong>Substance Painter</strong>.</p>
+      <p class="rv">So is the set: the brain’s home is the inside of a head, with a tunnel, a couch and a TV all made of flesh. I modeled it in Maya, textured it in Substance and rendered it in <strong>Maya with Arnold</strong>.</p>
       <p class="rv">So that nothing had to be hand-animated I built a <strong>procedural system in Houdini</strong>, starting from a CGWiki leg setup: I draw a <strong>path</strong> for the character to follow, generate points that walk along it with <strong>VEX</strong>, turn them into lines and simulate them with <strong>Vellum</strong> so they move like tentacles. Those lines are then turned into the leg mesh.</p>
       <p class="rv">The brain sits on top, attached to the legs and also simulated with <strong>Vellum</strong> as a softbody, so it wobbles and jiggles as it follows them. For the ending, the same simulation makes the brain <strong>melt</strong> into the couch.</p>
-      <p class="rv">Everything on the TV screen is mine too, and I show it further down.</p>
+      <p class="rv">Everything on the TV screen is mine too: I edited the interface, the menu and the dopamine videos in After Effects and put a CRT filter over them. I show it further down. I did the final edit and sound design in Premiere.</p>
       <ul class="did">
-        <li class="rv"><span class="t">Character</span><p>Design, modeling and texturing of the brain with eyes.</p></li>
+        <li class="rv"><span class="t">Character</span><p>Design, ZBrush sculpt, Maya retopology and Substance textures.</p></li>
+        <li class="rv"><span class="t">Set</span><p>Head interior and flesh TV modeled in Maya and textured in Substance.</p></li>
         <li class="rv"><span class="t">Legs</span><p>Points walking a path with VEX, turned into lines and simulated with Vellum.</p></li>
         <li class="rv"><span class="t">Body</span><p>Softbody Vellum brain that follows the legs and melts at the end.</p></li>
-        <li class="rv"><span class="t">TV</span><p>Edited videos, retro menu and ASCII animation in After Effects.</p></li>
+        <li class="rv"><span class="t">Render</span><p>Lighting and rendering in Maya with Arnold.</p></li>
+        <li class="rv"><span class="t">TV</span><p>Interface, retro menu, dopamine videos and ASCII animation in After Effects, with a CRT filter.</p></li>
         <li class="rv"><span class="t">Edit</span><p>Editing and sound design of the whole film in Premiere.</p></li>
       </ul>
     </div>
@@ -173,6 +176,6 @@
   </div>
 </section>
 </main>
-<script src="../../assets/js/main.js?v=mxoorf5o" defer></script>
+<script src="../../assets/js/main.js?v=mxoosdsb" defer></script>
 </body>
 </html>
