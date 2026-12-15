@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../en/proyectos/brain-rot.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=mxoouah6">
+<link rel="stylesheet" href="../assets/css/main.css?v=mxoowzlc">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -81,13 +81,15 @@
       <p class="rv">El personaje es mío de principio a fin: un cerebro gelatinoso con dos ojos enormes que camina sobre patas como tentáculos. Lo diseñé, lo esculpí en <strong>ZBrush</strong>, le hice la retopología en <strong>Maya</strong> y lo texturicé en <strong>Substance Painter</strong>.</p>
       <p class="rv">El escenario también: la casa del cerebro es el interior de una cabeza, con un túnel, un sofá y una tele hechos de carne. Lo modelé todo en Maya, lo texturicé en Substance y lo rendericé en <strong>Maya con Arnold</strong>.</p>
       <p class="rv">Para no animar nada a mano monté un <strong>sistema procedural en Houdini</strong>, a partir de un setup de patas de CGWiki: dibujo un <strong>path</strong> por donde tiene que ir el personaje, genero unos puntos que lo recorren con <strong>VEX</strong>, los convierto en líneas y las simulo con <strong>Vellum</strong> para que se muevan como tentáculos. Después esas líneas se convierten en el mesh de las patas.</p>
-      <p class="rv">Encima va el cerebro, pegado a las patas y simulado también con <strong>Vellum</strong> como un cuerpo blando, así que tiembla y se bambolea siguiéndolas. Para el final, la misma simulación hace que el cerebro se <strong>derrita</strong> sobre el sofá.</p>
+      <p class="rv">Encima va el cerebro, pegado a las patas y simulado también con <strong>Vellum</strong> como un cuerpo blando, así que tiembla y se bambolea siguiéndolas.</p>
+      <p class="rv">En este proyecto probé a usar <strong>constraints dinámicas</strong>: cambiar las propiedades de las constraints de Vellum frame a frame dentro de la propia simulación. Así podía ajustar lo elástico, blando o viscoso que era el cerebro en cada momento jugando con la <strong>stiffness</strong>, la <strong>bend stiffness</strong> y el <strong>damping</strong>. Para el final, a partir del frame en que se derrite bajé la stiffness para que el cerebro perdiera la forma y se <strong>chafara</strong> sobre el sofá.</p>
       <p class="rv">Todo lo que sale en la pantalla de la tele también es mío: la interfaz, el menú y los vídeos de dopamina los edité en After Effects y les puse encima un filtro de tele de tubo. Lo enseño más abajo. El montaje final y el diseño de sonido los hice en Premiere.</p>
       <ul class="did">
         <li class="rv"><span class="t">Personaje</span><p>Diseño, escultura en ZBrush, retopología en Maya y texturas en Substance.</p></li>
         <li class="rv"><span class="t">Escenario</span><p>Interior de la cabeza y tele de carne modelados en Maya y texturizados en Substance.</p></li>
         <li class="rv"><span class="t">Patas</span><p>Puntos que recorren un path con VEX, convertidos en líneas y simulados con Vellum.</p></li>
-        <li class="rv"><span class="t">Cuerpo</span><p>Cerebro blando con Vellum que sigue a las patas y se derrite al final.</p></li>
+        <li class="rv"><span class="t">Cuerpo</span><p>Cerebro blando con Vellum que sigue a las patas.</p></li>
+        <li class="rv"><span class="t">Derretirse</span><p>Constraints dinámicas: stiffness animada frame a frame para que el cerebro se chafe.</p></li>
         <li class="rv"><span class="t">Render</span><p>Iluminación y render en Maya con Arnold.</p></li>
         <li class="rv"><span class="t">Tele</span><p>Interfaz, menú retro, vídeos de dopamina y animación ASCII en After Effects, con filtro CRT.</p></li>
         <li class="rv"><span class="t">Montaje</span><p>Edición y diseño de sonido del corto completo en Premiere.</p></li>
@@ -140,7 +142,7 @@
       <div class="process-tabs" role="tablist" aria-label="Pasos del proceso">
         <button class="ptab" role="tab" aria-selected="true"><span class="n">01</span><span><b>El sistema de patas</b><small>En Houdini: el path, los puntos que lo recorren y las patas simuladas con Vellum.</small></span><span class="bar"><i></i></span></button>
         <button class="ptab" role="tab" aria-selected="false"><span class="n">02</span><span><b>Caminando</b><small>Flipbook del personaje recorriendo el túnel y entrando en la habitación.</small></span><span class="bar"><i></i></span></button>
-        <button class="ptab" role="tab" aria-selected="false"><span class="n">03</span><span><b>Derretirse</b><small>Prueba de la simulación Vellum del cerebro derritiéndose en el sofá.</small></span><span class="bar"><i></i></span></button>
+        <button class="ptab" role="tab" aria-selected="false"><span class="n">03</span><span><b>Derretirse</b><small>Prueba de la simulación Vellum: la stiffness baja durante la simulación y el cerebro se chafa en el sofá.</small></span><span class="bar"><i></i></span></button>
       </div>
       <div class="process-stage">
         <video src="../media/process/brainrot-legs.mp4" poster="../media/process/brainrot-legs.jpg" muted playsinline preload="metadata" aria-label="El sistema de patas"></video>
@@ -181,6 +183,6 @@
   </div>
 </section>
 </main>
-<script src="../assets/js/main.js?v=mxoouah6" defer></script>
+<script src="../assets/js/main.js?v=mxoowzlc" defer></script>
 </body>
 </html>
