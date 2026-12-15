@@ -981,10 +981,9 @@ ${nav(d, 'work', page)}
       <div class="client-media"><div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/nodal/maderauco.mp4" data-src-sm="${a}media/nodal/maderauco-sm.mp4" data-poster="${a}img/nodal/maderauco-web.jpg" style="aspect-ratio:16/9"></div></div>
       <div>
         <h3>MADERAUCO</h3>
-        <p class="ash">${t('Maderera de Talca, Chile · web aún sin publicar', 'Timber company in Talca, Chile · site not live yet')}</p>
+        <p class="ash">${t('Maderera de Talca, Chile', 'Timber company in Talca, Chile')}</p>
         <p>${t('Les hice un rebranding: logo nuevo, tipografía y colores de marca. Con esa identidad diseñé su web entera, y en la portada añadimos un tronco que gira hasta convertirse en un tablón con su nombre.',
           'I rebranded them: a new logo, typefaces and brand colors. With that identity I designed their whole website, and on the home page we added a log that spins until it turns into a plank with their name.')}</p>
-        <a class="btn" href="${web}proyectos/maderauco/" target="_blank" rel="noopener">${t('Ver en la web de NODAL', 'See it on the NODAL site')} <span class="arrow">${arrow}</span></a>
       </div>
     </article>
     <div class="mad-brand rv">
