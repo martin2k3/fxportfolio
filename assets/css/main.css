@@ -527,3 +527,16 @@ html,body{overflow-x:clip}
 .gal-steps p{margin-top:4px;font-size:13px}
 @media (max-width:860px){.gal{grid-template-columns:1fr}.gal-steps{grid-template-columns:repeat(2,1fr)}}
 .tv-note{color:var(--ash);font-size:15px;max-width:68ch;margin:-4px 0 20px}
+.work-group{margin-top:clamp(36px,6vh,64px)}
+.work-group:first-of-type{margin-top:0}
+.work-group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:14px}
+.work-group-head .n{font-family:var(--f-mono);font-size:11.5px;color:var(--ember)}
+.work-group-head h3{font-family:var(--f-mono);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--bone)}
+.work-group-head .sub{font-family:var(--f-mono);font-size:11.5px;color:var(--ash);text-transform:uppercase;letter-spacing:.04em;margin-left:auto}
+@media (max-width:620px){.work-group-head .sub{margin-left:0;flex-basis:100%}}
+.skills-grid{grid-template-columns:repeat(4,1fr)}
+.spot{min-height:230px}
+.spot .k{display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.spot h3{font-size:clamp(28px,2.6vw,40px)}
+@media (max-width:1100px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.skills-grid{grid-template-columns:1fr}}
