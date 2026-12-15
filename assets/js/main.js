@@ -296,20 +296,88 @@ $$('[data-player]').forEach(buildPlayer);
   addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
 })();
 
-/* Mascota de NODAL: la pupila sigue el cursor dentro de su recuadro */
+/* Mascota de NODAL: el mismo comportamiento que en nodalagency.es.
+   Sola flota, gira las antenas, mira alrededor y parpadea. Al mover el cursor (o tocar)
+   se sorprende: termina el giro, se posa y la pupila lo sigue. Tras un rato quieto vuelve
+   al modo automático. Al pasar por «Visitar la web» la pupila se agranda.
+   El bucle solo corre cuando la mascota está en pantalla y la pestaña visible. */
 (function mascot() {
   const box = $('[data-mascot]'); if (!box) return;
-  const pupil = $('.mp-pupil', box), svg = $('svg', box);
-  let tx = 185, ty = 180, x = 185, y = 180;
-  const rest = () => { tx = 185; ty = 180; };
-  box.addEventListener('pointermove', e => {
-    const r = svg.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width * 500 - 50, py = (e.clientY - r.top) / r.height * 520 - 60;
-    const dx = px - 200, dy = py - 190, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 62;
-    tx = 200 + dx / d * k; ty = 190 + dy / d * k;
+  const svg = $('svg', box), pupila = $('.mp-pupil', box), grupo = $('.mp-group', box), antenas = $('.mp-ant', box);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tactil = matchMedia('(pointer: coarse)').matches;
+  const PERIODO_GIRO = 12000, centro = { x: 200, y: 190 }, reposo = { x: 185, y: 180 }, maxDist = 62;
+  const INACTIVO_MS = tactil ? 5000 : 3200, RADIO = 24, gradosPorMs = 360 / PERIODO_GIRO;
+  let modo = 'auto', temporizador = null, t = Math.random() * 10;
+  const meta = { ...reposo }, actual = { ...reposo };
+  let giro = 0, giroMeta = 0, asentando = false, ultimo = null, flote = 0, parpadeo = 0;
+  let proximoParpadeo = performance.now() + 2200 + Math.random() * 2600;
+  let atentaMeta = 0, atenta = 1;
+  $$('.visit .btn').forEach(b => {
+    b.addEventListener('pointerenter', () => { atentaMeta = 1; });
+    b.addEventListener('pointerleave', () => { atentaMeta = 0; });
+    b.addEventListener('focus', () => { atentaMeta = 1; });
+    b.addEventListener('blur', () => { atentaMeta = 0; });
   });
-  box.addEventListener('pointerleave', rest);
-  (function loop() { x += (tx - x) * .15; y += (ty - y) * .15; pupil.setAttribute('cx', x.toFixed(1)); pupil.setAttribute('cy', y.toFixed(1)); requestAnimationFrame(loop); })();
+  const armarInactivo = () => { clearTimeout(temporizador); temporizador = setTimeout(() => cambiarModo('auto'), INACTIVO_MS); };
+  function cambiarModo(sig) {
+    if (modo === sig && sig === 'auto') return;
+    modo = sig;
+    if (sig === 'cursor') { giroMeta = Math.ceil((giro - 0.001) / 360) * 360; asentando = Math.abs(giroMeta - giro) > 0.01; armarInactivo(); }
+    else { clearTimeout(temporizador); asentando = false; }
+  }
+  let caja = null;
+  const medir = () => { caja = svg.getBoundingClientRect(); };
+  function seguir(cx, cy) {
+    if (quieto || !bucle) return;
+    if (modo !== 'cursor') cambiarModo('cursor');
+    armarInactivo();
+    if (!caja) medir();
+    const px = (cx - caja.left) / caja.width * 500 - 50, py = (cy - caja.top) / caja.height * 520 - 60;
+    const dx = px - centro.x, dy = py - centro.y, dist = Math.min(Math.hypot(dx, dy), maxDist), ang = Math.atan2(dy, dx);
+    meta.x = centro.x + Math.cos(ang) * dist; meta.y = centro.y + Math.sin(ang) * dist;
+  }
+  addEventListener('pointermove', e => seguir(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointerdown', e => seguir(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchmove', e => { const k = e.touches[0]; if (k) seguir(k.clientX, k.clientY); }, { passive: true });
+  addEventListener('scroll', () => { caja = null; }, { passive: true });
+  addEventListener('resize', () => { caja = null; });
+  function fotograma(ahora) {
+    if (ultimo === null) ultimo = ahora;
+    const dt = Math.min(ahora - ultimo, 50); ultimo = ahora;
+    if (!quieto && modo === 'auto') { t += 0.012; meta.x = centro.x + Math.cos(t) * 38; meta.y = centro.y + Math.sin(t * 0.72) * 24; }
+    const sv = quieto ? 1 : 0.14;
+    actual.x += (meta.x - actual.x) * sv; actual.y += (meta.y - actual.y) * sv;
+    pupila.setAttribute('cx', actual.x.toFixed(2)); pupila.setAttribute('cy', actual.y.toFixed(2));
+    const objetivo = modo === 'cursor' && atentaMeta ? 1.4 : 1;
+    atenta = quieto ? objetivo : atenta + (objetivo - atenta) * 0.16;
+    const base = RADIO * atenta;
+    pupila.setAttribute('rx', base.toFixed(2)); pupila.setAttribute('ry', base.toFixed(2));
+    if (!quieto) {
+      if (ahora > proximoParpadeo) { parpadeo = 0.0001; proximoParpadeo = ahora + 3200 + Math.random() * 3600; }
+      if (parpadeo > 0) {
+        parpadeo += 0.16;
+        const sc = parpadeo <= 1 ? 1 - Math.sin(Math.min(parpadeo, 1) * Math.PI) * 0.92 : 1;
+        pupila.setAttribute('ry', (base * sc).toFixed(2));
+        if (parpadeo > 1.4) parpadeo = 0;
+      }
+      const flotar = Math.sin(ahora * 0.000698) * 7 + Math.sin(ahora * 0.000483 + 1.7) * 3 + Math.sin(ahora * 0.001257 + 0.4) * 1.5;
+      flote += ((modo === 'auto' ? flotar : 0) - flote) * 0.08;
+      grupo.setAttribute('transform', 'translate(0 ' + flote.toFixed(2) + ')');
+      if (modo === 'auto') giro += dt * gradosPorMs;
+      else if (asentando) { giro += (giroMeta - giro) * 0.06; if (Math.abs(giroMeta - giro) < 0.05) { giro = giroMeta % 360; asentando = false; } }
+      antenas.setAttribute('transform', 'rotate(' + giro.toFixed(2) + ' 200 190)');
+    }
+    bucle = requestAnimationFrame(fotograma);
+  }
+  let bucle = null, visible = false;
+  const puede = () => visible && !document.hidden;
+  function revisar() {
+    if (puede() && !bucle) { ultimo = null; caja = null; bucle = requestAnimationFrame(fotograma); }
+    else if (!puede() && bucle) { cancelAnimationFrame(bucle); bucle = null; }
+  }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; revisar(); }).observe(box);
+  document.addEventListener('visibilitychange', revisar);
 })();
 
 /* ------------------------------------------------------------------ */

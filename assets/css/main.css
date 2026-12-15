@@ -636,16 +636,15 @@ html,body{overflow-x:clip}
 /* NODAL: del boceto a la mascota */
 .mascot-proc{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(12px,1.4vw,20px);margin-top:clamp(28px,4vh,44px)}
 .mp-sketch,.mp-final{position:relative;border-radius:10px;overflow:hidden}
-.mp-sketch img{width:100%;height:100%;object-fit:cover;display:block}
-.mp-ring{position:absolute;left:37.7%;top:41.8%;width:22.9%;aspect-ratio:1;border:2px solid var(--ember);border-radius:50%;box-shadow:0 0 0 6px rgba(255,92,38,.12)}
+.mp-sketch{background:#141311;border:1px solid var(--line)}
+.mp-sketch img{width:100%;height:100%;object-fit:contain;display:block;padding:4% 3% 6%}
 .mp-final{background:#f3f2ef;display:flex;align-items:center;justify-content:center;aspect-ratio:auto}
-.mp-final svg{width:72%;height:auto;max-height:90%}
-.mp-ant{animation:mpFloat 4.5s ease-in-out infinite;transform-origin:200px 190px}
-.mp-final svg{animation:mpBob 4.5s ease-in-out infinite}
-@keyframes mpBob{50%{transform:translateY(-3%)}}
-@keyframes mpFloat{50%{transform:rotate(4deg)}}
+.mp-final svg{width:72%;height:auto;max-height:90%;overflow:visible}
 .mp-tag{position:absolute;left:12px;bottom:12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:99px;background:rgba(11,10,9,.78);color:var(--bone)}
 .mascot-proc figcaption{grid-column:1/-1;color:var(--ash);font-size:15px}
-@media (prefers-reduced-motion:reduce){.mp-ant,.mp-final svg{animation:none}}
 @media (max-width:700px){.mascot-proc{grid-template-columns:1fr}.mp-final{aspect-ratio:1.4}}
 .caption .hl{color:var(--ember);font-weight:inherit}
+@media (max-width:700px){
+  .mp-sketch{aspect-ratio:1.2}
+  .mp-sketch img{object-fit:cover;object-position:50% 60%;transform:scale(1.7);transform-origin:50% 60%;padding:0}
+}
