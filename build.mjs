@@ -1029,7 +1029,7 @@ ${nav(d, 'work', page)}
 <section class="p-main" aria-label="${t('Cinemática', 'Cinematic')}">
   <div class="wrap">
     <div class="player rv" data-player data-mode="preview" data-label="${t('Ver con sonido', 'Play with sound')}" data-src="${a}media/unreal/cinematica.mp4" data-src-sm="${a}media/unreal/cinematica-sm.mp4" data-poster="${a}img/unreal/cine.jpg" style="aspect-ratio:16/9"></div>
-    <div class="caption mono"><span>${t('Cinemática', 'Cinematic')} · 0:29</span><span>${t('Hecha por mí, de principio a fin', 'Made by me, start to finish')}</span></div>
+    <div class="caption mono"><span>${t('Cinemática', 'Cinematic')} · 0:29</span></div>
   </div>
 </section>
 
