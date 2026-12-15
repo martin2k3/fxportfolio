@@ -402,9 +402,7 @@ ${nav(d, '', 'index.html')}
     </div>
     <h1 class="hero-name" data-split>Martín Cid</h1>
     <div class="hero-bottom mono">
-      <span>Reel 2026 · 1:50</span>
       <span class="hide-sm">Houdini · Nuke · Maya · Premiere</span>
-      <span class="scroll-cue">${t('Baja', 'Scroll')} <i></i></span>
     </div>
   </div>
 </section>
@@ -412,17 +410,16 @@ ${nav(d, '', 'index.html')}
 <section class="reel-section" id="reel" aria-labelledby="reel-title">
   <div class="wrap reel-head">
     <h2 class="h-section rv" id="reel-title">Reel 2026</h2>
-    <p class="mono ash rv rv-d1">UFO · The Batman · Ramen for Two · Snow Integration · Fire Rain</p>
   </div>
   <div class="reel-stage">
     <div class="player" data-player data-mode="preview" data-src="${a}media/reel.mp4" data-poster="${a}img/reel.jpg" data-label="${t('Ver con sonido', 'Play with sound')}" style="aspect-ratio:16/9"></div>
   </div>
 </section>
 
-<section class="statement" aria-label="${t('Qué hago', 'What I do')}">
+<section class="statement" aria-label="${t('Presentación', 'Statement')}">
   <div class="wrap statement-grid">
     <aside class="rv">
-      <p class="mono ash">${t('Qué hago', 'What I do')}</p>
+      <p class="mono ash">${t('Formación', 'Education')}</p>
       <p>${t('Grado en Animación y VFX en La Salle y máster de FX en Double Jump Academy.', 'Degree in Animation and VFX at La Salle, FX Masters at Double Jump Academy.')}</p>
     </aside>
     <p class="big" data-words>${t('Hago que el fuego, el humo, el agua y la destrucción se comporten como en la vida real, o como pida la historia. Simulo en Houdini, ilumino y llevo cada plano hasta el composite final en Nuke.',
@@ -434,15 +431,13 @@ ${nav(d, '', 'index.html')}
   <div class="wrap">
     <div class="work-head">
       <h2 class="h-section rv" id="work-title">${t('Trabajo', 'Work')}</h2>
-      <p class="rv rv-d1">${t('Cada proyecto tiene su página con el plano final con sonido, cómo lo hice y los flipbooks del proceso.',
-        'Each project has its own page with the final shot with sound, how I made it and the process flipbooks.')}</p>
     </div>
     ${[
       [t('Planos de FX', 'FX shots'), t('Máster de FX · Double Jump Academy', 'FX Masters · Double Jump Academy'), ALL.slice(0, 4)],
       [t('Cortometraje de animación', 'Animated short film'), t('Lead FX · Candidato a los Goya', 'Lead FX · Goya Awards candidate'), ALL.slice(4, 5)],
       [t('Animación experimental', 'Experimental animation'), t('Proyecto personal · Houdini procedural', 'Personal project · Procedural Houdini'), ALL.slice(5)],
     ].map(([h, sub, list], gi) => `<div class="work-group">
-      <div class="work-group-head rv"><span class="n">0${gi + 1}</span><h3>${h}</h3><span class="sub">${sub}</span></div>
+      <div class="work-group-head rv"><h3>${h}</h3><span class="sub">${sub}</span></div>
       <ul class="work-list">
         ${list.map((p, i) => workRow(p, i, d)).join('\n        ')}
       </ul>
@@ -467,8 +462,8 @@ ${nav(d, '', 'index.html')}
         ['POP', t('Simulación', 'Simulation'), t('Partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particles: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
         ['Vellum', t('Simulación', 'Simulation'), t('Tela y cuerpos blandos: una capa, fideos o un cerebro de gelatina.', 'Cloth and softbodies: a cape, noodles or a jelly brain.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
         ['Comp', 'Nuke', t('Integro y cierro mis planos sobre la imagen real.', 'I integrate and finish my shots over the live plate.'), [['Snow Integration', 'snow-integration'], ['The Batman', 'the-batman']]],
-        [t('Modelado', 'Modeling'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
-        [t('Edición', 'Editing'), 'Premiere · After Effects', t('Montaje, sonido y motion graphics.', 'Editing, sound and motion graphics.'), [['Reel 2026', '#reel'], ['Brain Rot', 'brain-rot']]],
+        [t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
+        [t('Edición y sonido', 'Editing & sound'), 'Premiere · After Effects', t('Montaje, diseño de sonido y motion graphics.', 'Editing, sound design and motion graphics.'), [['Reel 2026', '#reel'], ['Brain Rot', 'brain-rot']]],
       ].map(([h, k, tx, w], i) => `<article class="spot rv${i % 4 ? ' rv-d' + Math.min(i % 4, 3) : ''}">
         <div><span class="k">${k}</span><h3>${h}</h3><p>${tx}</p></div>
         <div class="where">${w.map(([n, s]) => `<a href="${s.startsWith('#') ? s : r + 'proyectos/' + s + '.html'}">${n}</a>`).join('')}</div>
