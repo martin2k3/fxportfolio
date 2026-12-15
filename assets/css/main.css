@@ -545,3 +545,5 @@ html,body{overflow-x:clip}
 @media (min-width:901px){.nav-links{position:absolute;left:50%;transform:translateX(-50%)}}
 .spot-ic{position:absolute;top:clamp(18px,2.2vw,28px);right:clamp(18px,2.2vw,28px);width:48px;height:48px;opacity:.92;transition:transform .5s var(--ease-out),opacity .3s}
 .spot:hover .spot-ic{transform:rotate(-6deg) scale(1.08);opacity:1}
+.spot-ic{width:30px;height:30px;top:clamp(16px,1.8vw,22px);right:clamp(16px,1.8vw,22px);opacity:.85}
+.spot .k{padding-right:40px}
