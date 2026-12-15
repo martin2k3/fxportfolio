@@ -542,3 +542,4 @@ html,body{overflow-x:clip}
 @media (max-width:620px){.skills-grid{grid-template-columns:1fr}}
 .reel-head{justify-content:center;text-align:center}
 .work-group-head h3{color:var(--ember)}
+@media (min-width:901px){.nav-links{position:absolute;left:50%;transform:translateX(-50%)}}
