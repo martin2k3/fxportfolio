@@ -1020,7 +1020,7 @@ ${nav(d, 'work', page)}
     <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>Unreal Engine</span></p>
     <h1 class="p-title" data-split>Unreal Engine</h1>
     <div class="p-sub">
-      <p class="lede rv">${t('Una cinemática surrealista que hice yo solo en Unreal Engine, y planos del espacio para un corto.', 'A surreal cinematic I made on my own in Unreal Engine, plus space shots for a short film.')}</p>
+      <p class="lede rv">${t('Una cinemática fotorrealista que hice yo solo en Unreal Engine, y planos del espacio para un corto.', 'A photorealistic cinematic I made on my own in Unreal Engine, plus space shots for a short film.')}</p>
       <div class="rv rv-d1">${specsBlock([[t('Tipo', 'Type'), t('Proyectos de la carrera · La Salle', 'University projects · La Salle')], [t('Mi papel', 'My role'), t('Cinemática en solitario', 'Solo cinematic')], ['Software', 'Unreal Engine · MetaHuman · Megascans']])}</div>
     </div>
   </div>
