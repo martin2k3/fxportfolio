@@ -1035,10 +1035,10 @@ ${nav(d, 'work', page)}
 
 <section class="p-block" aria-labelledby="role-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="role-title">${t('La cinemática', 'The cinematic')}</h2><p class="kicker rv rv-d1">${t('Un corto surrealista', 'A surreal short')}</p></div>
+    <div><h2 class="rv" id="role-title">${t('La cinemática', 'The cinematic')}</h2></div>
     <div class="prose">
-      <p class="rv">${t('Un señor en un váter en plena naturaleza. Un glitch y, con el mismo encuadre, se revela la verdad: vive en un búnker y lleva unas gafas de realidad virtual. La pantalla del fondo dice cuántas horas lleva conectado.',
-        'An old man on a toilet out in nature. A glitch and, in the same framing, the truth comes out: he lives in a bunker wearing a VR headset. The screen behind him shows how many hours he has been plugged in.')}</p>
+      <p class="rv">${t('Un señor en un váter en plena naturaleza. Un glitch y, con el mismo encuadre, se revela la verdad.',
+        'An old man on a toilet out in nature. A glitch and, in the same framing, the truth comes out.')}</p>
       <ul class="did">
         <li class="rv"><span class="t">${t('Bosque', 'Forest')}</span><p>${t('Assets de Megascans con el terreno y el foliage de Unreal.', 'Megascans assets with Unreal’s terrain and foliage tools.')}</p></li>
         <li class="rv"><span class="t">MetaHuman</span><p>${t('Creé al señor en MetaHuman Creator y lo animé en Unreal.', 'I created the man in MetaHuman Creator and animated him in Unreal.')}</p></li>
@@ -1052,15 +1052,15 @@ ${nav(d, 'work', page)}
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="cut-title">Match cut</h2><p class="rv rv-d1 ash">${t('El mismo plano, antes y después del glitch.', 'The same shot, before and after the glitch.')}</p></div>
     <div class="match rv">
-      <figure><img src="${a}img/unreal/bosque.jpg" alt="${t('El señor en el váter, en el bosque', 'The man on the toilet, in the forest')}" width="1280" height="720" loading="lazy"><figcaption class="mono">${t('Lo que ve', 'What he sees')}</figcaption></figure>
-      <figure><img src="${a}img/unreal/bunker.jpg" alt="${t('El mismo encuadre: el señor con gafas de VR en un búnker de ciencia ficción', 'Same framing: the man wearing a VR headset in a sci-fi bunker')}" width="1280" height="720" loading="lazy"><figcaption class="mono">${t('Dónde está', 'Where he is')}</figcaption></figure>
+      <figure><img src="${a}img/unreal/bosque.jpg" alt="${t('El señor en el váter, en el bosque', 'The man on the toilet, in the forest')}" width="1280" height="720" loading="lazy"></figure>
+      <figure><img src="${a}img/unreal/bunker.jpg" alt="${t('El mismo encuadre: el señor con gafas de VR en un búnker de ciencia ficción', 'Same framing: the man wearing a VR headset in a sci-fi bunker')}" width="1280" height="720" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
 <section class="p-block" aria-labelledby="space-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="space-title">${t('Planos del espacio', 'Space shots')}</h2><p class="kicker rv rv-d1">${t('Para un corto con croma', 'For a green-screen short')}</p></div>
+    <div><h2 class="rv" id="space-title">${t('Planos del espacio', 'Space shots')}</h2></div>
     <div class="prose">
       <p class="rv">${t('Los tres planos que abren un corto de grupo: una nave, un planeta y el sol. Los hice yo en Unreal con Space Creator.',
         'The three opening shots of a group short: a ship, a planet and the sun. I made them in Unreal with Space Creator.')}</p>
