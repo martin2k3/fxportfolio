@@ -7,6 +7,9 @@ const SITE = {
   email: 'martin.cid.chico@gmail.com',
   linkedin: 'https://www.linkedin.com/in/martin-cid-chico/',
   youtube: 'https://www.youtube.com/watch?v=erKNSIRIPvA',
+  // Dominio propio (sin barra final). Vacío = se sirve en martin2k3.github.io/fxportfolio.
+  // Al ponerlo, el build escribe CNAME, sitemap.xml y las URL absolutas para compartir.
+  url: '',
 };
 
 let L = 'es';
@@ -273,7 +276,9 @@ function head({ title, desc, depth, page, og }) {
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${t('es_ES', 'en_GB')}">
-<meta property="og:image" content="${a}img/${og || 'hero'}.jpg">
+<meta property="og:image" content="${SITE.url ? SITE.url + '/' : a}img/${og || 'hero'}.jpg">${SITE.url ? `
+<meta property="og:url" content="${SITE.url}/${L === 'es' ? '' : 'en/'}${page === 'index.html' ? '' : page}">
+<link rel="canonical" href="${SITE.url}/${L === 'es' ? '' : 'en/'}${page === 'index.html' ? '' : page}">` : ''}
 <link rel="alternate" hreflang="es" href="${L === 'es' ? A(depth) + page : A(depth) + page}">
 <link rel="alternate" hreflang="en" href="${L === 'es' ? A(depth) + 'en/' + page : A(depth) + 'en/' + page}">
 <link rel="icon" href="${a}assets/favicon.svg" type="image/svg+xml">
@@ -1149,5 +1154,11 @@ for (const lang of ['es', 'en']) {
   writeFileSync(`${base}proyectos/unreal.html`, unrealPage());
   writeFileSync(`${base}legal.html`, legalPage());
   [['about', 'sobre-mi.html'], ['contact', 'contacto.html']].forEach(([k, f]) => writeFileSync(base + f, screenPage(lang === 'es' ? 0 : 1, k)));
+}
+if (SITE.url) {
+  const pages = ['', 'sobre-mi.html', 'contacto.html', 'legal.html', ...order().map(p => `proyectos/${p.slug}.html`)];
+  writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'en/'].flatMap(l => pages.map(p => `  <url><loc>${SITE.url}/${l}${p}</loc></url>`)).join('\n')}\n</urlset>\n`);
+  writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  writeFileSync('CNAME', SITE.url.replace(/^https?:\/\//, '') + '\n');
 }
 console.log('ok: es + en');
