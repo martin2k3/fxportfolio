@@ -824,7 +824,7 @@ ${nav(d, 'work', page)}
 <section class="p-main" aria-label="Teaser">
   <div class="wrap">
     <div class="player rv" data-player data-mode="preview" data-label="${t('Ver teaser', 'Watch teaser')}" data-src="${a}media/zorbo/teaser.mp4" data-src-sm="${a}media/zorbo/teaser-sm.mp4" data-poster="${a}img/zorbo-teaser.jpg" style="aspect-ratio:16/9"></div>
-    <div class="caption mono"><span>Teaser · 0:47</span><span>${t('Un vistazo al juego en desarrollo, no la versión final', 'A look at the game in development, not the final version')}</span></div>
+    <div class="caption mono"><span>Teaser · 0:47</span><span>${t('Un vistazo al <b class="hl">juego en desarrollo</b>', 'A look at the <b class="hl">game in development</b>')}</span></div>
   </div>
 </section>
 
@@ -897,6 +897,16 @@ ${nav(d, 'work', page)}
         <li class="rv"><span class="t">${t('Botón', 'Button')}</span><p>${t('Al pasar por «Contacta ya», la pupila se agranda: está atenta.', 'Hover “Contacta ya” and its pupil widens: it’s paying attention.')}</p></li>
       </ul>
     </div>
+  </div>
+  <div class="wrap">
+    <figure class="mascot-proc rv">
+      <div class="mp-sketch"><img src="${a}img/nodal/mascot-sketch.jpg" alt="${t('Página de libreta con tres bocetos de la mascota de NODAL', 'Notebook page with three sketches of the NODAL mascot')}" width="1400" height="776" loading="lazy"><span class="mp-ring" aria-hidden="true"></span><span class="mp-tag mono">${t('Boceto · opción 2', 'Sketch · option 2')}</span></div>
+      <div class="mp-final" data-mascot>
+        <svg viewBox="-50 -60 500 520" role="img" aria-label="${t('La mascota de NODAL, versión final', 'The NODAL mascot, final version')}"><g class="mp-ant"><line x1="200" y1="190" x2="40" y2="50" stroke="#0b0a09" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="190" x2="360" y2="50" stroke="#0b0a09" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="50" r="10" fill="#0b0a09"/><circle cx="360" cy="50" r="10" fill="#0b0a09"/><line x1="200" y1="190" x2="200" y2="374" stroke="#0b0a09" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="386" r="12" fill="#0b0a09"/></g><circle cx="200" cy="190" r="130" fill="#0b0a09"/><circle class="mp-pupil" cx="185" cy="180" r="24" fill="#f3f2ef"/></svg>
+        <span class="mp-tag mono">${t('Versión final', 'Final version')}</span>
+      </div>
+      <figcaption>${t('Tres opciones en la libreta. Me quedé con la 2 y la llevé a digital.', 'Three options in my notebook. I picked number 2 and took it digital.')}</figcaption>
+    </figure>
   </div>
 </section>
 

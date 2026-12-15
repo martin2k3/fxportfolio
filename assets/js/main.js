@@ -296,6 +296,22 @@ $$('[data-player]').forEach(buildPlayer);
   addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
 })();
 
+/* Mascota de NODAL: la pupila sigue el cursor dentro de su recuadro */
+(function mascot() {
+  const box = $('[data-mascot]'); if (!box) return;
+  const pupil = $('.mp-pupil', box), svg = $('svg', box);
+  let tx = 185, ty = 180, x = 185, y = 180;
+  const rest = () => { tx = 185; ty = 180; };
+  box.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width * 500 - 50, py = (e.clientY - r.top) / r.height * 520 - 60;
+    const dx = px - 200, dy = py - 190, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 62;
+    tx = 200 + dx / d * k; ty = 190 + dy / d * k;
+  });
+  box.addEventListener('pointerleave', rest);
+  (function loop() { x += (tx - x) * .15; y += (ty - y) * .15; pupil.setAttribute('cx', x.toFixed(1)); pupil.setAttribute('cy', y.toFixed(1)); requestAnimationFrame(loop); })();
+})();
+
 /* ------------------------------------------------------------------ */
 /* Vista previa en vídeo que sigue al cursor en la lista de trabajos   */
 (function hoverPreview() {
