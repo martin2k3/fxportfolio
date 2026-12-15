@@ -143,7 +143,7 @@ function projects() {
 
 const ramenCard = () => ({
   slug: 'ramen-for-two', key: 'ramen', title: 'Ramen for Two', year: '2025',
-  what: t('Cortometraje de animación. Lead FX Artist', 'Animated short film. Lead FX Artist'),
+  what: t('Corto de animación candidato a los Goya. Lead FX Artist', 'Goya-candidate animated short. Lead FX Artist'),
   tags: t('Pyro estilizado · Flip · Vellum', 'Stylized Pyro · Flip · Vellum'),
 });
 const order = () => { const p = projects(); return [p[0], p[1], ramenCard(), p[2], p[3]]; };
@@ -291,7 +291,8 @@ function workRow(p, i, depth) {
   </li>`;
 }
 
-const laurels = (a, cols) => `<div class="laurels${cols ? ' four' : ''}">
+const laurels = (a, cols) => `<div class="laurels${cols ? ' five' : ''}">
+      <div class="laurel goya rv"><img src="${a}img/laurels/${t('goya', 'goya-en')}.webp" alt="${t('Premios Goya: candidata a mejor cortometraje de animación', 'Goya Awards: Best Animated Short Film candidate')}" loading="lazy"></div>
       <div class="laurel rv"><img src="${a}img/laurels/mundos.webp" alt="${t('Ganador: mejor cortometraje de animación nacional, Mundos Digitales', 'Winner: Best National Animation Short, Mundos Digitales')}" loading="lazy"></div>
       <div class="laurel rv rv-d1"><img src="${a}img/laurels/barciff.webp" alt="${t('Ganador: BARCIFF, Barcelona Indie Filmmakers Fest 2026', 'Winner: BARCIFF, Barcelona Indie Filmmakers Fest 2026')}" loading="lazy"></div>
       <div class="laurel rv rv-d2"><img src="${a}img/laurels/kursaal.webp" alt="${t('Accésit Culinary Award, Kursaal-Art Film Festival San Sebastián 2026', 'Accésit Culinary Award, Kursaal-Art Film Festival San Sebastián 2026')}" loading="lazy"></div>
@@ -412,8 +413,8 @@ ${nav(d, '', 'index.html')}
     <div class="about-text">
       <p class="rv">${t('Soy <strong>Martín Cid</strong>, de Barcelona. Estudié <strong>Animación y VFX en La Salle</strong> y después hice el <strong>máster de FX de Double Jump Academy</strong>, con Brice Lehmann como mentor. Ahí hice cuatro de los planos de esta web.',
         'I’m <strong>Martín Cid</strong>, from Barcelona. I studied <strong>Animation and VFX at La Salle</strong> and then did the <strong>Double Jump Academy FX Masters</strong>, mentored by Brice Lehmann. Four of the shots on this site come from there.')}</p>
-      <p class="rv">${t('En el último año de carrera fui <strong>Lead FX Artist de «Ramen for Two»</strong>, un corto que ha pasado por más de treinta festivales. Fue mi primera vez trabajando como en un estudio: un equipo grande, revisiones y un pipeline que tenía que funcionar para todos.',
-        'In my final year I was <strong>Lead FX Artist on “Ramen for Two”</strong>, a short that has screened at more than thirty festivals. It was my first time working the way a studio does: a big team, reviews and a pipeline that had to work for everyone.')}</p>
+      <p class="rv">${t('En el último año de carrera fui <strong>Lead FX Artist de «Ramen for Two»</strong>, un corto candidato a los <strong>Premios Goya</strong> que ha pasado por más de treinta festivales. Fue mi primera vez trabajando como en un estudio: un equipo grande, revisiones y un pipeline que tenía que funcionar para todos.',
+        'In my final year I was <strong>Lead FX Artist on “Ramen for Two”</strong>, a <strong>Goya Awards</strong> candidate that has screened at more than thirty festivals. It was my first time working the way a studio does: a big team, reviews and a pipeline that had to work for everyone.')}</p>
       <p class="rv">${t('También edito vídeo. Trabajé como becario de diseño 3D en <strong>Tangity (NTT DATA)</strong>, montando vídeos y escenas 3D para clientes. Por eso cuido el ritmo y el sonido de cada plano, no solo la simulación.',
         'I also edit video. I interned as a 3D designer at <strong>Tangity (NTT DATA)</strong>, cutting videos and building 3D scenes for clients. That’s why I care about the timing and sound of every shot, not just the simulation.')}</p>
       <ul class="timeline">
@@ -546,6 +547,7 @@ function ramenPage() {
     ['00:45', 45, t('El cuenco', 'The bowl'), t('Llama de vela y vapor con Pyro; fideos con Vellum softbody y caldo con fluidos.', 'Pyro candle flame and steam; Vellum softbody noodles and fluid broth.')],
   ];
   const W = [
+    ['win', t('Candidata a mejor cortometraje de animación', 'Best Animated Short Film candidate'), t('Premios Goya', 'Goya Awards')],
     ['win', t('Ganador · Mejor cortometraje de animación nacional', 'Winner · Best National Animation Short'), 'Mundos Digitales 2026'],
     ['win', t('Ganador', 'Winner'), 'BARCIFF · Barcelona Indie Filmmakers Fest 2026'],
     ['win', t('Accésit · Culinary Award', 'Accésit · Culinary Award'), 'Kursaal-Art Film Festival San Sebastián 2026'],
@@ -558,8 +560,8 @@ function ramenPage() {
     'Blanes Costa Brava International Film Festival', 'Cerdanya Film Festival 2026', 'Festival Oriana 2026', 'NIFF', t('Premios Pávez', 'Pávez Awards'), 'CinHomo',
     t('XXVI Certamen de Cine Corto', 'XXVI Certamen de Cine Corto'), 'Animainzón · Animed · VAFF · SEFF · VAFI & RAFI · Caóstica · Colors of Love · Castillo de Jaraba'];
   return `${head({ depth: d, page, og: 'ramen', title: t('Ramen for Two · Martín Cid, Lead FX Artist', 'Ramen for Two · Martín Cid, Lead FX Artist'),
-    desc: t('Ramen for Two, cortometraje de animación de La Salle y Brooder Lab. Martín Cid fue Lead FX Artist: Pyro estilizado tipo acuarela, Flip y Vellum. Tráiler, planos de FX y premios.',
-      'Ramen for Two, an animated short by La Salle and Brooder Lab. Martín Cid was Lead FX Artist: watercolor-style Pyro, FLIP and Vellum. Trailer, FX shots and awards.') })}
+    desc: t('Ramen for Two, cortometraje de animación de La Salle y Brooder Lab candidato a los Premios Goya. Martín Cid fue Lead FX Artist: Pyro estilizado tipo acuarela, Flip y Vellum. Tráiler, planos de FX y premios.',
+      'Ramen for Two, a Goya Awards candidate animated short by La Salle and Brooder Lab. Martín Cid was Lead FX Artist: watercolor-style Pyro, FLIP and Vellum. Trailer, FX shots and awards.') })}
 <body>
 ${nav(d, 'work', page)}
 <main id="main">
@@ -647,7 +649,7 @@ ${nav(d, 'work', page)}
 
 <section class="p-block" aria-labelledby="aw-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="aw-title">${t('Recorrido en festivales', 'Festival run')}</h2><p class="rv rv-d1 ash">${t('Más de treinta festivales, entre ellos uno calificador para los Oscar, los BAFTA y los Goya.', 'More than thirty festivals, including one that qualifies for the Oscars, BAFTAs and Goyas.')}</p></div>
+    <div class="work-head"><h2 class="rv" id="aw-title">${t('Recorrido en festivales', 'Festival run')}</h2><p class="rv rv-d1 ash">${t('Candidata a los Premios Goya y más de treinta festivales, entre ellos uno calificador para los Oscar, los BAFTA y los Goya.', 'A Goya Awards candidate and more than thirty festivals, including one that qualifies for the Oscars, BAFTAs and Goyas.')}</p></div>
     ${laurels(a, 4)}
     <ul class="awards-list">
       ${W.map(([c, k, f]) => `<li class="${c}"><small>${k}</small>${f}</li>`).join('\n      ')}
