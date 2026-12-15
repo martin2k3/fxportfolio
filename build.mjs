@@ -184,6 +184,7 @@ function projects() {
           ['brainrot-menu', t('Menú retro', 'Retro menu'), t('Interfaz de ordenador antiguo diseñada y animada por mí, con el cerebro girando en ASCII.', 'An old-computer interface I designed and animated, with the brain spinning in ASCII.'), '2048/858'],
           ['brainrot-boot', t('Encendido', 'Boot screen'), t('Lo que sale al encender la tele: un escáner de una cabeza humana por capas, del Visible Human Project, convertido en ASCII con un efecto propio.', 'What appears when the TV turns on: a slice-by-slice scan of a human head from the Visible Human Project, turned into ASCII with my own effect.'), '2048/858'],
           ['brainrot-dopamine', t('Dopamina', 'Dopamine'), t('Los ajustes de «estimulación rápida de dopamina» que llevan al cerebro a derretirse.', 'The “fast dopamine stimulation” settings that push the brain to melt.'), '2048/858'],
+          ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('A la izquierda, las imágenes originales del Visible Human Project: cortes muy finos de una cabeza real que, puestos uno detrás de otro, recorren su interior. Les quité el fondo y, con un efecto propio en After Effects, convertí cada corte en caracteres (X, @, 0 y 1), que es lo que sale en la tele, a la derecha.', 'On the left, the original Visible Human Project images: very thin slices of a real head that, played one after another, travel through its inside. I removed the background and, with my own After Effects effect, turned every slice into characters (X, @, 0 and 1), which is what appears on the TV, on the right.'), '2048/858', true],
         ],
       },
     },
@@ -578,7 +579,7 @@ ${p.tv ? `<section class="p-block" aria-labelledby="tv-title">
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="tv-title">${p.tv.title}</h2><p class="rv rv-d1 ash">${p.tv.note}</p></div>
     <div class="clips">
-      ${p.tv.items.map(([f, h, tx, ar], i) => `<div class="clip rv${i % 2 ? ' rv-d1' : ''}">
+      ${p.tv.items.map(([f, h, tx, ar, wide], i) => `<div class="clip${wide ? ' wide' : ''} rv${i % 2 ? ' rv-d1' : ''}">
         <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/${f}.mp4" data-poster="${a}img/${f}.jpg" style="--ar:${ar}"></div>
         <h3>${h}</h3>
         <p>${tx}</p>
