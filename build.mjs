@@ -944,10 +944,10 @@ ${nav(d, 'work', page)}
 
 <section class="p-block" aria-labelledby="mascot-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="mascot-title">${t('La mascota', 'The mascot')}</h2><p class="kicker rv rv-d1">${t('Del papel a la web', 'From paper to the web')}</p></div>
+    <div><h2 class="rv" id="mascot-title">${t('La mascota', 'The mascot')}</h2><p class="kicker rv rv-d1">${t('Del boceto a la web', 'From sketch to the web')}</p></div>
     <div class="prose">
-      <p class="rv">${t('La portada la diseñé yo, y su protagonista es la mascota de la agencia. Nació de un <strong>dibujo mío</strong>: lo pasé a digital y lo animé y programé con ayuda de IA para darle personalidad.',
-        'I designed the homepage, and its star is the agency mascot. It started as <strong>one of my drawings</strong>: I took it digital, then animated and coded it with AI help to give it a personality.')}</p>
+      <p class="rv">${t('La portada la diseñé yo, y su protagonista es la mascota de la agencia. De un <strong>boceto mío</strong> salió una mascota digital con personalidad, que además sirve para navegar por la web. La animé y programé con ayuda de IA.',
+        'I designed the homepage, and its star is the agency mascot. <strong>One of my sketches</strong> became a digital mascot with a personality that also helps you get around the site. I animated and coded it with AI help.')}</p>
       <ul class="did">
         <li class="rv"><span class="t">${t('Menú', 'Menu')}</span><p>${t('No es solo decorativa: es el menú de la web. A su alrededor orbitan las secciones, unidas a ella por nodos, y desde la portada llevan a cualquier parte. Una forma original de moverse por la web.', 'It isn’t just decoration: it’s the site’s menu. The sections orbit around it, tied to it by nodes, and take you anywhere from the homepage. An original way to get around the site.')}</p></li>
         <li class="rv"><span class="t">${t('Sola', 'Idle')}</span><p>${t('Flota, gira las antenas y parpadea.', 'It floats, spins its antennae and blinks.')}</p></li>
