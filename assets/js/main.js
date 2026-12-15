@@ -191,7 +191,7 @@ function buildPlayer(root) {
     if (scrubbing) return;
     const p = v.duration ? v.currentTime / v.duration : 0;
     fill.style.width = (p * 100) + '%'; head.style.left = (p * 100) + '%';
-    time.textContent = tc(v.currentTime) + (v.duration ? ' / ' + tc(v.duration) : '');
+    time.innerHTML = tc(v.currentTime) + (v.duration ? '<span class="tot"> / ' + tc(v.duration) + '</span>' : '');
     track.setAttribute('aria-valuenow', Math.round(p * 100));
   });
   ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, syncIcons));
@@ -219,7 +219,7 @@ function buildPlayer(root) {
     root.classList.add('playing');
     paint(p);
     v.currentTime = p * v.duration;
-    time.textContent = tc(v.currentTime) + ' / ' + tc(v.duration);
+    time.innerHTML = tc(v.currentTime) + '<span class="tot"> / ' + tc(v.duration) + '</span>';
   };
   track.addEventListener('pointerdown', e => {
     e.preventDefault(); e.stopPropagation();
