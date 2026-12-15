@@ -228,7 +228,12 @@ const nodalCard = () => ({
   what: t('Director creativo de una agencia de webs', 'Creative director at a web agency'),
   tags: t('Diseño web · Dirección de arte · Motion', 'Web design · Art direction · Motion'),
 });
-const order = () => { const p = projects(); return [p[0], p[1], p[2], p[3], ramenCard(), p[4], zorboCard(), nodalCard()]; };
+const unrealCard = () => ({
+  slug: 'unreal', key: 'unreal', title: 'Unreal Engine', year: '',
+  what: t('Cinemática y planos del espacio', 'Cinematic and space shots'),
+  tags: 'Unreal · MetaHuman · Megascans',
+});
+const order = () => { const p = projects(); return [p[0], p[1], p[2], p[3], ramenCard(), p[4], zorboCard(), nodalCard(), unrealCard()]; };
 
 /* ------------------------------------------------------------------ */
 /* RUTAS                                                               */
@@ -460,7 +465,8 @@ ${nav(d, '', 'index.html')}
       [t('Cortometraje de animación', 'Animated short film'), t('Lead FX · Candidato a los Goya', 'Lead FX · Goya Awards candidate'), ALL.slice(4, 5)],
       [t('Animación experimental', 'Experimental animation'), t('Proyecto personal · Houdini procedural', 'Personal project · Procedural Houdini'), ALL.slice(5, 6)],
       [t('Videojuego', 'Video game'), t('Proyecto personal · en desarrollo', 'Personal project · in development'), ALL.slice(6, 7)],
-      [t('Diseño web', 'Web design'), t('Director creativo · NODAL', 'Creative director · NODAL'), ALL.slice(7)],
+      [t('Diseño web', 'Web design'), t('Director creativo · NODAL', 'Creative director · NODAL'), ALL.slice(7, 8)],
+      ['Unreal Engine', t('Proyectos de la carrera · La Salle', 'University projects · La Salle'), ALL.slice(8)],
     ].map(([h, sub, list], gi) => `<div class="work-group">
       <div class="work-group-head rv"><h3>${h}</h3><span class="sub">${sub}</span></div>
       <ul class="work-list">
@@ -972,19 +978,100 @@ ${nav(d, 'work', page)}
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="client-title">${t('Para clientes', 'For clients')}</h2></div>
     <article class="client rv">
-      <a class="client-img" href="${web}proyectos/maderauco/" target="_blank" rel="noopener"><img src="${a}img/nodal/maderauco.jpg" alt="${t('Portada de la web de MADERAUCO', 'MADERAUCO website homepage')}" width="1200" height="750" loading="lazy"></a>
+      <div class="client-media"><div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/nodal/maderauco.mp4" data-src-sm="${a}media/nodal/maderauco-sm.mp4" data-poster="${a}img/nodal/maderauco-web.jpg" style="aspect-ratio:16/9"></div></div>
       <div>
         <h3>MADERAUCO</h3>
-        <p class="ash">${t('Maderera de Talca, Chile · web en construcción', 'Timber company in Talca, Chile · site in progress')}</p>
+        <p class="ash">${t('Maderera de Talca, Chile · web aún sin publicar', 'Timber company in Talca, Chile · site not live yet')}</p>
         <p>${t('Les hice un rebranding: logo nuevo, tipografía y colores de marca. Con esa identidad diseñé su web entera, y en la portada añadimos un tronco que gira hasta convertirse en un tablón con su nombre.',
           'I rebranded them: a new logo, typefaces and brand colors. With that identity I designed their whole website, and on the home page we added a log that spins until it turns into a plank with their name.')}</p>
         <a class="btn" href="${web}proyectos/maderauco/" target="_blank" rel="noopener">${t('Ver en la web de NODAL', 'See it on the NODAL site')} <span class="arrow">${arrow}</span></a>
       </div>
     </article>
+    <div class="mad-brand rv">
+      <div class="mb-logos">
+        <figure class="mb-old"><img src="${a}img/nodal/maderauco-logo-antes.jpg" alt="${t('Logo anterior de MADERAUCO', 'Previous MADERAUCO logo')}" width="900" height="396" loading="lazy"><figcaption class="mono">${t('Antes', 'Before')}</figcaption></figure>
+        <figure class="mb-new"><img src="${a}img/nodal/maderauco-logo.jpg" alt="${t('Logo nuevo de MADERAUCO: un paquete de tablas con la M en el frente y la silueta de Chile', 'New MADERAUCO logo: a bundle of planks with the M on the front and the outline of Chile')}" width="1200" height="400" loading="lazy"><figcaption class="mono">${t('Ahora', 'Now')}</figcaption></figure>
+      </div>
+      <div class="mb-colors">${[['F8F4EC', t('Crema', 'Cream'), 0], ['845A2F', t('Madera', 'Wood'), 1], ['2E4238', t('Pinar', 'Pine'), 1], ['18261E', t('Tinta', 'Ink'), 1]].map(([c, n, d]) => `<div class="mb-sw${d ? ' d' : ''}" style="background:#${c}"><span>${n}</span><span>#${c}</span></div>`).join('')}</div>
+      <div class="mb-type">
+        <div><p class="mb-aa mb-bs">AA</p><p class="mb-meta">Big Shoulders Display<br>${t('Títulos', 'Headings')}</p></div>
+        <div><p class="mb-aa mb-ps">Aa</p><p class="mb-meta">Public Sans<br>${t('Texto', 'Body text')}</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
 ${nextBlock('nodal', d)}
+</main>
+${footer(d)}
+${scripts(d)}`;
+}
+
+function unrealPage() {
+  const d = L === 'es' ? 1 : 2, a = A(d);
+  const page = 'proyectos/unreal.html';
+  return `${head({ depth: d, page, og: 'unreal', title: t('Unreal Engine · Martín Cid', 'Unreal Engine · Martín Cid'),
+    desc: t('Proyectos de Martín Cid en Unreal Engine: una cinemática hecha en solitario con MetaHuman y Megascans, y planos del espacio para un corto.', 'Martín Cid’s Unreal Engine projects: a solo cinematic made with MetaHuman and Megascans, and space shots for a short film.') })}
+<body>
+${nav(d, 'work', page)}
+<main id="main">
+<section class="p-hero">
+  <div class="wrap">
+    <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>Unreal Engine</span></p>
+    <h1 class="p-title" data-split>Unreal Engine</h1>
+    <div class="p-sub">
+      <p class="lede rv">${t('Un señor sentado en un váter en mitad del bosque. O eso cree él.', 'An old man sitting on a toilet in the middle of the woods. Or so he thinks.')}</p>
+      <div class="rv rv-d1">${specsBlock([[t('Tipo', 'Type'), t('Proyectos de la carrera · La Salle', 'University projects · La Salle')], [t('Mi papel', 'My role'), t('Cinemática en solitario', 'Solo cinematic')], ['Software', 'Unreal Engine · MetaHuman · Megascans']])}</div>
+    </div>
+  </div>
+</section>
+
+<section class="p-main" aria-label="${t('Cinemática', 'Cinematic')}">
+  <div class="wrap">
+    <div class="player rv" data-player data-mode="preview" data-label="${t('Ver con sonido', 'Play with sound')}" data-src="${a}media/unreal/cinematica.mp4" data-src-sm="${a}media/unreal/cinematica-sm.mp4" data-poster="${a}img/unreal/cine.jpg" style="aspect-ratio:16/9"></div>
+    <div class="caption mono"><span>${t('Cinemática', 'Cinematic')} · 0:29</span><span>${t('Hecha por mí, de principio a fin', 'Made by me, start to finish')}</span></div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="role-title">
+  <div class="wrap p-block-grid">
+    <div><h2 class="rv" id="role-title">${t('La cinemática', 'The cinematic')}</h2><p class="kicker rv rv-d1">${t('Un corto surrealista', 'A surreal short')}</p></div>
+    <div class="prose">
+      <p class="rv">${t('Un señor en un váter en plena naturaleza. Un glitch y, con el mismo encuadre, se revela la verdad: vive en un búnker y lleva unas gafas de realidad virtual. La pantalla del fondo dice cuántas horas lleva conectado.',
+        'An old man on a toilet out in nature. A glitch and, in the same framing, the truth comes out: he lives in a bunker wearing a VR headset. The screen behind him shows how many hours he has been plugged in.')}</p>
+      <ul class="did">
+        <li class="rv"><span class="t">${t('Bosque', 'Forest')}</span><p>${t('Assets de Megascans con el terreno y el foliage de Unreal.', 'Megascans assets with Unreal’s terrain and foliage tools.')}</p></li>
+        <li class="rv"><span class="t">MetaHuman</span><p>${t('Creé al señor en MetaHuman Creator y lo animé en Unreal.', 'I created the man in MetaHuman Creator and animated him in Unreal.')}</p></li>
+        <li class="rv"><span class="t">${t('Búnker', 'Bunker')}</span><p>${t('Montaje del set, con modelado y texturas propias.', 'Set dressing, with my own modeling and texturing.')}</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="cut-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="cut-title">Match cut</h2><p class="rv rv-d1 ash">${t('El mismo plano, antes y después del glitch.', 'The same shot, before and after the glitch.')}</p></div>
+    <div class="match rv">
+      <figure><img src="${a}img/unreal/bosque.jpg" alt="${t('El señor en el váter, en el bosque', 'The man on the toilet, in the forest')}" width="1280" height="720" loading="lazy"><figcaption class="mono">${t('Lo que ve', 'What he sees')}</figcaption></figure>
+      <figure><img src="${a}img/unreal/bunker.jpg" alt="${t('El mismo encuadre: el señor con gafas de VR en un búnker de ciencia ficción', 'Same framing: the man wearing a VR headset in a sci-fi bunker')}" width="1280" height="720" loading="lazy"><figcaption class="mono">${t('Dónde está', 'Where he is')}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="space-title">
+  <div class="wrap p-block-grid">
+    <div><h2 class="rv" id="space-title">${t('Planos del espacio', 'Space shots')}</h2><p class="kicker rv rv-d1">${t('Para un corto con croma', 'For a green-screen short')}</p></div>
+    <div class="prose">
+      <p class="rv">${t('Los tres planos que abren un corto de grupo: una nave, un planeta y el sol. Los hice yo en Unreal con Space Creator.',
+        'The three opening shots of a group short: a ship, a planet and the sun. I made them in Unreal with Space Creator.')}</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="player rv space-player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/unreal/espacio.mp4" data-src-sm="${a}media/unreal/espacio-sm.mp4" data-poster="${a}img/unreal/espacio.jpg" style="aspect-ratio:16/9"></div>
+  </div>
+</section>
+
+${nextBlock('unreal', d)}
 </main>
 ${footer(d)}
 ${scripts(d)}`;
@@ -1051,6 +1138,7 @@ for (const lang of ['es', 'en']) {
   writeFileSync(`${base}proyectos/ramen-for-two.html`, ramenPage());
   writeFileSync(`${base}proyectos/zorbos-repairs.html`, zorboPage());
   writeFileSync(`${base}proyectos/nodal.html`, nodalPage());
+  writeFileSync(`${base}proyectos/unreal.html`, unrealPage());
   writeFileSync(`${base}legal.html`, legalPage());
   [['about', 'sobre-mi.html'], ['contact', 'contacto.html']].forEach(([k, f]) => writeFileSync(base + f, screenPage(lang === 'es' ? 0 : 1, k)));
 }
