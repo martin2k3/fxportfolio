@@ -1062,8 +1062,8 @@ ${nav(d, 'work', page)}
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="space-title">${t('Planos del espacio', 'Space shots')}</h2></div>
     <div class="prose">
-      <p class="rv">${t('Los tres planos que abren un corto de grupo: una nave, un planeta y el sol. Los hice yo en Unreal con Space Creator.',
-        'The three opening shots of a group short: a ship, a planet and the sun. I made them in Unreal with Space Creator.')}</p>
+      <p class="rv">${t('Tres planos hechos por mí que abren un corto de ciencia ficción en Unreal Engine.',
+        'Three shots I made that open a sci-fi short in Unreal Engine.')}</p>
     </div>
   </div>
   <div class="wrap">
