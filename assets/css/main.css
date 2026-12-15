@@ -526,3 +526,12 @@ html,body{overflow-x:clip}
 .tv-group{margin-top:clamp(40px,6vw,72px)}
 .tv-group:first-of-type{margin-top:0}
 .tv-h{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);font-weight:400;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(20px,3vw,40px);align-items:start}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:6px;background:#1a1816}
+.gal-model figcaption,.gal-steps p{font-size:14px;color:var(--ash);margin-top:10px;line-height:1.45}
+.gal-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px}
+.gal-steps img{aspect-ratio:3/2;object-fit:cover}
+.gal-steps span{display:block;font-size:11px;color:var(--ember);margin-top:10px;letter-spacing:.08em}
+.gal-steps p{margin-top:4px;font-size:13px}
+@media (max-width:860px){.gal{grid-template-columns:1fr}.gal-steps{grid-template-columns:repeat(2,1fr)}}

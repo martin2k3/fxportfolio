@@ -151,27 +151,42 @@ function projects() {
       ar: '1920/804', final: 'brainrot-final', mode: 'preview', dur: '1:34',
       finalLabel: t('Corto completo con sonido', 'Full film with sound'),
       body: [
-        t('El personaje es mío de principio a fin: un cerebro gelatinoso con dos ojos enormes que camina sobre patas como tentáculos. Lo diseñé, lo esculpí en <strong>ZBrush</strong>, le hice la retopología en <strong>Maya</strong> y lo texturicé en <strong>Substance Painter</strong>.',
-          'The character is mine from start to finish: a jelly-like brain with two huge eyes that walks on tentacle legs. I designed it, sculpted it in <strong>ZBrush</strong>, retopologized it in <strong>Maya</strong> and textured it in <strong>Substance Painter</strong>.'),
-        t('El escenario también: la casa del cerebro es el interior de una cabeza, con un túnel, un sofá y una tele hechos de carne. Lo modelé todo en Maya, lo texturicé en Substance y lo rendericé en <strong>Maya con Arnold</strong>.',
-          'So is the set: the brain’s home is the inside of a head, with a tunnel, a couch and a TV all made of flesh. I modeled it in Maya, textured it in Substance and rendered it in <strong>Maya with Arnold</strong>.'),
-        t('Para no animar nada a mano monté un <strong>sistema procedural en Houdini</strong>, a partir de un setup de patas de CGWiki: dibujo un <strong>path</strong> por donde tiene que ir el personaje, genero unos puntos que lo recorren con <strong>VEX</strong>, los convierto en líneas y las simulo con <strong>Vellum</strong> para que se muevan como tentáculos. Después esas líneas se convierten en el mesh de las patas.',
-          'So that nothing had to be hand-animated I built a <strong>procedural system in Houdini</strong>, starting from a CGWiki leg setup: I draw a <strong>path</strong> for the character to follow, generate points that walk along it with <strong>VEX</strong>, turn them into lines and simulate them with <strong>Vellum</strong> so they move like tentacles. Those lines are then turned into the leg mesh.'),
-        t('Encima va el cerebro, pegado a las patas y simulado también con <strong>Vellum</strong> como un cuerpo blando, así que tiembla y se bambolea siguiéndolas.',
-          'The brain sits on top, attached to the legs and also simulated with <strong>Vellum</strong> as a softbody, so it wobbles and jiggles as it follows them.'),
-        t('En este proyecto probé a usar <strong>constraints dinámicas</strong>: cambiar las propiedades de las constraints de Vellum frame a frame dentro de la propia simulación. Así podía ajustar lo elástico, blando o viscoso que era el cerebro en cada momento jugando con la <strong>stiffness</strong>, la <strong>bend stiffness</strong> y el <strong>damping</strong>. Para el final, a partir del frame en que se derrite bajé la stiffness para que el cerebro perdiera la forma y se <strong>chafara</strong> sobre el sofá.',
-          'In this project I tried out <strong>dynamic constraints</strong>: changing the properties of the Vellum constraints frame by frame inside the simulation itself. That let me tune how elastic, soft or viscous the brain was at each moment by playing with <strong>stiffness</strong>, <strong>bend stiffness</strong> and <strong>damping</strong>. For the ending, from the frame where it melts I lowered the stiffness so the brain lost its shape and <strong>collapsed</strong> into the couch.'),
-        t('Todo lo que sale en la pantalla de la tele también es mío: la interfaz, el menú y los vídeos de dopamina los edité en After Effects y les puse encima un filtro de tele de tubo. Lo enseño más abajo. El montaje final y el diseño de sonido los hice en Premiere.',
-          'Everything on the TV screen is mine too: I edited the interface, the menu and the dopamine videos in After Effects and put a CRT filter over them. I show it further down. I did the final edit and sound design in Premiere.'),
+        t('Lo hice para experimentar con herramientas de Houdini que todavía no había usado, sobre todo <strong>Vellum</strong>, el sistema de simulación de cuerpos blandos. Por eso el protagonista es un cerebro gelatinoso.',
+          'I made it to experiment with Houdini tools I hadn’t used yet, above all <strong>Vellum</strong>, its softbody simulation system. That’s why the main character is a jelly-like brain.'),
+        t('El personaje y el escenario son míos. El cerebro lo esculpí en <strong>ZBrush</strong> y le hice la retopología en <strong>Maya</strong>. La casa, el interior de una cabeza con un túnel, un sofá y una tele de carne, la modelé en Maya. Todo lo texturicé en <strong>Substance Painter</strong> y lo rendericé en <strong>Maya con Arnold</strong>.',
+          'The character and the set are mine. I sculpted the brain in <strong>ZBrush</strong> and retopologized it in <strong>Maya</strong>. Its home, the inside of a head with a tunnel, a couch and a flesh TV, I modeled in Maya. I textured everything in <strong>Substance Painter</strong> and rendered it in <strong>Maya with Arnold</strong>.'),
+        t('Para simular hice una escena de Houdini por plano. Importaba de Maya lo necesario, simplificaba la geometría para que simulara bien y, al terminar, transfería la geometría original con sus UVs a la versión simulada para volver a Maya y renderizar.',
+          'For the simulations I set up one Houdini scene per shot. I brought in what I needed from Maya, simplified the geometry so it would simulate well and, once done, transferred the original geometry and its UVs onto the simulated version to take it back to Maya for rendering.'),
+        t('<strong>Las patas.</strong> En lugar de hacer un rig y animarlo a mano, adapté un setup procedural de CGWiki a mi escena. Dibujo un <strong>path</strong> por donde tiene que caminar el cerebro y lo proyecto sobre el suelo para que detecte los escalones y las irregularidades. Con <strong>VEX</strong>, el sistema convierte ese punto que avanza en unas líneas, como pelos, que pisan el suelo. Luego las convierto en geometría y les doy un pase de <strong>Vellum</strong> para que también sean blandas. Una vez funciona, sacar otra versión de las patas es solo cambiar el path y el ritmo con que lo recorre.',
+          '<strong>The legs.</strong> Instead of building a rig and animating it by hand, I adapted a CGWiki procedural setup to my scene. I draw a <strong>path</strong> for the brain to walk along and project it onto the floor so it picks up the steps and bumps. With <strong>VEX</strong>, the system turns that moving point into hair-like lines that step on the ground. Then I turn them into geometry and give them a <strong>Vellum</strong> pass so they’re soft too. Once it works, a new version of the legs is just a matter of changing the path and how fast it’s walked.'),
+        t('<strong>El cerebro.</strong> No tiene animación propia: lo coloco sobre las patas en el primer frame y le pego la base con una <strong>attach constraint</strong>. Al simular, las patas lo arrastran por la escena mientras él tiembla y se bambolea como gelatina. Después lo uso como colisionador de la membrana de la entrada, una tela de Vellum con los cortes ya marcados que se abren cuando el cerebro empuja con suficiente fuerza.',
+          '<strong>The brain.</strong> It has no animation of its own: I place it on the legs on the first frame and glue its base to them with an <strong>attach constraint</strong>. When simulated, the legs drag it through the scene while it wobbles like jelly. Then I use it as a collider for the membrane at the entrance, a Vellum cloth with pre-cut lines that tear open once the brain pushes hard enough.'),
+        t('<strong>Derretirse.</strong> Fue el mayor reto. Por defecto, Vellum toma las propiedades del primer frame y las mantiene toda la simulación, así que no podía ablandar el cerebro al final. Entré en el propio solver y lo modifiqué para que la <strong>stiffness</strong> dependiera de una constraint que pudiera animar con keyframes, lo que se conoce como <strong>constraints dinámicas</strong>. Con eso controlaba lo elástico o blando que era el cerebro en cada plano, y en el último bajé la stiffness para que se desinflara y se chafara sobre el sofá.',
+          '<strong>Melting.</strong> This was the biggest challenge. By default, Vellum takes the properties from the first frame and keeps them for the whole simulation, so I couldn’t soften the brain at the end. I went inside the solver and changed it so the <strong>stiffness</strong> depended on a constraint I could animate with keyframes, what’s known as <strong>dynamic constraints</strong>. That let me control how elastic or soft the brain was in each shot, and in the last one I dropped the stiffness so it deflated and collapsed into the couch.'),
+        t('Todo lo que sale en la pantalla de la tele también es mío, y además es lo que ilumina la habitación. Lo enseño más abajo. El montaje final y el diseño de sonido los hice en Premiere.',
+          'Everything on the TV screen is mine too, and it’s also what lights the room. I show it further down. I did the final edit and sound design in Premiere.'),
       ],
+      gallery: {
+        title: t('Del modelo al sistema de patas', 'From model to leg system'),
+        model: ['brainrot-model', t('El cerebro esculpido en ZBrush y texturizado en Substance Painter.', 'The brain, sculpted in ZBrush and textured in Substance Painter.')],
+        steps: [
+          ['brainrot-legs-1', t('El escenario importado de Maya.', 'The set, brought in from Maya.')],
+          ['brainrot-legs-2', t('El path por donde camina.', 'The path it walks along.')],
+          ['brainrot-legs-3', t('Las patas que genera el sistema.', 'The legs the system generates.')],
+          ['brainrot-legs-4', t('Las pisadas proyectadas sobre el suelo.', 'The steps projected onto the floor.')],
+          ['brainrot-legs-5', t('Se adaptan a los escalones.', 'They adapt to the steps.')],
+          ['brainrot-legs-6', t('La geometría final de los tentáculos.', 'The final tentacle geometry.')],
+        ],
+      },
       did: [
         [t('Personaje', 'Character'), t('Diseño, escultura en ZBrush, retopología en Maya y texturas en Substance.', 'Design, ZBrush sculpt, Maya retopology and Substance textures.')],
         [t('Escenario', 'Set'), t('Interior de la cabeza y tele de carne modelados en Maya y texturizados en Substance.', 'Head interior and flesh TV modeled in Maya and textured in Substance.')],
-        [t('Patas', 'Legs'), t('Puntos que recorren un path con VEX, convertidos en líneas y simulados con Vellum.', 'Points walking a path with VEX, turned into lines and simulated with Vellum.')],
-        [t('Cuerpo', 'Body'), t('Cerebro blando con Vellum que sigue a las patas.', 'Softbody Vellum brain that follows the legs.')],
-        [t('Derretirse', 'Melt'), t('Constraints dinámicas: stiffness animada frame a frame para que el cerebro se chafe.', 'Dynamic constraints: stiffness animated frame by frame so the brain collapses.')],
+        [t('Patas', 'Legs'), t('Setup procedural adaptado de CGWiki: path proyectado sobre el suelo, líneas con VEX y pase de Vellum.', 'Procedural setup adapted from CGWiki: path projected onto the floor, VEX lines and a Vellum pass.')],
+        [t('Cuerpo', 'Body'), t('Cerebro blando con Vellum, pegado a las patas con una attach constraint.', 'Softbody Vellum brain, glued to the legs with an attach constraint.')],
+        [t('Membrana', 'Membrane'), t('Tela de Vellum con cortes marcados que se rompe cuando el cerebro la empuja.', 'Vellum cloth with pre-cut lines that tears when the brain pushes through.')],
+        [t('Derretirse', 'Melt'), t('Solver de Vellum modificado para animar la stiffness con keyframes (constraints dinámicas).', 'Vellum solver modified to keyframe the stiffness (dynamic constraints).')],
         [t('Render', 'Render'), t('Iluminación y render en Maya con Arnold.', 'Lighting and rendering in Maya with Arnold.')],
-        [t('Tele', 'TV'), t('Interfaz, menú retro, vídeos de dopamina y animación ASCII en After Effects, con filtro CRT.', 'Interface, retro menu, dopamine videos and ASCII animation in After Effects, with a CRT filter.')],
+        [t('Tele', 'TV'), t('Menús diseñados en Photoshop, animación ASCII y efecto CRT propios en After Effects.', 'Menus designed in Photoshop, my own ASCII animation and CRT effect in After Effects.')],
         [t('Montaje', 'Edit'), t('Edición y diseño de sonido del corto completo en Premiere.', 'Editing and sound design of the whole film in Premiere.')],
       ],
       process: [
@@ -181,17 +196,17 @@ function projects() {
       ],
       tv: {
         title: t('Lo que sale en la tele', 'What’s on the TV'),
-        note: t('La tele es la mente del personaje: lo que ve en ella son los estímulos que le llegan a un cerebro. Todo lo que aparece en la pantalla lo edité yo en After Effects y le puse encima un filtro de tele de tubo.',
-          'The TV is the character’s mind: what it watches are the stimuli that reach a brain. I edited everything on the screen in After Effects and put a CRT filter over it.'),
+        note: t('La tele es la mente del personaje: lo que ve en ella son los estímulos que le llegan a un cerebro. Todo lo que sale en pantalla lo hice yo en After Effects, con un efecto de tele de tubo propio que añade ruido, deformación, aberración cromática y glow.',
+          'The TV is the character’s mind: what it watches are the stimuli that reach a brain. I made everything on screen in After Effects, with my own CRT effect that adds noise, warping, chromatic aberration and glow.'),
         groups: [
           { h: t('Los estímulos', 'The stimuli'), items: [
             ['brainrot-dopamine', t('Estimulación rápida de dopamina', 'Fast dopamine stimulation'), t('Un mosaico de vídeos como los que nos llegan a todos: clips de TikTok, videojuegos y series. En el centro hay una escena de Padre de Familia que edité para meter al cerebro dentro. Abajo, el nivel de dopamina que el personaje sube con el mando.', 'A wall of videos like the ones that reach all of us: TikTok clips, video games and TV shows. In the middle there’s a Family Guy scene I edited to put the brain inside it. Below, the dopamine level the character turns up with the remote.'), '2048/858', 'wide'],
             ['brainrot-dopamine-film', t('Así se ve en el corto', 'How it looks in the film'), t('Cuando la dopamina llega al máximo, la pantalla se superpone al cerebro justo antes de que se derrita.', 'When the dopamine maxes out, the screen is laid over the brain just before it melts.'), '2048/858'],
-            ['brainrot-bobross', 'Bob Ross', t('Un vídeo de Bob Ross editado para que el cuadro que pinta sea el propio personaje.', 'A Bob Ross video edited so the painting he’s working on is the character itself.'), '2048/858'],
+            ['brainrot-bobross', 'Bob Ross', t('Un vídeo de Bob Ross editado para que el cuadro que pinta sea el propio personaje. Para el cerebro al estilo Bob Ross y al estilo Padre de Familia partí de una imagen generada con IA, que retoqué en Photoshop e integré y animé en After Effects.', 'A Bob Ross video edited so the painting he’s working on is the character itself. For the Bob Ross-style and Family Guy-style brain I started from an AI-generated image, which I fixed in Photoshop and integrated and animated in After Effects.'), '2048/858'],
           ] },
           { h: t('El look retro en ASCII', 'The retro ASCII look'), items: [
-            ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('La pantalla de encendido sale del Visible Human Project, unas imágenes de cortes muy finos de una cabeza real que, puestas una detrás de otra, recorren su interior. De izquierda a derecha: las imágenes originales, el mismo vídeo con el fondo quitado y el resultado con mi efecto ASCII de After Effects, que convierte cada corte en X, @, 0 y 1.', 'The boot screen comes from the Visible Human Project, images of very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed, and the result with my After Effects ASCII effect, which turns every slice into X, @, 0 and 1.'), '2048/858', 'wide'],
-            ['brainrot-menu', t('Menú retro', 'Retro menu'), t('La interfaz de la tele, diseñada como un ordenador antiguo. El mismo efecto ASCII hace girar al cerebro en la esquina.', 'The TV interface, designed like an old computer. The same ASCII effect spins the brain in the corner.'), '2048/858', 'side'],
+            ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('La pantalla de encendido sale del Visible Human Project, unas imágenes de cortes muy finos de una cabeza real que, puestas una detrás de otra, recorren su interior. De izquierda a derecha: las imágenes originales, el mismo vídeo con el fondo quitado y el resultado con mi efecto ASCII de After Effects: pixela la imagen y cambia cada píxel por un carácter según su brillo (@ en las zonas claras, 0 en las oscuras, y X y 1 entre medias) con el color original.', 'The boot screen comes from the Visible Human Project, images of very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed, and the result with my After Effects ASCII effect: it pixelates the image and swaps every pixel for a character based on its brightness (@ in the bright areas, 0 in the dark ones, X and 1 in between) using the original colour.'), '2048/858', 'wide'],
+            ['brainrot-menu', t('Menú retro', 'Retro menu'), t('La interfaz de la tele, diseñada en Photoshop como un ordenador antiguo y animada en After Effects. El mismo efecto ASCII hace girar al cerebro en la esquina.', 'The TV interface, designed in Photoshop like an old computer and animated in After Effects. The same ASCII effect spins the brain in the corner.'), '2048/858', 'side'],
           ] },
         ],
       },
@@ -562,6 +577,18 @@ ${nav(d, 'work', page)}
     </div>
   </div>
 </section>
+
+${p.gallery ? `<section class="p-block" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="gal-title">${p.gallery.title}</h2></div>
+    <div class="gal">
+      <figure class="gal-model rv"><img src="${a}img/${p.gallery.model[0]}.jpg?v=${V}" alt="${p.gallery.model[1]}" loading="lazy" width="800" height="544"><figcaption>${p.gallery.model[1]}</figcaption></figure>
+      <ol class="gal-steps">
+        ${p.gallery.steps.map(([f, c], i) => `<li class="rv${i % 2 ? ' rv-d1' : ''}"><img src="${a}img/${f}.jpg?v=${V}" alt="${c}" loading="lazy"><span class="mono">0${i + 1}</span><p>${c}</p></li>`).join('\n        ')}
+      </ol>
+    </div>
+  </div>
+</section>` : ''}
 
 ${p.compare ? `<section class="p-block" aria-labelledby="cmp-title">
   <div class="wrap">

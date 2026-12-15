@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../../en/proyectos/brain-rot.html">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=mxop74ng">
+<link rel="stylesheet" href="../../assets/css/main.css?v=mxopc4c9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,22 +78,41 @@
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="how-title">How I made it</h2><p class="kicker rv rv-d1">Experimental animated short · solo project</p></div>
     <div class="prose">
-      <p class="rv">The character is mine from start to finish: a jelly-like brain with two huge eyes that walks on tentacle legs. I designed it, sculpted it in <strong>ZBrush</strong>, retopologized it in <strong>Maya</strong> and textured it in <strong>Substance Painter</strong>.</p>
-      <p class="rv">So is the set: the brain’s home is the inside of a head, with a tunnel, a couch and a TV all made of flesh. I modeled it in Maya, textured it in Substance and rendered it in <strong>Maya with Arnold</strong>.</p>
-      <p class="rv">So that nothing had to be hand-animated I built a <strong>procedural system in Houdini</strong>, starting from a CGWiki leg setup: I draw a <strong>path</strong> for the character to follow, generate points that walk along it with <strong>VEX</strong>, turn them into lines and simulate them with <strong>Vellum</strong> so they move like tentacles. Those lines are then turned into the leg mesh.</p>
-      <p class="rv">The brain sits on top, attached to the legs and also simulated with <strong>Vellum</strong> as a softbody, so it wobbles and jiggles as it follows them.</p>
-      <p class="rv">In this project I tried out <strong>dynamic constraints</strong>: changing the properties of the Vellum constraints frame by frame inside the simulation itself. That let me tune how elastic, soft or viscous the brain was at each moment by playing with <strong>stiffness</strong>, <strong>bend stiffness</strong> and <strong>damping</strong>. For the ending, from the frame where it melts I lowered the stiffness so the brain lost its shape and <strong>collapsed</strong> into the couch.</p>
-      <p class="rv">Everything on the TV screen is mine too: I edited the interface, the menu and the dopamine videos in After Effects and put a CRT filter over them. I show it further down. I did the final edit and sound design in Premiere.</p>
+      <p class="rv">I made it to experiment with Houdini tools I hadn’t used yet, above all <strong>Vellum</strong>, its softbody simulation system. That’s why the main character is a jelly-like brain.</p>
+      <p class="rv">The character and the set are mine. I sculpted the brain in <strong>ZBrush</strong> and retopologized it in <strong>Maya</strong>. Its home, the inside of a head with a tunnel, a couch and a flesh TV, I modeled in Maya. I textured everything in <strong>Substance Painter</strong> and rendered it in <strong>Maya with Arnold</strong>.</p>
+      <p class="rv">For the simulations I set up one Houdini scene per shot. I brought in what I needed from Maya, simplified the geometry so it would simulate well and, once done, transferred the original geometry and its UVs onto the simulated version to take it back to Maya for rendering.</p>
+      <p class="rv"><strong>The legs.</strong> Instead of building a rig and animating it by hand, I adapted a CGWiki procedural setup to my scene. I draw a <strong>path</strong> for the brain to walk along and project it onto the floor so it picks up the steps and bumps. With <strong>VEX</strong>, the system turns that moving point into hair-like lines that step on the ground. Then I turn them into geometry and give them a <strong>Vellum</strong> pass so they’re soft too. Once it works, a new version of the legs is just a matter of changing the path and how fast it’s walked.</p>
+      <p class="rv"><strong>The brain.</strong> It has no animation of its own: I place it on the legs on the first frame and glue its base to them with an <strong>attach constraint</strong>. When simulated, the legs drag it through the scene while it wobbles like jelly. Then I use it as a collider for the membrane at the entrance, a Vellum cloth with pre-cut lines that tear open once the brain pushes hard enough.</p>
+      <p class="rv"><strong>Melting.</strong> This was the biggest challenge. By default, Vellum takes the properties from the first frame and keeps them for the whole simulation, so I couldn’t soften the brain at the end. I went inside the solver and changed it so the <strong>stiffness</strong> depended on a constraint I could animate with keyframes, what’s known as <strong>dynamic constraints</strong>. That let me control how elastic or soft the brain was in each shot, and in the last one I dropped the stiffness so it deflated and collapsed into the couch.</p>
+      <p class="rv">Everything on the TV screen is mine too, and it’s also what lights the room. I show it further down. I did the final edit and sound design in Premiere.</p>
       <ul class="did">
         <li class="rv"><span class="t">Character</span><p>Design, ZBrush sculpt, Maya retopology and Substance textures.</p></li>
         <li class="rv"><span class="t">Set</span><p>Head interior and flesh TV modeled in Maya and textured in Substance.</p></li>
-        <li class="rv"><span class="t">Legs</span><p>Points walking a path with VEX, turned into lines and simulated with Vellum.</p></li>
-        <li class="rv"><span class="t">Body</span><p>Softbody Vellum brain that follows the legs.</p></li>
-        <li class="rv"><span class="t">Melt</span><p>Dynamic constraints: stiffness animated frame by frame so the brain collapses.</p></li>
+        <li class="rv"><span class="t">Legs</span><p>Procedural setup adapted from CGWiki: path projected onto the floor, VEX lines and a Vellum pass.</p></li>
+        <li class="rv"><span class="t">Body</span><p>Softbody Vellum brain, glued to the legs with an attach constraint.</p></li>
+        <li class="rv"><span class="t">Membrane</span><p>Vellum cloth with pre-cut lines that tears when the brain pushes through.</p></li>
+        <li class="rv"><span class="t">Melt</span><p>Vellum solver modified to keyframe the stiffness (dynamic constraints).</p></li>
         <li class="rv"><span class="t">Render</span><p>Lighting and rendering in Maya with Arnold.</p></li>
-        <li class="rv"><span class="t">TV</span><p>Interface, retro menu, dopamine videos and ASCII animation in After Effects, with a CRT filter.</p></li>
+        <li class="rv"><span class="t">TV</span><p>Menus designed in Photoshop, my own ASCII animation and CRT effect in After Effects.</p></li>
         <li class="rv"><span class="t">Edit</span><p>Editing and sound design of the whole film in Premiere.</p></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="gal-title">From model to leg system</h2></div>
+    <div class="gal">
+      <figure class="gal-model rv"><img src="../../img/brainrot-model.jpg?v=mxopc4c9" alt="The brain, sculpted in ZBrush and textured in Substance Painter." loading="lazy" width="800" height="544"><figcaption>The brain, sculpted in ZBrush and textured in Substance Painter.</figcaption></figure>
+      <ol class="gal-steps">
+        <li class="rv"><img src="../../img/brainrot-legs-1.jpg?v=mxopc4c9" alt="The set, brought in from Maya." loading="lazy"><span class="mono">01</span><p>The set, brought in from Maya.</p></li>
+        <li class="rv rv-d1"><img src="../../img/brainrot-legs-2.jpg?v=mxopc4c9" alt="The path it walks along." loading="lazy"><span class="mono">02</span><p>The path it walks along.</p></li>
+        <li class="rv"><img src="../../img/brainrot-legs-3.jpg?v=mxopc4c9" alt="The legs the system generates." loading="lazy"><span class="mono">03</span><p>The legs the system generates.</p></li>
+        <li class="rv rv-d1"><img src="../../img/brainrot-legs-4.jpg?v=mxopc4c9" alt="The steps projected onto the floor." loading="lazy"><span class="mono">04</span><p>The steps projected onto the floor.</p></li>
+        <li class="rv"><img src="../../img/brainrot-legs-5.jpg?v=mxopc4c9" alt="They adapt to the steps." loading="lazy"><span class="mono">05</span><p>They adapt to the steps.</p></li>
+        <li class="rv rv-d1"><img src="../../img/brainrot-legs-6.jpg?v=mxopc4c9" alt="The final tentacle geometry." loading="lazy"><span class="mono">06</span><p>The final tentacle geometry.</p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -104,7 +123,7 @@
 
 <section class="p-block" aria-labelledby="tv-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="tv-title">What’s on the TV</h2><p class="rv rv-d1 ash">The TV is the character’s mind: what it watches are the stimuli that reach a brain. I edited everything on the screen in After Effects and put a CRT filter over it.</p></div>
+    <div class="work-head"><h2 class="rv" id="tv-title">What’s on the TV</h2><p class="rv rv-d1 ash">The TV is the character’s mind: what it watches are the stimuli that reach a brain. I made everything on screen in After Effects, with my own CRT effect that adds noise, warping, chromatic aberration and glow.</p></div>
     <div class="tv-group">
       <h3 class="tv-h rv">The stimuli</h3>
       <div class="clips">
@@ -118,7 +137,7 @@
         </div>
         <div class="clip rv">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../../media/brainrot-bobross.mp4" data-poster="../../img/brainrot-bobross.jpg" style="--ar:2048/858"></div>
-          <h3>Bob Ross</h3><p>A Bob Ross video edited so the painting he’s working on is the character itself.</p>
+          <h3>Bob Ross</h3><p>A Bob Ross video edited so the painting he’s working on is the character itself. For the Bob Ross-style and Family Guy-style brain I started from an AI-generated image, which I fixed in Photoshop and integrated and animated in After Effects.</p>
         </div>
       </div>
     </div>
@@ -127,11 +146,11 @@
       <div class="clips">
         <div class="clip wide rv">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../../media/brainrot-scan.mp4" data-poster="../../img/brainrot-scan.jpg" style="--ar:2048/858"></div>
-          <h3>From scan to ASCII</h3><p>The boot screen comes from the Visible Human Project, images of very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed, and the result with my After Effects ASCII effect, which turns every slice into X, @, 0 and 1.</p>
+          <h3>From scan to ASCII</h3><p>The boot screen comes from the Visible Human Project, images of very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed, and the result with my After Effects ASCII effect: it pixelates the image and swaps every pixel for a character based on its brightness (@ in the bright areas, 0 in the dark ones, X and 1 in between) using the original colour.</p>
         </div>
         <div class="clip side rv rv-d1">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../../media/brainrot-menu.mp4" data-poster="../../img/brainrot-menu.jpg" style="--ar:2048/858"></div>
-          <div><h3>Retro menu</h3><p>The TV interface, designed like an old computer. The same ASCII effect spins the brain in the corner.</p></div>
+          <div><h3>Retro menu</h3><p>The TV interface, designed in Photoshop like an old computer and animated in After Effects. The same ASCII effect spins the brain in the corner.</p></div>
         </div>
       </div>
     </div>
@@ -186,6 +205,6 @@
   </div>
 </section>
 </main>
-<script src="../../assets/js/main.js?v=mxop74ng" defer></script>
+<script src="../../assets/js/main.js?v=mxopc4c9" defer></script>
 </body>
 </html>
