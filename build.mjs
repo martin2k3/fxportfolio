@@ -324,8 +324,8 @@ function contact(depth) {
   </div>
   <div class="wrap">
     <h1 id="contact-title" class="rv">${t('Contacto', 'Contact')}</h1>
-    <p class="lead rv rv-d1">${t('Busco mi primer puesto como FX Artist en un estudio. Si quieres contactarme, escríbeme.',
-      'I’m looking for my first FX Artist role in a studio. If you’d like to get in touch, write to me.')}</p>
+    <p class="lead rv rv-d1">${t('Busco mi primer puesto como FX Artist, pero me apunto a cualquier proyecto audiovisual: efectos, comp, modelado, edición o sonido. Escríbeme.',
+      'I’m looking for my first FX Artist role, but I’m up for any audiovisual project: effects, comp, modeling, editing or sound. Get in touch.')}</p>
     <div class="rv rv-d2 mail-row">
       <a class="mail" href="mailto:${SITE.email}" data-copy="${SITE.email}" data-cursor="${t('Copiar', 'Copy')}">${SITE.email}</a>
       <span class="copy-state" aria-live="polite">${t('Clic para copiar', 'Click to copy')}</span>
