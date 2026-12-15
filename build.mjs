@@ -729,7 +729,7 @@ ${nav(d, 'work', page)}
 
 <section class="p-main" id="trailer" aria-label="${t('Tráiler', 'Trailer')}">
   <div class="wrap">
-    <div class="player rv" data-player data-mode="preview" data-label="${t('Ver tráiler', 'Watch trailer')}" data-src="${a}media/ramen-trailer.mp4" data-poster="${a}img/ramen-trailer.jpg" style="--ar:1920/816"></div>
+    <div class="player rv" data-player data-mode="preview" data-label="${t('Ver con sonido', 'Play with sound')}" data-src="${a}media/ramen-trailer.mp4" data-poster="${a}img/ramen-trailer.jpg" style="--ar:1920/816"></div>
     <div class="caption mono"><span>${t('Tráiler oficial', 'Official trailer')} · 0:41</span><span>Brooder Lab · La Salle</span></div>
   </div>
 </section>
@@ -825,7 +825,7 @@ ${nav(d, 'work', page)}
 
 <section class="p-main" aria-label="Teaser">
   <div class="wrap">
-    <div class="player rv" data-player data-mode="preview" data-label="${t('Ver teaser', 'Watch teaser')}" data-src="${a}media/zorbo/teaser.mp4" data-src-sm="${a}media/zorbo/teaser-sm.mp4" data-poster="${a}img/zorbo-teaser.jpg" style="aspect-ratio:16/9"></div>
+    <div class="player rv" data-player data-mode="preview" data-label="${t('Ver con sonido', 'Play with sound')}" data-src="${a}media/zorbo/teaser.mp4" data-src-sm="${a}media/zorbo/teaser-sm.mp4" data-poster="${a}img/zorbo-teaser.jpg" style="aspect-ratio:16/9"></div>
     <div class="caption mono"><span>Teaser · 0:47</span><span>${t('Un vistazo al <b class="hl">juego en desarrollo</b>', 'A look at the <b class="hl">game in development</b>')}</span></div>
   </div>
 </section>
