@@ -801,6 +801,7 @@ ${scripts(d)}`;
 /* ------------------------------------------------------------------ */
 /* ZORBO'S REPAIRS                                                     */
 /* ------------------------------------------------------------------ */
+const ALIEN_STEPS = false;
 function zorboPage() {
   const d = L === 'es' ? 1 : 2, a = A(d);
   const page = 'proyectos/zorbos-repairs.html';
@@ -845,7 +846,20 @@ ${nav(d, 'work', page)}
   </div>
 </section>
 
-${nextBlock('zorbos-repairs', d)}
+${ALIEN_STEPS ? `<section class="p-block" aria-labelledby="char-title">
+  <div class="wrap p-block-grid">
+    <div><h2 class="rv" id="char-title">${t('El alien', 'The alien')}</h2><p class="kicker rv rv-d1">${t('Del boceto al juego', 'From sketch to game')}</p></div>
+    <div class="prose"><p class="rv">${t('Lo dibujé a lápiz y lo llevé hasta el juego: modelado, rig y animación.', 'I drew it in pencil and took it all the way into the game: modeling, rigging and animation.')}</p></div>
+  </div>
+  <div class="wrap">
+    <ol class="steps rv">
+      <li><figure><div class="st-media st-paper"><img src="${a}img/zorbo/alien-sketch.jpg" alt="${t('Boceto a lápiz del alien', 'Pencil sketch of the alien')}" width="950" height="1000" loading="lazy"></div><figcaption class="mono">${t('Boceto', 'Sketch')}</figcaption></figure></li>
+      <li><figure><div class="st-media"><img src="${a}img/zorbo/alien-game.jpg" alt="${t('El alien dentro del juego', 'The alien in the game')}" width="634" height="778" loading="lazy"></div><figcaption class="mono">${t('En el juego', 'In the game')}</figcaption></figure></li>
+    </ol>
+  </div>
+</section>
+
+` : ''}${nextBlock('zorbos-repairs', d)}
 </main>
 ${footer(d)}
 ${scripts(d)}`;
@@ -900,7 +914,7 @@ ${nav(d, 'work', page)}
   </div>
   <div class="wrap">
     <figure class="mascot-proc rv">
-      <div class="mp-sketch"><img src="${a}img/nodal/mascot-sketch.jpg" alt="${t('Tres bocetos de la mascota de NODAL en mi libreta; el elegido es el segundo', 'Three sketches of the NODAL mascot in my notebook; the chosen one is the second')}" width="1400" height="776" loading="lazy"><span class="mp-tag mono">${t('Bocetos', 'Sketches')}</span></div>
+      <div class="mp-sketch"><img src="${a}img/nodal/mascot-sketch.jpg" alt="${t('Tres bocetos de la mascota de NODAL en mi libreta; el elegido es el segundo', 'Three sketches of the NODAL mascot in my notebook; the chosen one is the second')}" width="1400" height="855" loading="lazy"><span class="mp-tag mono">${t('Bocetos', 'Sketches')}</span></div>
       <div class="mp-final" data-mascot>
         <svg viewBox="-50 -60 500 520" role="img" aria-label="${t('La mascota de NODAL, versión final', 'The NODAL mascot, final version')}"><g class="mp-group"><g class="mp-ant"><line x1="200" y1="190" x2="40" y2="50" stroke="#0b0a09" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="190" x2="360" y2="50" stroke="#0b0a09" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="50" r="10" fill="#0b0a09"/><circle cx="360" cy="50" r="10" fill="#0b0a09"/><line x1="200" y1="190" x2="200" y2="374" stroke="#0b0a09" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="386" r="12" fill="#0b0a09"/></g><circle cx="200" cy="190" r="130" fill="#0b0a09"/><ellipse class="mp-pupil" cx="185" cy="180" rx="24" ry="24" fill="#f3f2ef"/></g></svg>
         <span class="mp-tag mono">${t('Versión final', 'Final version')}</span>
@@ -918,8 +932,8 @@ ${nav(d, 'work', page)}
       <div>
         <h3>MADERAUCO</h3>
         <p class="ash">${t('Maderera de Talca, Chile · web en construcción', 'Timber company in Talca, Chile · site in progress')}</p>
-        <p>${t('Llevé la dirección de arte de su web y redibujé su logo en vectores. En la portada, un tronco gira hasta convertirse en un tablón con el nombre de la marca.',
-          'I led the art direction of their website and redrew their logo as vectors. On the homepage, a log turns into a plank carved with the brand name.')}</p>
+        <p>${t('Les hice un rebranding: logo nuevo, tipografía y colores de marca. Con esa identidad diseñé su web entera, y en la portada añadimos un tronco que gira hasta convertirse en un tablón con su nombre.',
+          'I rebranded them: a new logo, typefaces and brand colors. With that identity I designed their whole website, and on the home page we added a log that spins until it turns into a plank with their name.')}</p>
         <a class="btn" href="${web}proyectos/maderauco/" target="_blank" rel="noopener">${t('Ver en la web de NODAL', 'See it on the NODAL site')} <span class="arrow">${arrow}</span></a>
       </div>
     </article>

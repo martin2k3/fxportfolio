@@ -636,7 +636,7 @@ html,body{overflow-x:clip}
 /* NODAL: del boceto a la mascota */
 .mascot-proc{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(12px,1.4vw,20px);margin-top:clamp(28px,4vh,44px)}
 .mp-sketch,.mp-final{position:relative;border-radius:10px;overflow:hidden}
-.mp-sketch{background:#f3f1ec}
+.mp-sketch{background:#fafaf8}
 .mp-sketch img{width:100%;height:100%;object-fit:cover;display:block}
 .mp-final{background:#f3f2ef;display:flex;align-items:center;justify-content:center;aspect-ratio:auto}
 .mp-final svg{width:72%;height:auto;max-height:90%;overflow:visible}
@@ -646,5 +646,14 @@ html,body{overflow-x:clip}
 .caption .hl{color:var(--ember);font-weight:inherit}
 @media (max-width:700px){
   .mp-sketch{aspect-ratio:1.2}
-  .mp-sketch img{object-fit:cover;object-position:50% 60%;transform:scale(1.7);transform-origin:50% 60%;padding:0}
+  .mp-sketch img{object-fit:cover;object-position:50% 52%;transform:scale(1.75);transform-origin:50% 52%;padding:0}
 }
+/* Zorbo: del boceto al juego */
+.steps{list-style:none;padding:0;margin:clamp(28px,4vh,44px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(12px,1.4vw,20px)}
+.steps figure{margin:0}
+.st-media{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1a1816}
+.st-media img{width:100%;height:100%;object-fit:cover;display:block}
+.st-paper{background:#fff}
+.st-paper img{object-fit:contain;padding:6%}
+.steps figcaption{margin-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ash)}
+@media (min-width:701px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}}
