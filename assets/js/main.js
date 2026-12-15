@@ -133,8 +133,11 @@ const players = [];
 function pauseOthers(except) {
   players.forEach(p => { if (p !== except && !p.v.muted && !p.v.paused) { p.v.pause(); } });
 }
+/* En pantallas pequeñas, los vídeos más pesados cargan su versión de 720p */
+const SMALL = matchMedia('(max-width: 800px)').matches;
+const pickSrc = src => SMALL && /\/(reel|brainrot-final|ramen-fxreel|ramen-fire)\.mp4$/.test(src) ? src.replace(/\.mp4$/, '-sm.mp4') : src;
 function buildPlayer(root) {
-  const src = root.dataset.src, poster = root.dataset.poster || '';
+  const src = pickSrc(root.dataset.src), poster = root.dataset.poster || '';
   const mode = root.dataset.mode || 'ambient'; // ambient | preview | click
   const label = root.dataset.label || (EN ? 'Play with sound' : 'Ver con sonido');
   const hasSound = root.dataset.sound !== 'none';

@@ -547,3 +547,5 @@ html,body{overflow-x:clip}
 .spot:hover .spot-ic{transform:rotate(-6deg) scale(1.08);opacity:1}
 .spot-ic{width:30px;height:30px;top:clamp(16px,1.8vw,22px);right:clamp(16px,1.8vw,22px);opacity:.85}
 .spot .k{padding-right:40px}
+.spot h3{padding-right:38px}
+@media (max-width:620px){.spot-ic{width:26px;height:26px}}
