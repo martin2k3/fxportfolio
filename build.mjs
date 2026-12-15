@@ -181,13 +181,18 @@ function projects() {
       ],
       tv: {
         title: t('Lo que sale en la tele', 'What’s on the TV'),
-        note: t('La tele es la mente del personaje. Todo lo que aparece en ella lo hice yo en After Effects.', 'The TV is the character’s mind. Everything that appears on it I made in After Effects.'),
-        items: [
-          ['brainrot-bobross', 'Bob Ross', t('Edité un vídeo de Bob Ross para que el cuadro que pinta sea el propio personaje, y le añadí un filtro de tele de tubo.', 'I edited a Bob Ross video so the painting he’s working on is the character itself, and added a CRT TV filter.'), '2048/858'],
-          ['brainrot-menu', t('Menú retro', 'Retro menu'), t('Interfaz de ordenador antiguo diseñada y animada por mí, con el cerebro girando en ASCII.', 'An old-computer interface I designed and animated, with the brain spinning in ASCII.'), '2048/858'],
-          ['brainrot-boot', t('Encendido', 'Boot screen'), t('Lo que sale al encender la tele: un escáner de una cabeza humana por capas, del Visible Human Project, convertido en ASCII con un efecto propio.', 'What appears when the TV turns on: a slice-by-slice scan of a human head from the Visible Human Project, turned into ASCII with my own effect.'), '2048/858'],
-          ['brainrot-dopamine', t('Dopamina', 'Dopamine'), t('Los ajustes de «estimulación rápida de dopamina» que llevan al cerebro a derretirse.', 'The “fast dopamine stimulation” settings that push the brain to melt.'), '2048/858'],
-          ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('A la izquierda, las imágenes originales del Visible Human Project: cortes muy finos de una cabeza real que, puestos uno detrás de otro, recorren su interior. Les quité el fondo y, con un efecto propio en After Effects, convertí cada corte en caracteres (X, @, 0 y 1), que es lo que sale en la tele, a la derecha.', 'On the left, the original Visible Human Project images: very thin slices of a real head that, played one after another, travel through its inside. I removed the background and, with my own After Effects effect, turned every slice into characters (X, @, 0 and 1), which is what appears on the TV, on the right.'), '2048/858', true],
+        note: t('La tele es la mente del personaje: lo que ve en ella son los estímulos que le llegan a un cerebro. Todo lo que aparece en la pantalla lo edité yo en After Effects y le puse encima un filtro de tele de tubo.',
+          'The TV is the character’s mind: what it watches are the stimuli that reach a brain. I edited everything on the screen in After Effects and put a CRT filter over it.'),
+        groups: [
+          { h: t('Los estímulos', 'The stimuli'), items: [
+            ['brainrot-dopamine', t('Estimulación rápida de dopamina', 'Fast dopamine stimulation'), t('Un mosaico de vídeos como los que nos llegan a todos: clips de TikTok, videojuegos y series. En el centro hay una escena de Padre de Familia que edité para meter al cerebro dentro. Abajo, el nivel de dopamina que el personaje sube con el mando.', 'A wall of videos like the ones that reach all of us: TikTok clips, video games and TV shows. In the middle there’s a Family Guy scene I edited to put the brain inside it. Below, the dopamine level the character turns up with the remote.'), '2048/858', 'wide'],
+            ['brainrot-dopamine-film', t('Así se ve en el corto', 'How it looks in the film'), t('Cuando la dopamina llega al máximo, la pantalla se superpone al cerebro justo antes de que se derrita.', 'When the dopamine maxes out, the screen is laid over the brain just before it melts.'), '2048/858'],
+            ['brainrot-bobross', 'Bob Ross', t('Un vídeo de Bob Ross editado para que el cuadro que pinta sea el propio personaje.', 'A Bob Ross video edited so the painting he’s working on is the character itself.'), '2048/858'],
+          ] },
+          { h: t('El look retro en ASCII', 'The retro ASCII look'), items: [
+            ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('La pantalla de encendido sale del Visible Human Project, unas imágenes de cortes muy finos de una cabeza real que, puestas una detrás de otra, recorren su interior. De izquierda a derecha: las imágenes originales, el mismo vídeo con el fondo quitado y el resultado con mi efecto ASCII de After Effects, que convierte cada corte en X, @, 0 y 1.', 'The boot screen comes from the Visible Human Project, images of very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed, and the result with my After Effects ASCII effect, which turns every slice into X, @, 0 and 1.'), '2048/858', 'wide'],
+            ['brainrot-menu', t('Menú retro', 'Retro menu'), t('La interfaz de la tele, diseñada como un ordenador antiguo. El mismo efecto ASCII hace girar al cerebro en la esquina.', 'The TV interface, designed like an old computer. The same ASCII effect spins the brain in the corner.'), '2048/858', 'side'],
+          ] },
         ],
       },
     },
@@ -581,13 +586,15 @@ ${p.breakdown ? `<section class="p-block" aria-labelledby="bd-title">
 ${p.tv ? `<section class="p-block" aria-labelledby="tv-title">
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="tv-title">${p.tv.title}</h2><p class="rv rv-d1 ash">${p.tv.note}</p></div>
-    <div class="clips">
-      ${p.tv.items.map(([f, h, tx, ar, wide], i) => `<div class="clip${wide ? ' wide' : ''} rv${i % 2 ? ' rv-d1' : ''}">
-        <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/${f}.mp4" data-poster="${a}img/${f}.jpg" style="--ar:${ar}"></div>
-        <h3>${h}</h3>
-        <p>${tx}</p>
-      </div>`).join('\n      ')}
-    </div>
+    ${p.tv.groups.map(g => `<div class="tv-group">
+      <h3 class="tv-h rv">${g.h}</h3>
+      <div class="clips">
+        ${g.items.map(([f, h, tx, ar, cls], i) => `<div class="clip${cls ? ' ' + cls : ''} rv${i % 2 ? ' rv-d1' : ''}">
+          <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/${f}.mp4" data-poster="${a}img/${f}.jpg" style="--ar:${ar}"></div>
+          ${cls === 'side' ? `<div><h3>${h}</h3><p>${tx}</p></div>` : `<h3>${h}</h3><p>${tx}</p>`}
+        </div>`).join('\n        ')}
+      </div>
+    </div>`).join('\n    ')}
   </div>
 </section>` : ''}
 

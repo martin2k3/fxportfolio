@@ -523,3 +523,6 @@ html,body{overflow-x:clip}
 .menu-open .nav{transform:none!important;opacity:1!important}
 .laurels.five{grid-template-columns:repeat(5,1fr)}
 @media (max-width:1000px){.laurels.five{grid-template-columns:repeat(2,1fr)}.laurels.five .goya{grid-column:1/-1;aspect-ratio:auto;min-height:150px}}
+.tv-group{margin-top:clamp(40px,6vw,72px)}
+.tv-group:first-of-type{margin-top:0}
+.tv-h{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);font-weight:400;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
