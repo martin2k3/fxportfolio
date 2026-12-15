@@ -37,6 +37,20 @@ function splitChars(el) {
 }
 $$('[data-split]').forEach(splitChars);
 
+/* Títulos grandes: la palabra más larga tiene que caber entera (en móvil, «INTEGRATION» no se parte). */
+function fitTitle(el) {
+  el.style.fontSize = '';
+  const w = el.clientWidth;
+  const widest = Math.max(...$$('.word', el).map(s => s.scrollWidth));
+  if (widest > w) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * w / widest * 0.98) + 'px';
+}
+const titles = $$('.p-title[data-split]');
+const fitAll = () => titles.forEach(fitTitle);
+fitAll();
+document.fonts && document.fonts.ready.then(fitAll);
+let fitW = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== fitW) { fitW = innerWidth; fitAll(); } }, { passive: true });
+
 /* ------------------------------------------------------------------ */
 /* Revelado inicial del hero */
 function ready() { document.documentElement.classList.add('ready'); }

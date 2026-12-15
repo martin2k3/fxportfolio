@@ -558,7 +558,7 @@ html,body{overflow-x:clip}
 .site-footer .footer{margin-top:0;border-top:0;padding-top:26px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .contact-page .contact-links{margin-top:36px}
 /* Ramen: cuadrícula de planos */
-.shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,4vh,40px)}
+.shot-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,4vh,40px)}
 .shot-card{display:block;width:100%;text-align:left;color:inherit}
 .shot-thumb{position:relative;display:block;aspect-ratio:1920/812;overflow:hidden;border-radius:6px;background:#111}
 .shot-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out),filter .5s}
@@ -742,3 +742,11 @@ html,body{overflow-x:clip}
 .cb-link:hover h2{transform:translateX(2vw)}
 .cb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:clamp(18px,3vh,30px)}
 .contact-banner .mail{font-size:clamp(18px,2vw,28px)}
+
+/* Móvil: nada encima de los vídeos que tape más de lo justo */
+@media (max-width:700px){
+  .sound-chip{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%}
+  .sound-chip .st{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .compare .lab{top:8px;font-size:9.5px;padding:4px 8px}.compare .lab.l{left:8px}.compare .lab.r{right:8px}
+  .compare .knob{width:38px;height:38px;margin:-19px 0 0 -19px}
+}
