@@ -900,12 +900,12 @@ ${nav(d, 'work', page)}
   </div>
   <div class="wrap">
     <figure class="mascot-proc rv">
-      <div class="mp-sketch"><img src="${a}img/nodal/mascot-sketch.jpg" alt="${t('Tres bocetos de la mascota de NODAL en mi libreta; el elegido es el segundo', 'Three sketches of the NODAL mascot in my notebook; the chosen one is the second')}" width="1400" height="776" loading="lazy"><span class="mp-tag mono">${t('Boceto', 'Sketch')}</span></div>
+      <div class="mp-sketch"><img src="${a}img/nodal/mascot-sketch.jpg" alt="${t('Tres bocetos de la mascota de NODAL en mi libreta; el elegido es el segundo', 'Three sketches of the NODAL mascot in my notebook; the chosen one is the second')}" width="1400" height="776" loading="lazy"><span class="mp-tag mono">${t('Bocetos', 'Sketches')}</span></div>
       <div class="mp-final" data-mascot>
         <svg viewBox="-50 -60 500 520" role="img" aria-label="${t('La mascota de NODAL, versión final', 'The NODAL mascot, final version')}"><g class="mp-group"><g class="mp-ant"><line x1="200" y1="190" x2="40" y2="50" stroke="#0b0a09" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="190" x2="360" y2="50" stroke="#0b0a09" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="50" r="10" fill="#0b0a09"/><circle cx="360" cy="50" r="10" fill="#0b0a09"/><line x1="200" y1="190" x2="200" y2="374" stroke="#0b0a09" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="386" r="12" fill="#0b0a09"/></g><circle cx="200" cy="190" r="130" fill="#0b0a09"/><ellipse class="mp-pupil" cx="185" cy="180" rx="24" ry="24" fill="#f3f2ef"/></g></svg>
         <span class="mp-tag mono">${t('Versión final', 'Final version')}</span>
       </div>
-      <figcaption>${t('Tres opciones en la libreta. Me quedé con la segunda y la llevé a digital.', 'Three options in my notebook. I picked the second one and took it digital.')}</figcaption>
+      <figcaption>${t('Mis bocetos a boli: tres opciones. Me quedé con la segunda y la llevé a digital.', 'My pen sketches: three options. I picked the second one and took it digital.')}</figcaption>
     </figure>
   </div>
 </section>
