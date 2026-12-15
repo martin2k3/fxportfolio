@@ -555,5 +555,38 @@ html,body{overflow-x:clip}
 .contact-page{min-height:100vh;min-height:100svh;display:flex;align-items:center;border-top:0;padding:calc(var(--nav-h) + 40px) 0 60px}
 .screen-contact main{padding-top:0}
 .site-footer{border-top:1px solid var(--line)}
-.site-footer .footer{margin-top:0;border-top:0;padding:26px 0 30px}
+.site-footer .footer{margin-top:0;border-top:0;padding-top:26px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .contact-page .contact-links{margin-top:36px}
+/* Ramen: cuadrícula de planos */
+.shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,4vh,40px)}
+.shot-card{display:block;width:100%;text-align:left;color:inherit}
+.shot-thumb{position:relative;display:block;aspect-ratio:1920/812;overflow:hidden;border-radius:6px;background:#111}
+.shot-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out),filter .5s}
+.shot-play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(11,10,9,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+.shot-play svg{width:18px;height:18px;margin-left:2px}
+.shot-card:hover .shot-thumb img,.shot-card:focus-visible .shot-thumb img{transform:scale(1.04)}
+.shot-card:hover .shot-play{background:var(--ember);color:var(--carbon);border-color:var(--ember)}
+.shot-txt{display:block;padding-top:12px}
+.shot-txt b{display:block;font-family:var(--f-display);font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:clamp(20px,1.7vw,26px);line-height:1.05}
+.shot-txt span{display:block;color:var(--ash);font-size:15px;margin-top:4px}
+#shot-modal .modal-box{width:min(100%,1600px)}
+.shot-video{display:block;width:100%;aspect-ratio:1920/812;background:#000;border-radius:6px}
+.shot-title{margin-top:12px;color:var(--ash)}
+/* Ramen: fuego estilizado */
+.look-media{display:grid;gap:clamp(28px,4vh,44px);margin-top:clamp(28px,4vh,44px)}
+.look-media figcaption{color:var(--ash);font-size:15px;margin-top:12px;max-width:62ch}
+.look-cmp{position:relative}
+.cmp-tag{position:absolute;top:14px;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:rgba(11,10,9,.6);padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+.cmp-tag.l{left:14px}.cmp-tag.r{right:14px}
+/* Ramen: modelado y texturas */
+.props{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,20px);margin-top:clamp(24px,4vh,40px)}
+.props img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#1a1a1a}
+.props span{display:block;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ash);margin-top:10px}
+@media (max-width:900px){.shot-grid{grid-template-columns:repeat(2,1fr)}.props{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){
+  .shot-grid{grid-template-columns:1fr;gap:26px}
+  .shot-txt b{font-size:24px}
+  #shot-modal{padding:0 10px}
+  #shot-modal .modal-close{top:-56px}
+  .cmp-tag{top:8px;font-size:10px;padding:4px 8px}.cmp-tag.l{left:8px}.cmp-tag.r{right:8px}
+}

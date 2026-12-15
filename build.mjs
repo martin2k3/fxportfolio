@@ -234,6 +234,7 @@ const alt = (depth, page) => (L === 'es' ? A(depth) + 'en/' + page : A(depth) + 
 /* PIEZAS COMUNES                                                      */
 /* ------------------------------------------------------------------ */
 const ICO = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
   in: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.61 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
   yt: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.2 3.2z"/></svg>',
@@ -338,6 +339,15 @@ function footer(depth) {
   <a href="${R(depth)}legal.html">${t('Aviso legal y privacidad', 'Legal & privacy')}</a>
 </div></footer>`;
 }
+
+const shotModal = () => `<div class="modal" id="shot-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="${t('Plano', 'Shot')}">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close>${t('Cerrar', 'Close')} <i>✕</i></button>
+    <video class="shot-video" controls playsinline loop preload="none"></video>
+    <p class="shot-title mono"></p>
+  </div>
+</div>`;
 
 const reelModal = depth => `<div class="modal" id="reel-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Reel 2026">
   <div class="modal-bg" data-close></div>
@@ -506,7 +516,7 @@ function screenPage(d, key) {
         ['popsolver', 'POP', t('Simulación', 'Simulation'), t('Partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particles: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
         ['vellumsolver', 'Vellum', t('Simulación', 'Simulation'), t('Tela y cuerpos blandos: una capa, fideos o un cerebro de gelatina.', 'Cloth and softbodies: a cape, noodles or a jelly brain.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
         ['nuke', 'Comp', 'Nuke', t('Integro y cierro mis planos sobre la imagen real.', 'I integrate and finish my shots over the live plate.'), [['Snow Integration', 'snow-integration'], ['The Batman', 'the-batman']]],
-        ['substance', t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
+        ['substance', t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
         ['premiere', t('Edición y sonido', 'Editing & sound'), 'Premiere · After Effects', t('Montaje, diseño de sonido y motion graphics.', 'Editing, sound design and motion graphics.'), [['Reel 2026', 'index.html#reel'], ['Brain Rot', 'brain-rot']]],
       ].map(([ic, h, k, tx, w], i) => `<article class="spot rv${i % 4 ? ' rv-d' + Math.min(i % 4, 3) : ''}">
         <img class="spot-ic" src="${a}img/icons/${ic}.png" alt="" width="48" height="48" loading="lazy">
@@ -666,12 +676,12 @@ function ramenPage() {
   const d = L === 'es' ? 1 : 2, a = A(d);
   const page = 'proyectos/ramen-for-two.html';
   const shots = [
-    ['00:00', 0, t('Bajo el agua', 'Underwater'), t('Burbujas estilizadas: una simulación de humo con Pyro que arrastra partículas advectadas.', 'Stylized bubbles: a Pyro smoke sim driving advected particles.')],
-    ['00:10', 10, t('El fogón', 'The stove'), t('Llama de gas estilizada. Todas las simulaciones, el lookdev y el pipeline de comp.', 'Stylized gas flame. All simulations, lookdev and comp pipeline.')],
-    ['00:18', 18, t('La olla', 'The pot'), t('Pyro estilizado, espuma con Flip, agua que se desborda con Flip y burbujas procedurales.', 'Stylized Pyro, FLIP foam, FLIP water boiling over and procedural bubbles.')],
-    ['00:21', 21, t('La sartén', 'The pan'), t('Llamarada estilizada con Pyro al prender la sartén.', 'Stylized Pyro flare-up as the pan catches fire.')],
-    ['00:24', 24, t('El incendio', 'The fire'), t('Fuego con aspecto de acuarela que llena el plano. Simulaciones, lookdev y comp.', 'Watercolor-style fire filling the frame. Simulations, lookdev and comp.')],
-    ['00:45', 45, t('El cuenco', 'The bowl'), t('Llama de vela y vapor con Pyro; fideos con Vellum softbody y caldo con fluidos.', 'Pyro candle flame and steam; Vellum softbody noodles and fluid broth.')],
+    ['underwater', t('Bajo el agua', 'Underwater'), t('Burbujas: humo con Pyro que arrastra partículas.', 'Bubbles: Pyro smoke driving particles.')],
+    ['stove', t('El fogón', 'The stove'), t('Llama de gas estilizada con Pyro.', 'Stylized Pyro gas flame.')],
+    ['pot', t('La olla', 'The pot'), t('Pyro, espuma y agua que se desborda con Flip.', 'Pyro, plus FLIP foam and water boiling over.')],
+    ['pan', t('La sartén', 'The pan'), t('Llamarada con Pyro al prender la sartén.', 'Pyro flare-up as the pan catches fire.')],
+    ['fire', t('El incendio', 'The fire'), t('Fuego acuarela que llena el plano.', 'Watercolor fire filling the frame.')],
+    ['bowl', t('El bol de ramen', 'The ramen bowl'), t('Fideos con Vellum, caldo, vapor y velas.', 'Vellum noodles, broth, steam and candles.')],
   ];
   const W = [
     ['win', t('Candidata a mejor cortometraje de animación', 'Best Animated Short Film candidate'), t('Premios Goya', 'Goya Awards')],
@@ -713,19 +723,16 @@ ${nav(d, 'work', page)}
 
 <section class="p-block" aria-labelledby="role-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="role-title">${t('Mi papel', 'My role')}</h2><p class="kicker rv rv-d1">${t('Lead FX Artist en un equipo de diez personas y varios colaboradores.', 'Lead FX Artist in a team of ten plus several collaborators.')}</p></div>
+    <div><h2 class="rv" id="role-title">${t('Mi papel', 'My role')}</h2><p class="kicker rv rv-d1">Lead FX Artist</p></div>
     <div class="prose">
-      <p class="rv">${t('Era nuestro proyecto final de carrera y tuve la oportunidad de ser el <strong>Lead FX Artist</strong>. Desarrollé el <strong>look de los efectos</strong> en Houdini, Maya y Nuke, monté el pipeline de FX, lideré y revisé los planos del resto del equipo e <strong>hice yo la mayoría</strong>.',
-        'It was our final university project and I had the chance to be the <strong>Lead FX Artist</strong>. I developed the <strong>look of the FX</strong> in Houdini, Maya and Nuke, set up the FX pipeline, led and reviewed the rest of the team’s shots and <strong>delivered most of them myself</strong>.')}</p>
-      <p class="rv">${t('El corto tiene un acabado pictórico, así que el fuego no podía ser realista: tenía que parecer pintado. Buena parte del trabajo fue encontrar ese <strong>Pyro estilizado tipo acuarela</strong> y hacer que funcionara igual en todos los planos.',
-        'The film has a painterly finish, so the fire couldn’t be realistic: it had to look painted. A big part of the job was finding that <strong>watercolor-style Pyro</strong> and making it hold up across every shot.')}</p>
-      <p class="rv">${t('Además de los FX, hice parte del modelado, el texturizado, el comp, la edición y el sonido.', 'Besides FX, I also did modeling, texturing, comp, editing and sound.')}</p>
+      <p class="rv">${t('Era nuestro proyecto de final de carrera. Como <strong>Lead FX</strong> desarrollé el look de los efectos, monté el pipeline de FX, revisé los planos del equipo e <strong>hice yo la mayoría</strong>.',
+        'It was our graduation film. As <strong>Lead FX</strong> I developed the look of the effects, set up the FX pipeline, reviewed the team’s shots and <strong>delivered most of them myself</strong>.')}</p>
       <ul class="did">
-        <li class="rv"><span class="t">Pyro</span><p>${t('Fuego estilizado a pequeña y gran escala, llamas de gas, vela y vapor.', 'Small and large-scale stylized fire, gas flames, candle and steam.')}</p></li>
-        <li class="rv"><span class="t">Flip</span><p>${t('Espuma y agua desbordándose en la olla, a pequeña escala.', 'Small-scale foam and water boiling over in the pot.')}</p></li>
-        <li class="rv"><span class="t">Vellum</span><p>${t('Fideos como softbody dentro del cuenco de ramen.', 'Softbody noodles inside the ramen bowl.')}</p></li>
-        <li class="rv"><span class="t">POP</span><p>${t('Burbujas advectadas por una simulación de humo bajo el agua.', 'Bubbles advected by an underwater smoke simulation.')}</p></li>
-        <li class="rv"><span class="t">Lead</span><p>${t('Look de los FX, pipeline y revisión de los planos del equipo.', 'FX look, pipeline and reviewing the team’s shots.')}</p></li>
+        <li class="rv"><span class="t">Pyro</span><p>${t('Fuego estilizado, llamas de gas, velas y vapor.', 'Stylized fire, gas flames, candles and steam.')}</p></li>
+        <li class="rv"><span class="t">Flip</span><p>${t('Espuma y agua que se desborda en la olla.', 'Foam and water boiling over in the pot.')}</p></li>
+        <li class="rv"><span class="t">Vellum</span><p>${t('Los fideos del ramen, como softbody.', 'The ramen noodles, as softbody.')}</p></li>
+        <li class="rv"><span class="t">POP</span><p>${t('Burbujas bajo el agua.', 'Underwater bubbles.')}</p></li>
+        <li class="rv"><span class="t">${t('Más', 'Also')}</span><p>${t('Modelado, texturas, comp y edición.', 'Modeling, texturing, comp and editing.')}</p></li>
       </ul>
     </div>
   </div>
@@ -733,44 +740,43 @@ ${nav(d, 'work', page)}
 
 <section class="p-block" aria-labelledby="fx-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="fx-title">${t('Mis planos de FX', 'My FX shots')}</h2><p class="rv rv-d1 ash">${t('Reel con todos los efectos que hice para el corto, con sus breakdowns. Elige un plano para saltar a él.', 'Reel with all the effects I made for the film, with breakdowns. Pick a shot to jump to it.')}</p></div>
-    <div class="player rv" id="ramen-reel" data-player data-mode="preview" data-label="${t('Ver con sonido', 'Play with sound')}" data-src="${a}media/ramen-fxreel.mp4" data-poster="${a}img/ramen-fxreel.jpg" style="aspect-ratio:16/9"></div>
-    <ul class="shots">
-      ${shots.map(([tc, s, b, de]) => `<li class="rv"><span class="tc">${tc}</span><b>${b}</b><p>${de}</p><button data-seek="${s}" data-target="ramen-reel">${t('Ir al plano →', 'Jump to shot →')}</button></li>`).join('\n      ')}
+    <div class="work-head"><h2 class="rv" id="fx-title">${t('Mis planos', 'My shots')}</h2><p class="rv rv-d1 ash">${t('Toca un plano para verlo en grande.', 'Tap a shot to watch it big.')}</p></div>
+    <ul class="shot-grid">
+      ${shots.map(([f, h, de], i) => `<li class="rv${i % 3 ? ' rv-d' + (i % 3) : ''}"><button class="shot-card" data-open-shot data-src="${a}media/ramen-shots/${f}.mp4" data-src-sm="${a}media/ramen-shots/${f}-sm.mp4" data-title="${h}">
+        <span class="shot-thumb"><img src="${a}media/ramen-shots/${f}.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true">${ICO.play}</span></span>
+        <span class="shot-txt"><b>${h}</b><span>${de}</span></span>
+      </button></li>`).join('\n      ')}
     </ul>
-  </div>
-</section>
-
-<section class="p-block" aria-labelledby="seq-title">
-  <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="seq-title">${t('En el corto', 'In the film')}</h2><p class="rv rv-d1 ash">${t('Así se ven los efectos dentro del montaje final, con su música y sonido.', 'How the effects look in the final cut, with music and sound.')}</p></div>
-    <div class="clips">
-      <div class="clip wide rv">
-        <div class="player" data-player data-mode="ambient" data-src="${a}media/ramen-fire.mp4" data-poster="${a}img/ramen.jpg" style="--ar:1920/804"></div>
-        <h3>${t('La secuencia del incendio', 'The fire sequence')}</h3>
-        <p>${t('Del fuego en la sartén a la habitación en llamas: el momento en el que el fuego pasa de ser un efecto a contar la historia.', 'From the pan fire to the room in flames: the moment the fire stops being an effect and starts telling the story.')}</p>
-      </div>
-      <div class="clip side rv">
-        <div class="player" data-player data-mode="preview" data-label="${t('Ver anuncio', 'Watch spot')}" data-src="${a}media/ramen-forque.mp4" data-poster="${a}img/ramen-forque.jpg" style="--ar:4/3"></div>
-        <div>
-          <h3>${t('Anuncio de festivales', 'Festival spot')}</h3>
-          <p>${t('La pieza que hicimos para los Premios Forqué, con los laureles del recorrido del corto.', 'The spot we made for the Forqué Awards, with the laurels from the film’s festival run.')}</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
 <section class="p-block" aria-labelledby="look-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="look-title">${t('Look del fuego', 'Fire look')}</h2><p class="kicker rv rv-d1">${t('Lookdev en Houdini', 'Lookdev in Houdini')}</p></div>
+    <div><h2 class="rv" id="look-title">${t('Fuego estilizado', 'Stylized fire')}</h2><p class="kicker rv rv-d1">Houdini · Maya · Nuke</p></div>
     <div class="prose">
-      <p class="rv">${t('Antes de simular ningún plano hice pruebas para encontrar un fuego que pareciera pintado: formas más simples, bordes marcados y una paleta cálida que encajara con el resto del corto. Compáralo con el fuego de la secuencia de arriba.',
-        'Before simulating any shot I ran tests to find a fire that looked painted: simpler shapes, defined edges and a warm palette that matched the rest of the film. Compare it with the fire in the sequence above.')}</p>
+      <p class="rv">${t('El corto es pictórico, así que el fuego tenía que parecer <strong>acuarela</strong>. Lo simulé con Pyro en Houdini, lo rendericé en Maya y lo convertí en acuarela en comp con Nuke. Un mismo setup para todos los planos.',
+        'The film is painterly, so the fire had to look like <strong>watercolor</strong>. I simulated it with Pyro in Houdini, rendered it in Maya and turned it into watercolor in comp with Nuke. One setup for every shot.')}</p>
     </div>
   </div>
-  <div class="wrap" style="margin-top:32px">
-    <div class="player rv" data-player data-mode="ambient" data-sound="none" data-src="${a}media/process/ramen-fire-lookdev.mp4" data-poster="${a}media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
+  <div class="wrap look-media">
+    <figure class="rv">
+      <div class="player" data-player data-mode="ambient" data-src="${a}media/ramen-fire.mp4" data-poster="${a}img/ramen.jpg" style="--ar:1920/804"></div>
+      <figcaption>${t('En la cocina el fuego es realista. Cuando se descontrola, se vuelve acuarela.', 'In the kitchen the fire is realistic. When it gets out of control, it turns into watercolor.')}</figcaption>
+    </figure>
+    <figure class="rv look-cmp">
+      <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/process/ramen-fire-lookdev.mp4" data-poster="${a}media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
+      <span class="cmp-tag l">${t('Comp en Nuke', 'Nuke comp')}</span><span class="cmp-tag r">${t('Render de Maya', 'Maya render')}</span>
+      <figcaption>${t('La misma simulación: a la derecha, tal cual sale del render; a la izquierda, después de la comp.', 'The same simulation: on the right, straight out of the render; on the left, after comp.')}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="props-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="props-title">${t('Modelado y texturas', 'Modeling & texturing')}</h2><p class="rv rv-d1 ash">${t('También modelé y texturicé parte de la cocina.', 'I also modeled and textured part of the kitchen.')}</p></div>
+    <ul class="props">
+      ${[['stove', t('Cocina de gas', 'Gas stove')], ['microwave', t('Microondas', 'Microwave')], ['salt', t('Salero', 'Salt jar')], ['spatula', t('Espátula', 'Spatula')]].map(([f, c], i) => `<li class="rv${i ? ' rv-d' + Math.min(i, 3) : ''}"><img src="${a}img/ramen-props/${f}.jpg" alt="${c}" loading="lazy"><span>${c}</span></li>`).join('\n      ')}
+    </ul>
   </div>
 </section>
 
@@ -786,8 +792,9 @@ ${nav(d, 'work', page)}
 </section>
 
 ${nextBlock('ramen-for-two', d)}
-${footer(d)}
 </main>
+${footer(d)}
+${shotModal()}
 ${scripts(d)}`;
 }
 

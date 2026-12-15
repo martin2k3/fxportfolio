@@ -272,6 +272,29 @@ $$('[data-player]').forEach(buildPlayer);
   addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
 })();
 
+/* Planos de Ramen: cuadrícula que abre cada plano en grande */
+(function shotModal() {
+  const m = $('#shot-modal'); if (!m) return;
+  const v = $('.shot-video', m), title = $('.shot-title', m);
+  let lastFocus;
+  const open = b => {
+    lastFocus = b;
+    v.src = SMALL && b.dataset.srcSm ? b.dataset.srcSm : b.dataset.src;
+    title.textContent = b.dataset.title || '';
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    players.forEach(p => p.v.pause());
+    v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    setTimeout(() => $('.modal-close', m).focus(), 50);
+  };
+  const close = () => {
+    m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+    v.pause(); v.removeAttribute('src'); v.load(); lastFocus && lastFocus.focus();
+  };
+  $$('[data-open-shot]').forEach(b => b.addEventListener('click', () => open(b)));
+  $$('[data-close]', m).forEach(b => b.addEventListener('click', close));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
+})();
+
 /* ------------------------------------------------------------------ */
 /* Vista previa en vídeo que sigue al cursor en la lista de trabajos   */
 (function hoverPreview() {

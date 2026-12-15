@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../../en/proyectos/ramen-for-two.html">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=mxp3u9wi">
+<link rel="stylesheet" href="../../assets/css/main.css?v=mxp4kl24">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -76,17 +76,15 @@
 
 <section class="p-block" aria-labelledby="role-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="role-title">My role</h2><p class="kicker rv rv-d1">Lead FX Artist in a team of ten plus several collaborators.</p></div>
+    <div><h2 class="rv" id="role-title">My role</h2><p class="kicker rv rv-d1">Lead FX Artist</p></div>
     <div class="prose">
-      <p class="rv">It was our final university project and I had the chance to be the <strong>Lead FX Artist</strong>. I developed the <strong>look of the FX</strong> in Houdini, Maya and Nuke, set up the FX pipeline, led and reviewed the rest of the team’s shots and <strong>delivered most of them myself</strong>.</p>
-      <p class="rv">The film has a painterly finish, so the fire couldn’t be realistic: it had to look painted. A big part of the job was finding that <strong>watercolor-style Pyro</strong> and making it hold up across every shot.</p>
-      <p class="rv">Besides FX, I also did modeling, texturing, comp, editing and sound.</p>
+      <p class="rv">It was our graduation film. As <strong>Lead FX</strong> I developed the look of the effects, set up the FX pipeline, reviewed the team’s shots and <strong>delivered most of them myself</strong>.</p>
       <ul class="did">
-        <li class="rv"><span class="t">Pyro</span><p>Small and large-scale stylized fire, gas flames, candle and steam.</p></li>
-        <li class="rv"><span class="t">Flip</span><p>Small-scale foam and water boiling over in the pot.</p></li>
-        <li class="rv"><span class="t">Vellum</span><p>Softbody noodles inside the ramen bowl.</p></li>
-        <li class="rv"><span class="t">POP</span><p>Bubbles advected by an underwater smoke simulation.</p></li>
-        <li class="rv"><span class="t">Lead</span><p>FX look, pipeline and reviewing the team’s shots.</p></li>
+        <li class="rv"><span class="t">Pyro</span><p>Stylized fire, gas flames, candles and steam.</p></li>
+        <li class="rv"><span class="t">Flip</span><p>Foam and water boiling over in the pot.</p></li>
+        <li class="rv"><span class="t">Vellum</span><p>The ramen noodles, as softbody.</p></li>
+        <li class="rv"><span class="t">POP</span><p>Underwater bubbles.</p></li>
+        <li class="rv"><span class="t">Also</span><p>Modeling, texturing, comp and editing.</p></li>
       </ul>
     </div>
   </div>
@@ -94,48 +92,65 @@
 
 <section class="p-block" aria-labelledby="fx-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="fx-title">My FX shots</h2><p class="rv rv-d1 ash">Reel with all the effects I made for the film, with breakdowns. Pick a shot to jump to it.</p></div>
-    <div class="player rv" id="ramen-reel" data-player data-mode="preview" data-label="Play with sound" data-src="../../media/ramen-fxreel.mp4" data-poster="../../img/ramen-fxreel.jpg" style="aspect-ratio:16/9"></div>
-    <ul class="shots">
-      <li class="rv"><span class="tc">00:00</span><b>Underwater</b><p>Stylized bubbles: a Pyro smoke sim driving advected particles.</p><button data-seek="0" data-target="ramen-reel">Jump to shot →</button></li>
-      <li class="rv"><span class="tc">00:10</span><b>The stove</b><p>Stylized gas flame. All simulations, lookdev and comp pipeline.</p><button data-seek="10" data-target="ramen-reel">Jump to shot →</button></li>
-      <li class="rv"><span class="tc">00:18</span><b>The pot</b><p>Stylized Pyro, FLIP foam, FLIP water boiling over and procedural bubbles.</p><button data-seek="18" data-target="ramen-reel">Jump to shot →</button></li>
-      <li class="rv"><span class="tc">00:21</span><b>The pan</b><p>Stylized Pyro flare-up as the pan catches fire.</p><button data-seek="21" data-target="ramen-reel">Jump to shot →</button></li>
-      <li class="rv"><span class="tc">00:24</span><b>The fire</b><p>Watercolor-style fire filling the frame. Simulations, lookdev and comp.</p><button data-seek="24" data-target="ramen-reel">Jump to shot →</button></li>
-      <li class="rv"><span class="tc">00:45</span><b>The bowl</b><p>Pyro candle flame and steam; Vellum softbody noodles and fluid broth.</p><button data-seek="45" data-target="ramen-reel">Jump to shot →</button></li>
+    <div class="work-head"><h2 class="rv" id="fx-title">My shots</h2><p class="rv rv-d1 ash">Tap a shot to watch it big.</p></div>
+    <ul class="shot-grid">
+      <li class="rv"><button class="shot-card" data-open-shot data-src="../../media/ramen-shots/underwater.mp4" data-src-sm="../../media/ramen-shots/underwater-sm.mp4" data-title="Underwater">
+        <span class="shot-thumb"><img src="../../media/ramen-shots/underwater.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>Underwater</b><span>Bubbles: Pyro smoke driving particles.</span></span>
+      </button></li>
+      <li class="rv rv-d1"><button class="shot-card" data-open-shot data-src="../../media/ramen-shots/stove.mp4" data-src-sm="../../media/ramen-shots/stove-sm.mp4" data-title="The stove">
+        <span class="shot-thumb"><img src="../../media/ramen-shots/stove.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>The stove</b><span>Stylized Pyro gas flame.</span></span>
+      </button></li>
+      <li class="rv rv-d2"><button class="shot-card" data-open-shot data-src="../../media/ramen-shots/pot.mp4" data-src-sm="../../media/ramen-shots/pot-sm.mp4" data-title="The pot">
+        <span class="shot-thumb"><img src="../../media/ramen-shots/pot.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>The pot</b><span>Pyro, plus FLIP foam and water boiling over.</span></span>
+      </button></li>
+      <li class="rv"><button class="shot-card" data-open-shot data-src="../../media/ramen-shots/pan.mp4" data-src-sm="../../media/ramen-shots/pan-sm.mp4" data-title="The pan">
+        <span class="shot-thumb"><img src="../../media/ramen-shots/pan.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>The pan</b><span>Pyro flare-up as the pan catches fire.</span></span>
+      </button></li>
+      <li class="rv rv-d1"><button class="shot-card" data-open-shot data-src="../../media/ramen-shots/fire.mp4" data-src-sm="../../media/ramen-shots/fire-sm.mp4" data-title="The fire">
+        <span class="shot-thumb"><img src="../../media/ramen-shots/fire.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>The fire</b><span>Watercolor fire filling the frame.</span></span>
+      </button></li>
+      <li class="rv rv-d2"><button class="shot-card" data-open-shot data-src="../../media/ramen-shots/bowl.mp4" data-src-sm="../../media/ramen-shots/bowl-sm.mp4" data-title="The ramen bowl">
+        <span class="shot-thumb"><img src="../../media/ramen-shots/bowl.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>The ramen bowl</b><span>Vellum noodles, broth, steam and candles.</span></span>
+      </button></li>
     </ul>
-  </div>
-</section>
-
-<section class="p-block" aria-labelledby="seq-title">
-  <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="seq-title">In the film</h2><p class="rv rv-d1 ash">How the effects look in the final cut, with music and sound.</p></div>
-    <div class="clips">
-      <div class="clip wide rv">
-        <div class="player" data-player data-mode="ambient" data-src="../../media/ramen-fire.mp4" data-poster="../../img/ramen.jpg" style="--ar:1920/804"></div>
-        <h3>The fire sequence</h3>
-        <p>From the pan fire to the room in flames: the moment the fire stops being an effect and starts telling the story.</p>
-      </div>
-      <div class="clip side rv">
-        <div class="player" data-player data-mode="preview" data-label="Watch spot" data-src="../../media/ramen-forque.mp4" data-poster="../../img/ramen-forque.jpg" style="--ar:4/3"></div>
-        <div>
-          <h3>Festival spot</h3>
-          <p>The spot we made for the Forqué Awards, with the laurels from the film’s festival run.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
 <section class="p-block" aria-labelledby="look-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="look-title">Fire look</h2><p class="kicker rv rv-d1">Lookdev in Houdini</p></div>
+    <div><h2 class="rv" id="look-title">Stylized fire</h2><p class="kicker rv rv-d1">Houdini · Maya · Nuke</p></div>
     <div class="prose">
-      <p class="rv">Before simulating any shot I ran tests to find a fire that looked painted: simpler shapes, defined edges and a warm palette that matched the rest of the film. Compare it with the fire in the sequence above.</p>
+      <p class="rv">The film is painterly, so the fire had to look like <strong>watercolor</strong>. I simulated it with Pyro in Houdini, rendered it in Maya and turned it into watercolor in comp with Nuke. One setup for every shot.</p>
     </div>
   </div>
-  <div class="wrap" style="margin-top:32px">
-    <div class="player rv" data-player data-mode="ambient" data-sound="none" data-src="../../media/process/ramen-fire-lookdev.mp4" data-poster="../../media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
+  <div class="wrap look-media">
+    <figure class="rv">
+      <div class="player" data-player data-mode="ambient" data-src="../../media/ramen-fire.mp4" data-poster="../../img/ramen.jpg" style="--ar:1920/804"></div>
+      <figcaption>In the kitchen the fire is realistic. When it gets out of control, it turns into watercolor.</figcaption>
+    </figure>
+    <figure class="rv look-cmp">
+      <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../../media/process/ramen-fire-lookdev.mp4" data-poster="../../media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
+      <span class="cmp-tag l">Nuke comp</span><span class="cmp-tag r">Maya render</span>
+      <figcaption>The same simulation: on the right, straight out of the render; on the left, after comp.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="props-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="props-title">Modeling & texturing</h2><p class="rv rv-d1 ash">I also modeled and textured part of the kitchen.</p></div>
+    <ul class="props">
+      <li class="rv"><img src="../../img/ramen-props/stove.jpg" alt="Gas stove" loading="lazy"><span>Gas stove</span></li>
+      <li class="rv rv-d1"><img src="../../img/ramen-props/microwave.jpg" alt="Microwave" loading="lazy"><span>Microwave</span></li>
+      <li class="rv rv-d2"><img src="../../img/ramen-props/salt.jpg" alt="Salt jar" loading="lazy"><span>Salt jar</span></li>
+      <li class="rv rv-d3"><img src="../../img/ramen-props/spatula.jpg" alt="Spatula" loading="lazy"><span>Spatula</span></li>
+    </ul>
   </div>
 </section>
 
@@ -182,13 +197,21 @@
   <div class="next-bg" aria-hidden="true"><img src="../../img/brainrot.jpg" alt="" loading="lazy"></div>
   <div class="wrap"><span class="mono">Next project</span><h2>Brain Rot</h2></div>
 </a>
+</main>
 <footer class="site-footer"><div class="wrap footer mono">
   <span>© <span data-year>2026</span> Martín Cid</span>
   <span>Barcelona</span>
   <a href="mailto:martin.cid.chico@gmail.com">martin.cid.chico@gmail.com</a>
   <a href="../../en/legal.html">Legal & privacy</a>
 </div></footer>
-</main>
-<script src="../../assets/js/main.js?v=mxp3u9wi" defer></script>
+<div class="modal" id="shot-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shot">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close>Close <i>✕</i></button>
+    <video class="shot-video" controls playsinline loop preload="none"></video>
+    <p class="shot-title mono"></p>
+  </div>
+</div>
+<script src="../../assets/js/main.js?v=mxp4kl24" defer></script>
 </body>
 </html>

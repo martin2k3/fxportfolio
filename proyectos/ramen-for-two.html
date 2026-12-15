@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../en/proyectos/ramen-for-two.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=mxp3u9wi">
+<link rel="stylesheet" href="../assets/css/main.css?v=mxp4kl24">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -76,17 +76,15 @@
 
 <section class="p-block" aria-labelledby="role-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="role-title">Mi papel</h2><p class="kicker rv rv-d1">Lead FX Artist en un equipo de diez personas y varios colaboradores.</p></div>
+    <div><h2 class="rv" id="role-title">Mi papel</h2><p class="kicker rv rv-d1">Lead FX Artist</p></div>
     <div class="prose">
-      <p class="rv">Era nuestro proyecto final de carrera y tuve la oportunidad de ser el <strong>Lead FX Artist</strong>. Desarrollé el <strong>look de los efectos</strong> en Houdini, Maya y Nuke, monté el pipeline de FX, lideré y revisé los planos del resto del equipo e <strong>hice yo la mayoría</strong>.</p>
-      <p class="rv">El corto tiene un acabado pictórico, así que el fuego no podía ser realista: tenía que parecer pintado. Buena parte del trabajo fue encontrar ese <strong>Pyro estilizado tipo acuarela</strong> y hacer que funcionara igual en todos los planos.</p>
-      <p class="rv">Además de los FX, hice parte del modelado, el texturizado, el comp, la edición y el sonido.</p>
+      <p class="rv">Era nuestro proyecto de final de carrera. Como <strong>Lead FX</strong> desarrollé el look de los efectos, monté el pipeline de FX, revisé los planos del equipo e <strong>hice yo la mayoría</strong>.</p>
       <ul class="did">
-        <li class="rv"><span class="t">Pyro</span><p>Fuego estilizado a pequeña y gran escala, llamas de gas, vela y vapor.</p></li>
-        <li class="rv"><span class="t">Flip</span><p>Espuma y agua desbordándose en la olla, a pequeña escala.</p></li>
-        <li class="rv"><span class="t">Vellum</span><p>Fideos como softbody dentro del cuenco de ramen.</p></li>
-        <li class="rv"><span class="t">POP</span><p>Burbujas advectadas por una simulación de humo bajo el agua.</p></li>
-        <li class="rv"><span class="t">Lead</span><p>Look de los FX, pipeline y revisión de los planos del equipo.</p></li>
+        <li class="rv"><span class="t">Pyro</span><p>Fuego estilizado, llamas de gas, velas y vapor.</p></li>
+        <li class="rv"><span class="t">Flip</span><p>Espuma y agua que se desborda en la olla.</p></li>
+        <li class="rv"><span class="t">Vellum</span><p>Los fideos del ramen, como softbody.</p></li>
+        <li class="rv"><span class="t">POP</span><p>Burbujas bajo el agua.</p></li>
+        <li class="rv"><span class="t">Más</span><p>Modelado, texturas, comp y edición.</p></li>
       </ul>
     </div>
   </div>
@@ -94,48 +92,65 @@
 
 <section class="p-block" aria-labelledby="fx-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="fx-title">Mis planos de FX</h2><p class="rv rv-d1 ash">Reel con todos los efectos que hice para el corto, con sus breakdowns. Elige un plano para saltar a él.</p></div>
-    <div class="player rv" id="ramen-reel" data-player data-mode="preview" data-label="Ver con sonido" data-src="../media/ramen-fxreel.mp4" data-poster="../img/ramen-fxreel.jpg" style="aspect-ratio:16/9"></div>
-    <ul class="shots">
-      <li class="rv"><span class="tc">00:00</span><b>Bajo el agua</b><p>Burbujas estilizadas: una simulación de humo con Pyro que arrastra partículas advectadas.</p><button data-seek="0" data-target="ramen-reel">Ir al plano →</button></li>
-      <li class="rv"><span class="tc">00:10</span><b>El fogón</b><p>Llama de gas estilizada. Todas las simulaciones, el lookdev y el pipeline de comp.</p><button data-seek="10" data-target="ramen-reel">Ir al plano →</button></li>
-      <li class="rv"><span class="tc">00:18</span><b>La olla</b><p>Pyro estilizado, espuma con Flip, agua que se desborda con Flip y burbujas procedurales.</p><button data-seek="18" data-target="ramen-reel">Ir al plano →</button></li>
-      <li class="rv"><span class="tc">00:21</span><b>La sartén</b><p>Llamarada estilizada con Pyro al prender la sartén.</p><button data-seek="21" data-target="ramen-reel">Ir al plano →</button></li>
-      <li class="rv"><span class="tc">00:24</span><b>El incendio</b><p>Fuego con aspecto de acuarela que llena el plano. Simulaciones, lookdev y comp.</p><button data-seek="24" data-target="ramen-reel">Ir al plano →</button></li>
-      <li class="rv"><span class="tc">00:45</span><b>El cuenco</b><p>Llama de vela y vapor con Pyro; fideos con Vellum softbody y caldo con fluidos.</p><button data-seek="45" data-target="ramen-reel">Ir al plano →</button></li>
+    <div class="work-head"><h2 class="rv" id="fx-title">Mis planos</h2><p class="rv rv-d1 ash">Toca un plano para verlo en grande.</p></div>
+    <ul class="shot-grid">
+      <li class="rv"><button class="shot-card" data-open-shot data-src="../media/ramen-shots/underwater.mp4" data-src-sm="../media/ramen-shots/underwater-sm.mp4" data-title="Bajo el agua">
+        <span class="shot-thumb"><img src="../media/ramen-shots/underwater.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>Bajo el agua</b><span>Burbujas: humo con Pyro que arrastra partículas.</span></span>
+      </button></li>
+      <li class="rv rv-d1"><button class="shot-card" data-open-shot data-src="../media/ramen-shots/stove.mp4" data-src-sm="../media/ramen-shots/stove-sm.mp4" data-title="El fogón">
+        <span class="shot-thumb"><img src="../media/ramen-shots/stove.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>El fogón</b><span>Llama de gas estilizada con Pyro.</span></span>
+      </button></li>
+      <li class="rv rv-d2"><button class="shot-card" data-open-shot data-src="../media/ramen-shots/pot.mp4" data-src-sm="../media/ramen-shots/pot-sm.mp4" data-title="La olla">
+        <span class="shot-thumb"><img src="../media/ramen-shots/pot.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>La olla</b><span>Pyro, espuma y agua que se desborda con Flip.</span></span>
+      </button></li>
+      <li class="rv"><button class="shot-card" data-open-shot data-src="../media/ramen-shots/pan.mp4" data-src-sm="../media/ramen-shots/pan-sm.mp4" data-title="La sartén">
+        <span class="shot-thumb"><img src="../media/ramen-shots/pan.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>La sartén</b><span>Llamarada con Pyro al prender la sartén.</span></span>
+      </button></li>
+      <li class="rv rv-d1"><button class="shot-card" data-open-shot data-src="../media/ramen-shots/fire.mp4" data-src-sm="../media/ramen-shots/fire-sm.mp4" data-title="El incendio">
+        <span class="shot-thumb"><img src="../media/ramen-shots/fire.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>El incendio</b><span>Fuego acuarela que llena el plano.</span></span>
+      </button></li>
+      <li class="rv rv-d2"><button class="shot-card" data-open-shot data-src="../media/ramen-shots/bowl.mp4" data-src-sm="../media/ramen-shots/bowl-sm.mp4" data-title="El bol de ramen">
+        <span class="shot-thumb"><img src="../media/ramen-shots/bowl.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="shot-txt"><b>El bol de ramen</b><span>Fideos con Vellum, caldo, vapor y velas.</span></span>
+      </button></li>
     </ul>
-  </div>
-</section>
-
-<section class="p-block" aria-labelledby="seq-title">
-  <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="seq-title">En el corto</h2><p class="rv rv-d1 ash">Así se ven los efectos dentro del montaje final, con su música y sonido.</p></div>
-    <div class="clips">
-      <div class="clip wide rv">
-        <div class="player" data-player data-mode="ambient" data-src="../media/ramen-fire.mp4" data-poster="../img/ramen.jpg" style="--ar:1920/804"></div>
-        <h3>La secuencia del incendio</h3>
-        <p>Del fuego en la sartén a la habitación en llamas: el momento en el que el fuego pasa de ser un efecto a contar la historia.</p>
-      </div>
-      <div class="clip side rv">
-        <div class="player" data-player data-mode="preview" data-label="Ver anuncio" data-src="../media/ramen-forque.mp4" data-poster="../img/ramen-forque.jpg" style="--ar:4/3"></div>
-        <div>
-          <h3>Anuncio de festivales</h3>
-          <p>La pieza que hicimos para los Premios Forqué, con los laureles del recorrido del corto.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
 <section class="p-block" aria-labelledby="look-title">
   <div class="wrap p-block-grid">
-    <div><h2 class="rv" id="look-title">Look del fuego</h2><p class="kicker rv rv-d1">Lookdev en Houdini</p></div>
+    <div><h2 class="rv" id="look-title">Fuego estilizado</h2><p class="kicker rv rv-d1">Houdini · Maya · Nuke</p></div>
     <div class="prose">
-      <p class="rv">Antes de simular ningún plano hice pruebas para encontrar un fuego que pareciera pintado: formas más simples, bordes marcados y una paleta cálida que encajara con el resto del corto. Compáralo con el fuego de la secuencia de arriba.</p>
+      <p class="rv">El corto es pictórico, así que el fuego tenía que parecer <strong>acuarela</strong>. Lo simulé con Pyro en Houdini, lo rendericé en Maya y lo convertí en acuarela en comp con Nuke. Un mismo setup para todos los planos.</p>
     </div>
   </div>
-  <div class="wrap" style="margin-top:32px">
-    <div class="player rv" data-player data-mode="ambient" data-sound="none" data-src="../media/process/ramen-fire-lookdev.mp4" data-poster="../media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
+  <div class="wrap look-media">
+    <figure class="rv">
+      <div class="player" data-player data-mode="ambient" data-src="../media/ramen-fire.mp4" data-poster="../img/ramen.jpg" style="--ar:1920/804"></div>
+      <figcaption>En la cocina el fuego es realista. Cuando se descontrola, se vuelve acuarela.</figcaption>
+    </figure>
+    <figure class="rv look-cmp">
+      <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/process/ramen-fire-lookdev.mp4" data-poster="../media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
+      <span class="cmp-tag l">Comp en Nuke</span><span class="cmp-tag r">Render de Maya</span>
+      <figcaption>La misma simulación: a la derecha, tal cual sale del render; a la izquierda, después de la comp.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="props-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="props-title">Modelado y texturas</h2><p class="rv rv-d1 ash">También modelé y texturicé parte de la cocina.</p></div>
+    <ul class="props">
+      <li class="rv"><img src="../img/ramen-props/stove.jpg" alt="Cocina de gas" loading="lazy"><span>Cocina de gas</span></li>
+      <li class="rv rv-d1"><img src="../img/ramen-props/microwave.jpg" alt="Microondas" loading="lazy"><span>Microondas</span></li>
+      <li class="rv rv-d2"><img src="../img/ramen-props/salt.jpg" alt="Salero" loading="lazy"><span>Salero</span></li>
+      <li class="rv rv-d3"><img src="../img/ramen-props/spatula.jpg" alt="Espátula" loading="lazy"><span>Espátula</span></li>
+    </ul>
   </div>
 </section>
 
@@ -182,13 +197,21 @@
   <div class="next-bg" aria-hidden="true"><img src="../img/brainrot.jpg" alt="" loading="lazy"></div>
   <div class="wrap"><span class="mono">Siguiente proyecto</span><h2>Brain Rot</h2></div>
 </a>
+</main>
 <footer class="site-footer"><div class="wrap footer mono">
   <span>© <span data-year>2026</span> Martín Cid</span>
   <span>Barcelona</span>
   <a href="mailto:martin.cid.chico@gmail.com">martin.cid.chico@gmail.com</a>
   <a href="../legal.html">Aviso legal y privacidad</a>
 </div></footer>
-</main>
-<script src="../assets/js/main.js?v=mxp3u9wi" defer></script>
+<div class="modal" id="shot-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Plano">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close>Cerrar <i>✕</i></button>
+    <video class="shot-video" controls playsinline loop preload="none"></video>
+    <p class="shot-title mono"></p>
+  </div>
+</div>
+<script src="../assets/js/main.js?v=mxp4kl24" defer></script>
 </body>
 </html>
