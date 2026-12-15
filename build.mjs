@@ -43,10 +43,7 @@ function projects() {
         [t('Nave', 'Ship'), t('Modelado en Maya y texturas en Substance Painter.', 'Modeled in Maya and textured in Substance Painter.')],
         ['Comp', t('Integración de todas las capas e iluminación final en Nuke.', 'All layers and final lighting brought together in Nuke.')],
       ],
-      process: [
-        [t('Simulación RBD', 'RBD simulation'), t('Flipbook de la casa rompiéndose: cada material con su propia fractura y constraints.', 'Flipbook of the house breaking apart: each material with its own fracture and constraints.'), 'ufo-rbd'],
-        [t('La magia', 'The magic'), t('Tornados, rayo y ondas de choque simulados por separado antes del render.', 'Tornadoes, beam and shockwaves simulated separately before rendering.'), 'ufo-magic'],
-      ],
+      breakdown: { src: 'ufo-breakdown', note: t('Breakdown del plano: pases de FX por separado, AOVs y montaje de capas.', 'Shot breakdown: separate FX passes, AOVs and layer build-up.') },
     },
     {
       slug: 'the-batman', key: 'batman', title: 'The Batman', year: '2026',
