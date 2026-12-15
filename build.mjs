@@ -216,7 +216,6 @@ function nav(depth, current, page) {
   </a>
   <nav class="nav-links" aria-label="${t('Principal', 'Main')}">
     ${l(home + '#trabajo', t('Trabajo', 'Work'), 'work')}
-    ${l(r + 'proyectos/ramen-for-two.html', 'Ramen for Two', 'ramen')}
     ${l(home + '#sobre-mi', t('Sobre mí', 'About'), 'about')}
     ${l(home + '#contacto', t('Contacto', 'Contact'), 'contact')}
   </nav>
@@ -227,7 +226,6 @@ function nav(depth, current, page) {
   <nav aria-label="${t('Móvil', 'Mobile')}">
     <a href="${home}#reel">Reel</a>
     <a href="${home}#trabajo">${t('Trabajo', 'Work')}</a>
-    <a href="${r}proyectos/ramen-for-two.html">Ramen for Two</a>
     <a href="${home}#sobre-mi">${t('Sobre mí', 'About')}</a>
     <a href="${home}#contacto">${t('Contacto', 'Contact')}</a>
   </nav>
@@ -377,25 +375,6 @@ ${nav(d, '', 'index.html')}
   </div>
   <div class="hover-preview" aria-hidden="true">
     ${ALL.map(p => `<video data-key="${p.key}" src="${a}media/${p.key}-preview.mp4" muted loop playsinline preload="none"></video>`).join('')}
-  </div>
-</section>
-
-<section class="feature" aria-labelledby="ramen-title">
-  <div class="wrap feature-grid">
-    <div>
-      <p class="mono ash rv">${t('Cortometraje · Lead FX Artist', 'Short film · Lead FX Artist')}</p>
-      <h2 class="sr-only" id="ramen-title">Ramen for Two</h2>
-      <div class="feature-title rv rv-d1"><img src="${a}img/laurels/ramen-title.webp" alt="Ramen for Two" width="1200" height="510"></div>
-      <p class="rv rv-d2">${t('Mi proyecto de final de carrera en La Salle: un corto de animación estilizado que hicimos diez compañeros y varios colaboradores, producido por Brooder Lab.',
-        'My graduation project at La Salle: a stylized animated short made by ten classmates and several collaborators, produced by Brooder Lab.')}</p>
-      <p class="rv rv-d2">${t('Fui el Lead FX Artist. Desarrollé el look de los efectos en Houdini, Maya y Nuke, monté el pipeline de FX, revisé los planos del equipo e hice la mayoría de ellos.',
-        'I was the Lead FX Artist. I developed the look of the effects in Houdini, Maya and Nuke, set up the FX pipeline, reviewed the team’s shots and delivered most of them myself.')}</p>
-      <div class="btns rv rv-d3">
-        <span class="magnet"><a class="btn btn-solid" href="${r}proyectos/ramen-for-two.html">${t('Ver el proyecto', 'See the project')} <span class="arrow">${arrow}</span></a></span>
-        <a class="btn" href="${r}proyectos/ramen-for-two.html#trailer">${t('Ver el tráiler', 'Watch the trailer')}</a>
-      </div>
-    </div>
-    ${laurels(a)}
   </div>
 </section>
 
@@ -582,7 +561,7 @@ function ramenPage() {
     desc: t('Ramen for Two, cortometraje de animación de La Salle y Brooder Lab. Martín Cid fue Lead FX Artist: Pyro estilizado tipo acuarela, Flip y Vellum. Tráiler, planos de FX y premios.',
       'Ramen for Two, an animated short by La Salle and Brooder Lab. Martín Cid was Lead FX Artist: watercolor-style Pyro, FLIP and Vellum. Trailer, FX shots and awards.') })}
 <body>
-${nav(d, 'ramen', page)}
+${nav(d, 'work', page)}
 <main id="main">
 <section class="p-hero">
   <div class="wrap">
