@@ -801,7 +801,7 @@ ${scripts(d)}`;
 /* ------------------------------------------------------------------ */
 /* ZORBO'S REPAIRS                                                     */
 /* ------------------------------------------------------------------ */
-const ALIEN_STEPS = false;
+const ALIEN_STEPS = true;
 function zorboPage() {
   const d = L === 'es' ? 1 : 2, a = A(d);
   const page = 'proyectos/zorbos-repairs.html';
@@ -849,12 +849,12 @@ ${nav(d, 'work', page)}
 ${ALIEN_STEPS ? `<section class="p-block" aria-labelledby="char-title">
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="char-title">${t('El alien', 'The alien')}</h2><p class="kicker rv rv-d1">${t('Del boceto al juego', 'From sketch to game')}</p></div>
-    <div class="prose"><p class="rv">${t('Lo dibujé a lápiz y lo llevé hasta el juego: modelado, rig y animación.', 'I drew it in pencil and took it all the way into the game: modeling, rigging and animation.')}</p></div>
+    <div class="prose"><p class="rv">${t('Lo dibujé a lápiz y lo llevé hasta el juego: modelado, rig y animación. Así se mueve: mira, salta, se agacha, saca la pistola y levanta algo con el rayo.', 'I drew it in pencil and took it all the way into the game: modeling, rigging and animation. This is how it moves: it looks around, jumps, crouches, draws the gun and lifts something with the beam.')}</p></div>
   </div>
   <div class="wrap">
-    <ol class="steps rv">
+    <ol class="steps has-wide rv">
       <li><figure><div class="st-media st-paper"><img src="${a}img/zorbo/alien-sketch.jpg" alt="${t('Boceto a lápiz del alien', 'Pencil sketch of the alien')}" width="950" height="1000" loading="lazy"></div><figcaption class="mono">${t('Boceto', 'Sketch')}</figcaption></figure></li>
-      <li><figure><div class="st-media"><img src="${a}img/zorbo/alien-game.jpg" alt="${t('El alien dentro del juego', 'The alien in the game')}" width="634" height="778" loading="lazy"></div><figcaption class="mono">${t('En el juego', 'In the game')}</figcaption></figure></li>
+      <li class="st-wide"><figure><div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/zorbo/alien-demo.mp4" data-src-sm="${a}media/zorbo/alien-demo-sm.mp4" data-poster="${a}img/zorbo/alien-demo.jpg" style="aspect-ratio:16/9"></div><figcaption class="mono st-cap"><span>${t('En el juego', 'In the game')}</span><span class="color-sync" aria-hidden="true" data-color-sync>${['74c74a','4a9be0','9a6ad9','f08a3c','ea6fae','e3c23a','3fc2b0','e05555'].map((c,i)=>`<i data-ci="${i}" style="--c:#${c}"></i>`).join('')}</span></figcaption></figure></li>
     </ol>
   </div>
 </section>

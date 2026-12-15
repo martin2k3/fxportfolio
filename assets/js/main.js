@@ -579,3 +579,17 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async e => {
 
 /* Año del pie */
 $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+/* Zorbo: los puntos de color siguen al vídeo de la demo del alien */
+(function colorSync() {
+  const row = $('[data-color-sync]'); if (!row) return;
+  const fig = row.closest('figure'); const dots = $$('i', row);
+  const at = t => t < 0.3 ? 1 : t < 0.75 ? 0 : t < 1.2 ? 7 : 1;
+  let last = -1;
+  (function tick() {
+    const v = $('video', fig);
+    const i = v ? at(v.currentTime) : 1;
+    if (i !== last) { dots.forEach((d, k) => d.classList.toggle('on', k === i)); last = i; }
+    requestAnimationFrame(tick);
+  })();
+})();

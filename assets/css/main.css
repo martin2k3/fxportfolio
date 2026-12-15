@@ -691,3 +691,12 @@ html,body{overflow-x:clip}
 @media (max-width:900px){.brand-board{grid-template-columns:1fr 1fr}.bb-logo{grid-column:1/-1}.brand-idea{grid-template-columns:1fr}}
 @media (max-width:620px){.brand-board{grid-template-columns:1fr}.brand-board>div{min-height:0}.brand-board .bb-colors{min-height:150px}}
 .brand-idea .did p{font-family:'Geist Mono',monospace;font-weight:500;font-size:13px;line-height:1.55}
+
+.steps.has-wide{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);max-width:none;align-items:start}
+.steps .st-wide .player{border-radius:10px;overflow:hidden}
+.st-cap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.color-sync{display:inline-flex;gap:7px}
+.color-sync i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.3;transition:opacity .15s,box-shadow .15s}
+.color-sync i.on{opacity:1;box-shadow:0 0 0 2px #0b0a09,0 0 0 3px var(--bone)}
+@media (max-width:700px){.steps.has-wide{grid-template-columns:1fr}}
+@media (max-width:700px){.steps.has-wide .st-paper{aspect-ratio:1.25}}
