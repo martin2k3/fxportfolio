@@ -287,9 +287,9 @@ function nav(depth, current, page) {
     <span class="brand-word">Martín Cid</span><span class="brand-tag">FX</span>
   </a>
   <nav class="nav-links" aria-label="${t('Principal', 'Main')}">
-    ${l(home + '#trabajo', t('Trabajo', 'Work'), 'work')}
-    ${l(home + '#sobre-mi', t('Sobre mí', 'About'), 'about')}
-    ${l(home + '#contacto', t('Contacto', 'Contact'), 'contact')}
+    ${l(home + '#proyectos', t('Proyectos', 'Projects'), 'work')}
+    ${l(r + 'sobre-mi.html', t('Sobre mí', 'About'), 'about')}
+    ${l(r + 'contacto.html', t('Contacto', 'Contact'), 'contact')}
   </nav>
   <div class="nav-right">${socials('in-nav')}${lang}<a class="nav-cta" href="${home}#reel"><span class="dot"></span>${t('Ver reel', 'Watch reel')}</a></div>
   <div class="nav-mobile-right">${lang}<button class="menu-btn" aria-label="${t('Abrir menú', 'Open menu')}" aria-expanded="false" aria-controls="mobile-menu"><span></span></button></div>
@@ -297,9 +297,9 @@ function nav(depth, current, page) {
 <div class="mobile-menu" id="mobile-menu">
   <nav aria-label="${t('Móvil', 'Mobile')}">
     <a href="${home}#reel">Reel</a>
-    <a href="${home}#trabajo">${t('Trabajo', 'Work')}</a>
-    <a href="${home}#sobre-mi">${t('Sobre mí', 'About')}</a>
-    <a href="${home}#contacto">${t('Contacto', 'Contact')}</a>
+    <a href="${home}#proyectos">${t('Proyectos', 'Projects')}</a>
+    <a href="${r}sobre-mi.html">${t('Sobre mí', 'About')}</a>
+    <a href="${r}contacto.html">${t('Contacto', 'Contact')}</a>
   </nav>
   <div>${socials('big')}<p class="mono ash" style="margin-top:16px">${SITE.email}</p></div>
 </div>`;
@@ -307,13 +307,13 @@ function nav(depth, current, page) {
 
 function contact(depth) {
   const a = A(depth);
-  return `<section class="contact" id="contacto" aria-labelledby="contact-title">
+  return `<section class="contact contact-page" id="contacto" aria-labelledby="contact-title">
   <div class="contact-bg" aria-hidden="true">
     <video src="${a}media/liquid.mp4" poster="${a}img/liquid.jpg" autoplay muted loop playsinline preload="none"></video>
   </div>
   <div class="wrap">
     <p class="mono ash rv">${t('Contacto', 'Contact')}</p>
-    <h2 id="contact-title" class="rv rv-d1">${t('Hablemos de tu próximo plano', 'Let’s talk about your next shot')}</h2>
+    <h1 id="contact-title" class="rv rv-d1">${t('Hablemos de tu próximo plano', 'Let’s talk about your next shot')}</h1>
     <p class="lead rv rv-d2">${t('Busco mi primer puesto como FX Artist en un estudio. Si tienes un plano con fuego, humo, agua o algo que tenga que romperse, escríbeme.',
       'I’m looking for my first FX Artist role in a studio. If you have a shot with fire, smoke, water or something that needs to break, get in touch.')}</p>
     <div class="rv rv-d2 mail-row">
@@ -326,14 +326,17 @@ function contact(depth) {
       <a class="btn" href="${SITE.youtube}" target="_blank" rel="noopener"><span class="bi">${ICO.yt}</span>${t('Reel en YouTube', 'Reel on YouTube')}</a>
       <a class="btn" href="${a}docs/MartinCid_CV_${t('ES', 'EN')}.pdf" download>${t('Descargar CV', 'Download CV')}</a>
     </div>
-    <footer class="footer mono">
-      <span>© <span data-year>2026</span> Martín Cid</span>
-      <span>Barcelona</span>
-      <a href="${R(depth)}legal.html">${t('Aviso legal y privacidad', 'Legal & privacy')}</a>
-      <a href="#main">${t('Volver arriba ↑', 'Back to top ↑')}</a>
-    </footer>
   </div>
 </section>`;
+}
+
+function footer(depth) {
+  return `<footer class="site-footer"><div class="wrap footer mono">
+  <span>© <span data-year>2026</span> Martín Cid</span>
+  <span>Barcelona</span>
+  <a href="mailto:${SITE.email}">${SITE.email}</a>
+  <a href="${R(depth)}legal.html">${t('Aviso legal y privacidad', 'Legal & privacy')}</a>
+</div></footer>`;
 }
 
 const reelModal = depth => `<div class="modal" id="reel-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Reel 2026">
@@ -396,7 +399,7 @@ ${nav(d, '', 'index.html')}
         '<strong>FX Artist</strong> and video editor. Fire, smoke, water and destruction made in Houdini.')}</p>
       <div class="hero-actions">
         <span class="magnet"><button class="btn btn-solid" data-open-reel>${t('Ver reel con sonido', 'Watch reel with sound')} <span class="arrow">${arrow}</span></button></span>
-        <a class="btn" href="#trabajo">${t('Proyectos', 'Projects')}</a>
+        <a class="btn" href="#proyectos">${t('Proyectos', 'Projects')}</a>
         ${socials('in-hero')}
       </div>
     </div>
@@ -427,10 +430,10 @@ ${nav(d, '', 'index.html')}
   </div>
 </section>
 
-<section class="work" id="trabajo" aria-labelledby="work-title">
+<section class="work" id="proyectos" aria-labelledby="work-title">
   <div class="wrap">
     <div class="work-head">
-      <h2 class="h-section rv" id="work-title">${t('Trabajo', 'Work')}</h2>
+      <h2 class="h-section rv" id="work-title">${t('Proyectos', 'Projects')}</h2>
     </div>
     ${[
       [t('Planos de FX', 'FX shots'), t('Máster de FX · Double Jump Academy', 'FX Masters · Double Jump Academy'), ALL.slice(0, 4)],
@@ -448,38 +451,27 @@ ${nav(d, '', 'index.html')}
   </div>
 </section>
 
-<section class="skills" aria-labelledby="skills-title">
-  <div class="wrap">
-    <div class="work-head">
-      <h2 class="h-section rv" id="skills-title">${t('Lo que hago', 'What I do')}</h2>
-      <p class="rv rv-d1">${t('Mi especialidad son las simulaciones en Houdini. También cierro mis planos en comp, modelo, texturizo y edito.', 'My specialty is simulation in Houdini. I also finish my shots in comp, model, texture and edit.')}</p>
-    </div>
-    <div class="skills-grid">
-      ${[
-        ['pyrosolver', 'Pyro', t('Simulación', 'Simulation'), t('Fuego, humo y explosiones, del incendio realista al fuego estilizado.', 'Fire, smoke and explosions, from a realistic blaze to stylized flames.'), [['Fire Rain', 'fire-rain'], ['Ramen for Two', 'ramen-for-two'], ['The Batman', 'the-batman']]],
-        ['flipsolver', 'Flip', t('Simulación', 'Simulation'), t('Líquidos: agua que reacciona a un personaje, espuma, caldo hirviendo.', 'Liquids: water reacting to a character, foam, boiling broth.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two']]],
-        ['rbdsolver', 'RBD', t('Simulación', 'Simulation'), t('Destrucción por materiales, con constraints para dirigir cada rotura.', 'Material-based destruction, with constraints to direct every break.'), [['UFO', 'ufo']]],
-        ['popsolver', 'POP', t('Simulación', 'Simulation'), t('Partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particles: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
-        ['vellumsolver', 'Vellum', t('Simulación', 'Simulation'), t('Tela y cuerpos blandos: una capa, fideos o un cerebro de gelatina.', 'Cloth and softbodies: a cape, noodles or a jelly brain.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
-        ['nuke', 'Comp', 'Nuke', t('Integro y cierro mis planos sobre la imagen real.', 'I integrate and finish my shots over the live plate.'), [['Snow Integration', 'snow-integration'], ['The Batman', 'the-batman']]],
-        ['substance', t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
-        ['premiere', t('Edición y sonido', 'Editing & sound'), 'Premiere · After Effects', t('Montaje, diseño de sonido y motion graphics.', 'Editing, sound design and motion graphics.'), [['Reel 2026', '#reel'], ['Brain Rot', 'brain-rot']]],
-      ].map(([ic, h, k, tx, w], i) => `<article class="spot rv${i % 4 ? ' rv-d' + Math.min(i % 4, 3) : ''}">
-        <img class="spot-ic" src="${a}img/icons/${ic}.png" alt="" width="48" height="48" loading="lazy">
-        <div><span class="k">${k}</span><h3>${h}</h3><p>${tx}</p></div>
-        <div class="where">${w.map(([n, s]) => `<a href="${s.startsWith('#') ? s : r + 'proyectos/' + s + '.html'}">${n}</a>`).join('')}</div>
-      </article>`).join('\n      ')}
-    </div>
-    <div class="tools rv">
-      ${['Houdini', 'VEX', 'Karma', 'Solaris', 'Nuke', 'Maya', 'Arnold', 'Blender', 'Unreal Engine', 'Substance Painter', 'Marvelous Designer', 'Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Photoshop'].map(x => `<span class="tool">${x}</span>`).join('')}
-    </div>
-  </div>
-</section>
+</main>
+${footer(d)}
+${reelModal(d)}
+${scripts(d)}`;
+}
 
-<section class="about" id="sobre-mi" aria-labelledby="about-title">
+/* ------------------------------------------------------------------ */
+/* PANTALLAS DEL MENÚ: Trabajo, Sobre mí, Contacto                      */
+/* ------------------------------------------------------------------ */
+function screenPage(d, key) {
+  const a = A(d), r = R(d);
+  const ALL = order();
+  const meta = {
+    about: ['sobre-mi.html', t('Sobre mí · Martín Cid', 'About · Martín Cid'), t('Martín Cid, FX artist en Houdini de Barcelona: formación, experiencia y lo que hago.', 'Martín Cid, Houdini FX artist from Barcelona: education, experience and what I do.')],
+    contact: ['contacto.html', t('Contacto · Martín Cid', 'Contact · Martín Cid'), t('Contacta con Martín Cid, FX artist en Houdini.', 'Get in touch with Martín Cid, Houdini FX artist.')],
+  }[key];
+  const content = {
+    about: `<section class="about" id="sobre-mi" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div>
-      <h2 class="h-section rv" id="about-title">${t('Sobre mí', 'About')}</h2>
+      <h1 class="h-section rv" id="about-title">${t('Sobre mí', 'About')}</h1>
       <div class="portrait rv rv-d1"><img src="${a}img/martin-cid.webp" alt="${t('Retrato de Martín Cid', 'Portrait of Martín Cid')}" width="800" height="800" loading="lazy"></div>
     </div>
     <div class="about-text">
@@ -500,13 +492,48 @@ ${nav(d, '', 'index.html')}
   </div>
 </section>
 
-${contact(d)}
+<section class="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 class="h-section rv" id="skills-title">${t('Lo que hago', 'What I do')}</h2>
+      <p class="rv rv-d1">${t('Mi especialidad son las simulaciones en Houdini. También cierro mis planos en comp, modelo, texturizo y edito.', 'My specialty is simulation in Houdini. I also finish my shots in comp, model, texture and edit.')}</p>
+    </div>
+    <div class="skills-grid">
+      ${[
+        ['pyrosolver', 'Pyro', t('Simulación', 'Simulation'), t('Fuego, humo y explosiones, del incendio realista al fuego estilizado.', 'Fire, smoke and explosions, from a realistic blaze to stylized flames.'), [['Fire Rain', 'fire-rain'], ['Ramen for Two', 'ramen-for-two'], ['The Batman', 'the-batman']]],
+        ['flipsolver', 'Flip', t('Simulación', 'Simulation'), t('Líquidos: agua que reacciona a un personaje, espuma, caldo hirviendo.', 'Liquids: water reacting to a character, foam, boiling broth.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two']]],
+        ['rbdsolver', 'RBD', t('Simulación', 'Simulation'), t('Destrucción por materiales, con constraints para dirigir cada rotura.', 'Material-based destruction, with constraints to direct every break.'), [['UFO', 'ufo']]],
+        ['popsolver', 'POP', t('Simulación', 'Simulation'), t('Partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particles: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
+        ['vellumsolver', 'Vellum', t('Simulación', 'Simulation'), t('Tela y cuerpos blandos: una capa, fideos o un cerebro de gelatina.', 'Cloth and softbodies: a cape, noodles or a jelly brain.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
+        ['nuke', 'Comp', 'Nuke', t('Integro y cierro mis planos sobre la imagen real.', 'I integrate and finish my shots over the live plate.'), [['Snow Integration', 'snow-integration'], ['The Batman', 'the-batman']]],
+        ['substance', t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
+        ['premiere', t('Edición y sonido', 'Editing & sound'), 'Premiere · After Effects', t('Montaje, diseño de sonido y motion graphics.', 'Editing, sound design and motion graphics.'), [['Reel 2026', 'index.html#reel'], ['Brain Rot', 'brain-rot']]],
+      ].map(([ic, h, k, tx, w], i) => `<article class="spot rv${i % 4 ? ' rv-d' + Math.min(i % 4, 3) : ''}">
+        <img class="spot-ic" src="${a}img/icons/${ic}.png" alt="" width="48" height="48" loading="lazy">
+        <div><span class="k">${k}</span><h3>${h}</h3><p>${tx}</p></div>
+        <div class="where">${w.map(([n, s]) => `<a href="${s.includes('#') ? r + s : r + 'proyectos/' + s + '.html'}">${n}</a>`).join('')}</div>
+      </article>`).join('\n      ')}
+    </div>
+    <div class="tools rv">
+      ${['Houdini', 'VEX', 'Karma', 'Solaris', 'Nuke', 'Maya', 'Arnold', 'Blender', 'Unreal Engine', 'Substance Painter', 'Marvelous Designer', 'Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Photoshop'].map(x => `<span class="tool">${x}</span>`).join('')}
+    </div>
+  </div>
+</section>
+
+`,
+    contact: contact(d),
+  }[key];
+  return `${head({ depth: d, page: meta[0], title: meta[1], desc: meta[2] })}
+<body class="screen screen-${key}">
+${nav(d, key, meta[0])}
+<main id="main">
+${content}
 </main>
+${key === 'contact' ? '' : footer(d)}
 ${reelModal(d)}
 ${scripts(d)}`;
 }
 
-/* ------------------------------------------------------------------ */
 /* PÁGINA DE PROYECTO                                                  */
 /* ------------------------------------------------------------------ */
 function specsBlock(rows) {
@@ -549,7 +576,7 @@ ${nav(d, 'work', page)}
 <main id="main">
 <section class="p-hero">
   <div class="wrap">
-    <p class="crumbs mono"><a href="${r}index.html#trabajo">${t('Trabajo', 'Work')}</a><span>/</span><span>${p.title}</span></p>
+    <p class="crumbs mono"><a href="${r}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>${p.title}</span></p>
     <h1 class="p-title" data-split>${p.title}</h1>
     <div class="p-sub">
       <p class="lede rv">${p.lede}</p>
@@ -627,7 +654,7 @@ ${p.tv ? `<section class="p-block" aria-labelledby="tv-title">
 
 ${processBlock(p.process, a)}
 ${nextBlock(p.slug, d)}
-${contact(d)}
+${footer(d)}
 </main>
 ${scripts(d)}`;
 }
@@ -667,7 +694,7 @@ ${nav(d, 'work', page)}
 <main id="main">
 <section class="p-hero">
   <div class="wrap">
-    <p class="crumbs mono"><a href="${R(d)}index.html#trabajo">${t('Trabajo', 'Work')}</a><span>/</span><span>Ramen for Two</span></p>
+    <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>Ramen for Two</span></p>
     <h1 class="p-title" data-split>Ramen for Two</h1>
     <div class="p-sub">
       <p class="lede rv">${t('Un corto de animación estilizado sobre una pareja, una cocina y un fuego que se come la escena. Fue mi proyecto de final de carrera, y yo me encargué de los efectos.',
@@ -759,7 +786,7 @@ ${nav(d, 'work', page)}
 </section>
 
 ${nextBlock('ramen-for-two', d)}
-${contact(d)}
+${footer(d)}
 </main>
 ${scripts(d)}`;
 }
@@ -811,7 +838,7 @@ ${nav(d, '', 'legal.html')}
   </div>
 </section>
 <section class="p-block legal"><div class="wrap"><div class="prose legal-prose">${body.join('\n')}</div></div></section>
-${contact(d)}
+${footer(d)}
 </main>
 ${scripts(d)}`;
 }
@@ -825,5 +852,6 @@ for (const lang of ['es', 'en']) {
   projects().forEach(p => writeFileSync(`${base}proyectos/${p.slug}.html`, projectPage(p)));
   writeFileSync(`${base}proyectos/ramen-for-two.html`, ramenPage());
   writeFileSync(`${base}legal.html`, legalPage());
+  [['about', 'sobre-mi.html'], ['contact', 'contacto.html']].forEach(([k, f]) => writeFileSync(base + f, screenPage(lang === 'es' ? 0 : 1, k)));
 }
 console.log('ok: es + en');
