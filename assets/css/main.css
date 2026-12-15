@@ -733,3 +733,12 @@ html,body{overflow-x:clip}
 .hero-laurels img{height:clamp(44px,4.4vw,62px);width:auto;display:block;opacity:.92;transition:opacity .3s}
 .hero-laurels:hover img{opacity:1}
 @media (max-width:620px){.hero-laurels{gap:10px}.hero-laurels img{height:40px}}
+
+.contact-banner{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:clamp(70px,12vh,130px) 0}
+.contact-banner .contact-bg video{opacity:.4}
+.contact-banner .wrap{position:relative;z-index:1}
+.cb-link{display:inline-block}
+.contact-banner h2{font-family:var(--f-display);font-weight:850;font-stretch:62%;text-transform:uppercase;font-size:clamp(70px,13vw,220px);line-height:.94;transition:transform .8s var(--ease-out)}
+.cb-link:hover h2{transform:translateX(2vw)}
+.cb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:clamp(18px,3vh,30px)}
+.contact-banner .mail{font-size:clamp(18px,2vw,28px)}

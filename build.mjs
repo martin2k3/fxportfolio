@@ -323,10 +323,9 @@ function contact(depth) {
     <video src="${a}media/liquid.mp4" poster="${a}img/liquid.jpg" autoplay muted loop playsinline preload="none"></video>
   </div>
   <div class="wrap">
-    <p class="mono ash rv">${t('Contacto', 'Contact')}</p>
-    <h1 id="contact-title" class="rv rv-d1">${t('Hablemos de tu próximo plano', 'Let’s talk about your next shot')}</h1>
-    <p class="lead rv rv-d2">${t('Busco mi primer puesto como FX Artist en un estudio. Si tienes un plano con fuego, humo, agua o algo que tenga que romperse, escríbeme.',
-      'I’m looking for my first FX Artist role in a studio. If you have a shot with fire, smoke, water or something that needs to break, get in touch.')}</p>
+    <h1 id="contact-title" class="rv">${t('Contacto', 'Contact')}</h1>
+    <p class="lead rv rv-d1">${t('Busco mi primer puesto como FX Artist en un estudio. Si quieres contactarme, escríbeme.',
+      'I’m looking for my first FX Artist role in a studio. If you’d like to get in touch, write to me.')}</p>
     <div class="rv rv-d2 mail-row">
       <a class="mail" href="mailto:${SITE.email}" data-copy="${SITE.email}" data-cursor="${t('Copiar', 'Copy')}">${SITE.email}</a>
       <span class="copy-state" aria-live="polite">${t('Clic para copiar', 'Click to copy')}</span>
@@ -336,6 +335,20 @@ function contact(depth) {
       <a class="btn" href="${SITE.linkedin}" target="_blank" rel="noopener"><span class="bi">${ICO.in}</span>LinkedIn</a>
       <a class="btn" href="${SITE.youtube}" target="_blank" rel="noopener"><span class="bi">${ICO.yt}</span>${t('Reel en YouTube', 'Reel on YouTube')}</a>
       <a class="btn" href="${a}docs/MartinCid_CV_${t('ES', 'EN')}.pdf" download>${t('Descargar CV', 'Download CV')}</a>
+    </div>
+  </div>
+</section>`;
+}
+
+function contactBanner(d) {
+  const a = A(d);
+  return `<section class="contact-banner" aria-labelledby="cb-title">
+  <div class="contact-bg" aria-hidden="true"><video src="${a}media/liquid.mp4" poster="${a}img/liquid.jpg" autoplay muted loop playsinline preload="none"></video></div>
+  <div class="wrap">
+    <a class="cb-link" href="${R(d)}contacto.html"><h2 id="cb-title">${t('Contacto', 'Contact')}</h2></a>
+    <div class="cb-row">
+      <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>
+      ${socials('big')}
     </div>
   </div>
 </section>`;
@@ -1066,7 +1079,7 @@ ${nav(d, 'work', page)}
   </div>
 </section>
 
-${nextBlock('unreal', d)}
+${contactBanner(d)}
 </main>
 ${footer(d)}
 ${scripts(d)}`;
