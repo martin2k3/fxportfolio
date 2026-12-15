@@ -451,7 +451,7 @@ ${nav(d, '', 'index.html')}
       <p>${t('Grado en Animación y VFX en La Salle y máster de FX en Double Jump Academy.', 'Degree in Animation and VFX at La Salle, FX Masters at Double Jump Academy.')}</p>
     </aside>
     <p class="big" data-words>${t('Hago que el fuego, el humo, el agua y la destrucción se comporten como en la vida real, o como pida la historia. Simulo en Houdini, ilumino y llevo cada plano hasta el composite final en Nuke.',
-      'I make fire, smoke, water and destruction behave the way they do in real life, or the way the story needs them to. I simulate in Houdini, light, and take every shot through to the final composite in Nuke.')}</p>
+      'I make fire, smoke, water and destruction behave the way they do in real life, or the way the story needs them to. I simulate in Houdini, do my own lighting, and take every shot through to the final composite in Nuke.')}</p>
   </div>
 </section>
 
