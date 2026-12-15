@@ -456,15 +456,16 @@ ${nav(d, '', 'index.html')}
     </div>
     <div class="skills-grid">
       ${[
-        ['Pyro', t('Simulación', 'Simulation'), t('Fuego, humo y explosiones, del incendio realista al fuego estilizado.', 'Fire, smoke and explosions, from a realistic blaze to stylized flames.'), [['Fire Rain', 'fire-rain'], ['Ramen for Two', 'ramen-for-two'], ['The Batman', 'the-batman']]],
-        ['Flip', t('Simulación', 'Simulation'), t('Líquidos: agua que reacciona a un personaje, espuma, caldo hirviendo.', 'Liquids: water reacting to a character, foam, boiling broth.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two']]],
-        ['RBD', t('Simulación', 'Simulation'), t('Destrucción por materiales, con constraints para dirigir cada rotura.', 'Material-based destruction, with constraints to direct every break.'), [['UFO', 'ufo']]],
-        ['POP', t('Simulación', 'Simulation'), t('Partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particles: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
-        ['Vellum', t('Simulación', 'Simulation'), t('Tela y cuerpos blandos: una capa, fideos o un cerebro de gelatina.', 'Cloth and softbodies: a cape, noodles or a jelly brain.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
-        ['Comp', 'Nuke', t('Integro y cierro mis planos sobre la imagen real.', 'I integrate and finish my shots over the live plate.'), [['Snow Integration', 'snow-integration'], ['The Batman', 'the-batman']]],
-        [t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
-        [t('Edición y sonido', 'Editing & sound'), 'Premiere · After Effects', t('Montaje, diseño de sonido y motion graphics.', 'Editing, sound design and motion graphics.'), [['Reel 2026', '#reel'], ['Brain Rot', 'brain-rot']]],
-      ].map(([h, k, tx, w], i) => `<article class="spot rv${i % 4 ? ' rv-d' + Math.min(i % 4, 3) : ''}">
+        ['pyrosolver', 'Pyro', t('Simulación', 'Simulation'), t('Fuego, humo y explosiones, del incendio realista al fuego estilizado.', 'Fire, smoke and explosions, from a realistic blaze to stylized flames.'), [['Fire Rain', 'fire-rain'], ['Ramen for Two', 'ramen-for-two'], ['The Batman', 'the-batman']]],
+        ['flipsolver', 'Flip', t('Simulación', 'Simulation'), t('Líquidos: agua que reacciona a un personaje, espuma, caldo hirviendo.', 'Liquids: water reacting to a character, foam, boiling broth.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two']]],
+        ['rbdsolver', 'RBD', t('Simulación', 'Simulation'), t('Destrucción por materiales, con constraints para dirigir cada rotura.', 'Material-based destruction, with constraints to direct every break.'), [['UFO', 'ufo']]],
+        ['popsolver', 'POP', t('Simulación', 'Simulation'), t('Partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particles: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
+        ['vellumsolver', 'Vellum', t('Simulación', 'Simulation'), t('Tela y cuerpos blandos: una capa, fideos o un cerebro de gelatina.', 'Cloth and softbodies: a cape, noodles or a jelly brain.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
+        ['nuke', 'Comp', 'Nuke', t('Integro y cierro mis planos sobre la imagen real.', 'I integrate and finish my shots over the live plate.'), [['Snow Integration', 'snow-integration'], ['The Batman', 'the-batman']]],
+        ['substance', t('Modelado y texturas', 'Modeling & texturing'), 'Maya · ZBrush · Substance', t('Personajes y escenarios, esculpidos, modelados y texturizados.', 'Characters and sets, sculpted, modeled and textured.'), [['Brain Rot', 'brain-rot']]],
+        ['premiere', t('Edición y sonido', 'Editing & sound'), 'Premiere · After Effects', t('Montaje, diseño de sonido y motion graphics.', 'Editing, sound design and motion graphics.'), [['Reel 2026', '#reel'], ['Brain Rot', 'brain-rot']]],
+      ].map(([ic, h, k, tx, w], i) => `<article class="spot rv${i % 4 ? ' rv-d' + Math.min(i % 4, 3) : ''}">
+        <img class="spot-ic" src="${a}img/icons/${ic}.png" alt="" width="48" height="48" loading="lazy">
         <div><span class="k">${k}</span><h3>${h}</h3><p>${tx}</p></div>
         <div class="where">${w.map(([n, s]) => `<a href="${s.startsWith('#') ? s : r + 'proyectos/' + s + '.html'}">${n}</a>`).join('')}</div>
       </article>`).join('\n      ')}

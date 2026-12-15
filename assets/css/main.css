@@ -543,3 +543,5 @@ html,body{overflow-x:clip}
 .reel-head{justify-content:center;text-align:center}
 .work-group-head h3{color:var(--ember)}
 @media (min-width:901px){.nav-links{position:absolute;left:50%;transform:translateX(-50%)}}
+.spot-ic{position:absolute;top:clamp(18px,2.2vw,28px);right:clamp(18px,2.2vw,28px);width:48px;height:48px;opacity:.92;transition:transform .5s var(--ease-out),opacity .3s}
+.spot:hover .spot-ic{transform:rotate(-6deg) scale(1.08);opacity:1}
