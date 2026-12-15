@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="en" href="../en/proyectos/brain-rot.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=mxoplwdz">
+<link rel="stylesheet" href="../assets/css/main.css?v=mxopwcnr">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -78,23 +78,19 @@
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="how-title">Cómo lo hice</h2><p class="kicker rv rv-d1">Corto de animación experimental · proyecto individual</p></div>
     <div class="prose">
-      <p class="rv">Lo hice para experimentar con herramientas de Houdini que todavía no había usado, sobre todo <strong>Vellum</strong>, el sistema de simulación de cuerpos blandos. Por eso el protagonista es un cerebro gelatinoso.</p>
-      <p class="rv">El personaje y el escenario son míos. El cerebro lo esculpí en <strong>ZBrush</strong> y le hice la retopología en <strong>Maya</strong>. La casa, el interior de una cabeza con un túnel, un sofá y una tele de carne, la modelé en Maya. Todo lo texturicé en <strong>Substance Painter</strong> y lo rendericé en <strong>Maya con Arnold</strong>.</p>
-      <p class="rv">Para simular hice una escena de Houdini por plano. Importaba de Maya lo necesario, simplificaba la geometría para que simulara bien y, al terminar, transfería la geometría original con sus UVs a la versión simulada para volver a Maya y renderizar.</p>
-      <p class="rv"><strong>Las patas.</strong> En lugar de hacer un rig y animarlo a mano, adapté un setup procedural de CGWiki a mi escena. Dibujo un <strong>path</strong> por donde tiene que caminar el cerebro, el sistema lo extiende para que haya uno por pata y los proyecta sobre el suelo para que se adapten a los escalones y a las irregularidades. Con <strong>VEX</strong>, el sistema convierte ese punto que avanza en unas líneas, como pelos, que pisan el suelo. Luego las convierto en geometría y les doy un pase de <strong>Vellum</strong> para que también sean blandas. Una vez funciona, sacar otra versión de las patas es solo cambiar el path y el ritmo con que lo recorre.</p>
-      <p class="rv"><strong>El cerebro.</strong> No tiene animación propia: lo coloco sobre las patas en el primer frame y le pego la base con una <strong>attach constraint</strong>. Al simular, las patas lo arrastran por la escena mientras él tiembla y se bambolea como gelatina. Después lo uso como colisionador de la membrana de la entrada, una tela de Vellum con los cortes ya marcados que se abren cuando el cerebro empuja con suficiente fuerza.</p>
-      <p class="rv"><strong>Derretirse.</strong> Fue el mayor reto. Por defecto, Vellum toma las propiedades del primer frame y las mantiene toda la simulación, así que no podía ablandar el cerebro al final. Entré en el propio solver y lo modifiqué para que la <strong>stiffness</strong> dependiera de una constraint que pudiera animar con keyframes, lo que se conoce como <strong>constraints dinámicas</strong>. Con eso controlaba lo elástico o blando que era el cerebro en cada plano, y en el último bajé la stiffness para que se desinflara y se chafara sobre el sofá.</p>
-      <p class="rv">Todo lo que sale en la pantalla de la tele también es mío, y además es lo que ilumina la habitación. Lo enseño más abajo. El montaje final y el diseño de sonido los hice en Premiere.</p>
+      <p class="rv">Lo hice para experimentar con <strong>Vellum</strong>, el sistema de cuerpos blandos de Houdini. Por eso el protagonista es un cerebro de gelatina.</p>
+      <p class="rv">Nada está animado a mano: las patas salen de un <strong>sistema procedural</strong> y el cerebro va pegado encima, simulado como cuerpo blando.</p>
+      <p class="rv">Para que se derritiera al final modifiqué el solver de Vellum y así poder <strong>animar su rigidez con keyframes</strong>.</p>
       <ul class="did">
-        <li class="rv"><span class="t">Personaje</span><p>Diseño, escultura en ZBrush, retopología en Maya y texturas en Substance.</p></li>
-        <li class="rv"><span class="t">Escenario</span><p>Interior de la cabeza y tele de carne modelados en Maya y texturizados en Substance.</p></li>
-        <li class="rv"><span class="t">Patas</span><p>Setup procedural adaptado de CGWiki: path proyectado sobre el suelo, líneas con VEX y pase de Vellum.</p></li>
-        <li class="rv"><span class="t">Cuerpo</span><p>Cerebro blando con Vellum, pegado a las patas con una attach constraint.</p></li>
-        <li class="rv"><span class="t">Membrana</span><p>Tela de Vellum con cortes marcados que se rompe cuando el cerebro la empuja.</p></li>
-        <li class="rv"><span class="t">Derretirse</span><p>Solver de Vellum modificado para animar la stiffness con keyframes (constraints dinámicas).</p></li>
-        <li class="rv"><span class="t">Render</span><p>Iluminación y render en Maya con Arnold.</p></li>
-        <li class="rv"><span class="t">Tele</span><p>Menús diseñados en Photoshop, animación ASCII y efecto CRT propios en After Effects.</p></li>
-        <li class="rv"><span class="t">Montaje</span><p>Edición y diseño de sonido del corto completo en Premiere.</p></li>
+        <li class="rv"><span class="t">Personaje</span><p>Escultura en ZBrush, retopología en Maya, texturas en Substance.</p></li>
+        <li class="rv"><span class="t">Escenario</span><p>Interior de una cabeza con tele de carne, en Maya y Substance.</p></li>
+        <li class="rv"><span class="t">Patas</span><p>Setup procedural de CGWiki adaptado, con VEX y Vellum.</p></li>
+        <li class="rv"><span class="t">Cuerpo</span><p>Vellum softbody pegado a las patas con una attach constraint.</p></li>
+        <li class="rv"><span class="t">Membrana</span><p>Tela de Vellum que se rompe cuando el cerebro la empuja.</p></li>
+        <li class="rv"><span class="t">Derretirse</span><p>Constraints dinámicas: stiffness animada con keyframes.</p></li>
+        <li class="rv"><span class="t">Render</span><p>Maya con Arnold, iluminado por la propia tele.</p></li>
+        <li class="rv"><span class="t">Tele</span><p>Menús en Photoshop; ASCII y CRT propios en After Effects.</p></li>
+        <li class="rv"><span class="t">Montaje</span><p>Edición y sonido en Premiere.</p></li>
       </ul>
     </div>
   </div>
@@ -102,16 +98,16 @@
 
 <section class="p-block" aria-labelledby="gal-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="gal-title">Del modelo al sistema de patas</h2></div>
+    <div class="work-head"><h2 class="rv" id="gal-title">Del modelo al sistema de patas</h2><p class="rv rv-d1 ash">En lugar de un rig, adapté un setup procedural de CGWiki: dibujo un path y el sistema genera las patas. Para otra versión basta con cambiar el path.</p></div>
     <div class="gal">
-      <figure class="gal-model rv"><img src="../img/brainrot-model.jpg?v=mxoplwdz" alt="El cerebro esculpido en ZBrush y texturizado en Substance Painter." loading="lazy" width="800" height="544"><figcaption>El cerebro esculpido en ZBrush y texturizado en Substance Painter.</figcaption></figure>
+      <figure class="gal-model rv"><img src="../img/brainrot-model.jpg?v=mxopwcnr" alt="El cerebro esculpido en ZBrush y texturizado en Substance Painter." loading="lazy" width="800" height="544"><figcaption>El cerebro esculpido en ZBrush y texturizado en Substance Painter.</figcaption></figure>
       <ol class="gal-steps">
-        <li class="rv"><img src="../img/brainrot-legs-1.jpg?v=mxoplwdz" alt="El escenario importado de Maya." loading="lazy"><span class="mono">01</span><p>El escenario importado de Maya.</p></li>
-        <li class="rv rv-d1"><img src="../img/brainrot-legs-2.jpg?v=mxoplwdz" alt="El path por donde camina." loading="lazy"><span class="mono">02</span><p>El path por donde camina.</p></li>
-        <li class="rv"><img src="../img/brainrot-legs-3.jpg?v=mxoplwdz" alt="Las patas que genera el sistema." loading="lazy"><span class="mono">03</span><p>Las patas que genera el sistema.</p></li>
-        <li class="rv rv-d1"><img src="../img/brainrot-legs-4.jpg?v=mxoplwdz" alt="El path se extiende a todas las patas: uno por pata." loading="lazy"><span class="mono">04</span><p>El path se extiende a todas las patas: uno por pata.</p></li>
-        <li class="rv"><img src="../img/brainrot-legs-5.jpg?v=mxoplwdz" alt="Proyectados sobre el suelo, se adaptan a los escalones y a cualquier irregularidad." loading="lazy"><span class="mono">05</span><p>Proyectados sobre el suelo, se adaptan a los escalones y a cualquier irregularidad.</p></li>
-        <li class="rv rv-d1"><img src="../img/brainrot-legs-6.jpg?v=mxoplwdz" alt="La geometría final de los tentáculos." loading="lazy"><span class="mono">06</span><p>La geometría final de los tentáculos.</p></li>
+        <li class="rv"><img src="../img/brainrot-legs-1.jpg?v=mxopwcnr" alt="El escenario importado de Maya." loading="lazy"><span class="mono">01</span><p>El escenario importado de Maya.</p></li>
+        <li class="rv rv-d1"><img src="../img/brainrot-legs-2.jpg?v=mxopwcnr" alt="El path por donde camina." loading="lazy"><span class="mono">02</span><p>El path por donde camina.</p></li>
+        <li class="rv"><img src="../img/brainrot-legs-3.jpg?v=mxopwcnr" alt="Las patas que genera el sistema." loading="lazy"><span class="mono">03</span><p>Las patas que genera el sistema.</p></li>
+        <li class="rv rv-d1"><img src="../img/brainrot-legs-4.jpg?v=mxopwcnr" alt="El path se extiende a todas las patas: uno por pata." loading="lazy"><span class="mono">04</span><p>El path se extiende a todas las patas: uno por pata.</p></li>
+        <li class="rv"><img src="../img/brainrot-legs-5.jpg?v=mxopwcnr" alt="Proyectados sobre el suelo, se adaptan a los escalones y a cualquier irregularidad." loading="lazy"><span class="mono">05</span><p>Proyectados sobre el suelo, se adaptan a los escalones y a cualquier irregularidad.</p></li>
+        <li class="rv rv-d1"><img src="../img/brainrot-legs-6.jpg?v=mxopwcnr" alt="La geometría final de los tentáculos." loading="lazy"><span class="mono">06</span><p>La geometría final de los tentáculos.</p></li>
       </ol>
     </div>
   </div>
@@ -123,31 +119,31 @@
 
 <section class="p-block" aria-labelledby="tv-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="tv-title">Lo que sale en la tele</h2><p class="rv rv-d1 ash">La tele es la mente del personaje: lo que ve en ella son los estímulos que le llegan a un cerebro. Todo lo que sale en pantalla lo hice yo en After Effects, con un efecto de tele de tubo propio que añade ruido, deformación, aberración cromática y glow.</p></div>
+    <div class="work-head"><h2 class="rv" id="tv-title">Lo que sale en la tele</h2><p class="rv rv-d1 ash">La tele es la mente del personaje: lo que ve son los estímulos que le llegan. Todo lo hice en After Effects, con un efecto CRT propio.</p></div>
     <div class="tv-group">
       <h3 class="tv-h rv">El look retro en ASCII</h3>
       <div class="clips">
         <div class="clip side rv">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-asciibrain.mp4" data-poster="../img/brainrot-asciibrain.jpg" style="--ar:1100/858"></div>
-          <div><h3>El cerebro en ASCII</h3><p>Hice en After Effects un efecto propio que pixela la imagen y cambia cada píxel por un carácter según su brillo: @ en las zonas claras, 0 en las oscuras, y X y 1 entre medias, con el color original encima. Aplicado al render del personaje, da este cerebro girando que abre el menú de la tele y luego se queda en una esquina.</p></div>
+          <div><h3>El cerebro en ASCII</h3><p>Mi efecto de After Effects cambia cada píxel por un carácter según su brillo (@ en lo claro, 0 en lo oscuro) y le devuelve el color. Así gira el cerebro que abre el menú.</p></div>
         </div>
         <div class="clip rv rv-d1">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-boot.mp4" data-poster="../img/brainrot-boot.jpg" style="--ar:2048/858"></div>
-          <h3>Encendido</h3><p>Lo primero que sale al encender la tele: un escáner de la cabeza en ASCII y una barra de carga.</p>
+          <h3>Encendido</h3><p>Lo primero al encender la tele.</p>
         </div>
         <div class="clip rv">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-menu.mp4" data-poster="../img/brainrot-menu.jpg" style="--ar:2048/858"></div>
-          <h3>Menú retro</h3><p>La interfaz, diseñada en Photoshop como un ordenador antiguo y animada en After Effects.</p>
+          <h3>Menú retro</h3><p>Diseñado en Photoshop y animado en After Effects.</p>
         </div>
         <div class="clip wide rv rv-d1">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-scan.mp4" data-poster="../img/brainrot-scan.jpg" style="--ar:2048/858"></div>
-          <h3>Del escáner al ASCII</h3><p>El escáner del encendido sale del Visible Human Project: cortes muy finos de una cabeza real que, puestos uno detrás de otro, recorren su interior. De izquierda a derecha: las imágenes originales, el mismo vídeo sin fondo y cortado para que acabe en la cabeza, y el resultado con mi efecto ASCII.</p>
+          <h3>Del escáner al ASCII</h3><p>Cortes reales de una cabeza del Visible Human Project. De izquierda a derecha: el original, sin fondo y con mi efecto ASCII.</p>
         </div>
       </div>
     </div>
     <div class="tv-group">
       <h3 class="tv-h rv">El cerebro dentro de la tele</h3>
-      <p class="tv-note rv">Para que el personaje se viera a sí mismo en lo que consume, lo metí dentro de dos vídeos: en uno de Bob Ross, el cuadro que pinta es el cerebro, y en un clip de Padre de Familia está sentado a la mesa. Partí de una imagen generada con IA, la retoqué en Photoshop y la integré y animé en After Effects. Estos vídeos son luego parte de lo que el cerebro ve en la tele, y también aparece en las portadas que le recomienda.</p>
+      <p class="tv-note rv">Metí al cerebro en un vídeo de Bob Ross y en un clip de Padre de Familia, que luego forman parte de lo que ve en la tele. Partí de una imagen hecha con IA, retocada en Photoshop e integrada y animada en After Effects.</p>
       <div class="clips">
         <div class="clip rv">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-bobross.mp4" data-poster="../img/brainrot-bobross.jpg" style="--ar:16/9"></div>
@@ -164,11 +160,11 @@
       <div class="clips">
         <div class="clip rv">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-dopamine.mp4" data-poster="../img/brainrot-dopamine.jpg" style="--ar:2048/858"></div>
-          <h3>Estimulación rápida de dopamina</h3><p>Un mosaico de vídeos como los que nos llegan a todos: TikTok, videojuegos y series. Abajo, el nivel de dopamina que el personaje sube con el mando.</p>
+          <h3>Estimulación rápida de dopamina</h3><p>TikTok, videojuegos y series, y la barra de dopamina que sube con el mando.</p>
         </div>
         <div class="clip rv rv-d1">
           <div class="player" data-player data-mode="ambient" data-sound="none" data-src="../media/brainrot-dopamine-film.mp4" data-poster="../img/brainrot-dopamine-film.jpg" style="--ar:2048/858"></div>
-          <h3>Así se ve en el corto</h3><p>Al llegar al máximo, la pantalla se superpone al cerebro justo antes de que se derrita.</p>
+          <h3>Así se ve en el corto</h3><p>Al máximo, la pantalla se superpone al cerebro antes de que se derrita.</p>
         </div>
       </div>
     </div>
@@ -182,7 +178,7 @@
       <div class="process-tabs" role="tablist" aria-label="Pasos del proceso">
         <button class="ptab" role="tab" aria-selected="true"><span class="n">01</span><span><b>El sistema de patas</b><small>En Houdini: el path, los puntos que lo recorren y las patas simuladas con Vellum.</small></span><span class="bar"><i></i></span></button>
         <button class="ptab" role="tab" aria-selected="false"><span class="n">02</span><span><b>Caminando</b><small>Flipbook del personaje recorriendo el túnel y entrando en la habitación.</small></span><span class="bar"><i></i></span></button>
-        <button class="ptab" role="tab" aria-selected="false"><span class="n">03</span><span><b>Derretirse</b><small>Prueba de la simulación Vellum: la stiffness baja durante la simulación y el cerebro se chafa en el sofá.</small></span><span class="bar"><i></i></span></button>
+        <button class="ptab" role="tab" aria-selected="false"><span class="n">03</span><span><b>Derretirse</b><small>Vellum fija las propiedades del primer frame. Modifiqué el solver para animar la stiffness y que el cerebro se desinfle.</small></span><span class="bar"><i></i></span></button>
       </div>
       <div class="process-stage">
         <video src="../media/process/brainrot-legs.mp4" poster="../media/process/brainrot-legs.jpg" muted playsinline preload="metadata" aria-label="El sistema de patas"></video>
@@ -223,6 +219,6 @@
   </div>
 </section>
 </main>
-<script src="../assets/js/main.js?v=mxoplwdz" defer></script>
+<script src="../assets/js/main.js?v=mxopwcnr" defer></script>
 </body>
 </html>

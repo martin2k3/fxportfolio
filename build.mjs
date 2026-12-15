@@ -151,23 +151,16 @@ function projects() {
       ar: '1920/804', final: 'brainrot-final', mode: 'preview', dur: '1:34',
       finalLabel: t('Corto completo con sonido', 'Full film with sound'),
       body: [
-        t('Lo hice para experimentar con herramientas de Houdini que todavía no había usado, sobre todo <strong>Vellum</strong>, el sistema de simulación de cuerpos blandos. Por eso el protagonista es un cerebro gelatinoso.',
-          'I made it to experiment with Houdini tools I hadn’t used yet, above all <strong>Vellum</strong>, its softbody simulation system. That’s why the main character is a jelly-like brain.'),
-        t('El personaje y el escenario son míos. El cerebro lo esculpí en <strong>ZBrush</strong> y le hice la retopología en <strong>Maya</strong>. La casa, el interior de una cabeza con un túnel, un sofá y una tele de carne, la modelé en Maya. Todo lo texturicé en <strong>Substance Painter</strong> y lo rendericé en <strong>Maya con Arnold</strong>.',
-          'The character and the set are mine. I sculpted the brain in <strong>ZBrush</strong> and retopologized it in <strong>Maya</strong>. Its home, the inside of a head with a tunnel, a couch and a flesh TV, I modeled in Maya. I textured everything in <strong>Substance Painter</strong> and rendered it in <strong>Maya with Arnold</strong>.'),
-        t('Para simular hice una escena de Houdini por plano. Importaba de Maya lo necesario, simplificaba la geometría para que simulara bien y, al terminar, transfería la geometría original con sus UVs a la versión simulada para volver a Maya y renderizar.',
-          'For the simulations I set up one Houdini scene per shot. I brought in what I needed from Maya, simplified the geometry so it would simulate well and, once done, transferred the original geometry and its UVs onto the simulated version to take it back to Maya for rendering.'),
-        t('<strong>Las patas.</strong> En lugar de hacer un rig y animarlo a mano, adapté un setup procedural de CGWiki a mi escena. Dibujo un <strong>path</strong> por donde tiene que caminar el cerebro, el sistema lo extiende para que haya uno por pata y los proyecta sobre el suelo para que se adapten a los escalones y a las irregularidades. Con <strong>VEX</strong>, el sistema convierte ese punto que avanza en unas líneas, como pelos, que pisan el suelo. Luego las convierto en geometría y les doy un pase de <strong>Vellum</strong> para que también sean blandas. Una vez funciona, sacar otra versión de las patas es solo cambiar el path y el ritmo con que lo recorre.',
-          '<strong>The legs.</strong> Instead of building a rig and animating it by hand, I adapted a CGWiki procedural setup to my scene. I draw a <strong>path</strong> for the brain to walk along, the system extends it so there’s one per leg, and projects them onto the floor so they follow the steps and bumps. With <strong>VEX</strong>, the system turns that moving point into hair-like lines that step on the ground. Then I turn them into geometry and give them a <strong>Vellum</strong> pass so they’re soft too. Once it works, a new version of the legs is just a matter of changing the path and how fast it’s walked.'),
-        t('<strong>El cerebro.</strong> No tiene animación propia: lo coloco sobre las patas en el primer frame y le pego la base con una <strong>attach constraint</strong>. Al simular, las patas lo arrastran por la escena mientras él tiembla y se bambolea como gelatina. Después lo uso como colisionador de la membrana de la entrada, una tela de Vellum con los cortes ya marcados que se abren cuando el cerebro empuja con suficiente fuerza.',
-          '<strong>The brain.</strong> It has no animation of its own: I place it on the legs on the first frame and glue its base to them with an <strong>attach constraint</strong>. When simulated, the legs drag it through the scene while it wobbles like jelly. Then I use it as a collider for the membrane at the entrance, a Vellum cloth with pre-cut lines that tear open once the brain pushes hard enough.'),
-        t('<strong>Derretirse.</strong> Fue el mayor reto. Por defecto, Vellum toma las propiedades del primer frame y las mantiene toda la simulación, así que no podía ablandar el cerebro al final. Entré en el propio solver y lo modifiqué para que la <strong>stiffness</strong> dependiera de una constraint que pudiera animar con keyframes, lo que se conoce como <strong>constraints dinámicas</strong>. Con eso controlaba lo elástico o blando que era el cerebro en cada plano, y en el último bajé la stiffness para que se desinflara y se chafara sobre el sofá.',
-          '<strong>Melting.</strong> This was the biggest challenge. By default, Vellum takes the properties from the first frame and keeps them for the whole simulation, so I couldn’t soften the brain at the end. I went inside the solver and changed it so the <strong>stiffness</strong> depended on a constraint I could animate with keyframes, what’s known as <strong>dynamic constraints</strong>. That let me control how elastic or soft the brain was in each shot, and in the last one I dropped the stiffness so it deflated and collapsed into the couch.'),
-        t('Todo lo que sale en la pantalla de la tele también es mío, y además es lo que ilumina la habitación. Lo enseño más abajo. El montaje final y el diseño de sonido los hice en Premiere.',
-          'Everything on the TV screen is mine too, and it’s also what lights the room. I show it further down. I did the final edit and sound design in Premiere.'),
+        t('Lo hice para experimentar con <strong>Vellum</strong>, el sistema de cuerpos blandos de Houdini. Por eso el protagonista es un cerebro de gelatina.',
+          'I made it to experiment with <strong>Vellum</strong>, Houdini’s softbody system. That’s why the main character is a jelly brain.'),
+        t('Nada está animado a mano: las patas salen de un <strong>sistema procedural</strong> y el cerebro va pegado encima, simulado como cuerpo blando.',
+          'Nothing is hand-animated: the legs come from a <strong>procedural system</strong> and the brain rides on top, simulated as a softbody.'),
+        t('Para que se derritiera al final modifiqué el solver de Vellum y así poder <strong>animar su rigidez con keyframes</strong>.',
+          'To make it melt at the end I modified the Vellum solver so I could <strong>keyframe its stiffness</strong>.'),
       ],
       gallery: {
         title: t('Del modelo al sistema de patas', 'From model to leg system'),
+        note: t('En lugar de un rig, adapté un setup procedural de CGWiki: dibujo un path y el sistema genera las patas. Para otra versión basta con cambiar el path.', 'Instead of a rig, I adapted a CGWiki procedural setup: I draw a path and the system builds the legs. A new version is just a new path.'),
         model: ['brainrot-model', t('El cerebro esculpido en ZBrush y texturizado en Substance Painter.', 'The brain, sculpted in ZBrush and textured in Substance Painter.')],
         steps: [
           ['brainrot-legs-1', t('El escenario importado de Maya.', 'The set, brought in from Maya.')],
@@ -179,42 +172,40 @@ function projects() {
         ],
       },
       did: [
-        [t('Personaje', 'Character'), t('Diseño, escultura en ZBrush, retopología en Maya y texturas en Substance.', 'Design, ZBrush sculpt, Maya retopology and Substance textures.')],
-        [t('Escenario', 'Set'), t('Interior de la cabeza y tele de carne modelados en Maya y texturizados en Substance.', 'Head interior and flesh TV modeled in Maya and textured in Substance.')],
-        [t('Patas', 'Legs'), t('Setup procedural adaptado de CGWiki: path proyectado sobre el suelo, líneas con VEX y pase de Vellum.', 'Procedural setup adapted from CGWiki: path projected onto the floor, VEX lines and a Vellum pass.')],
-        [t('Cuerpo', 'Body'), t('Cerebro blando con Vellum, pegado a las patas con una attach constraint.', 'Softbody Vellum brain, glued to the legs with an attach constraint.')],
-        [t('Membrana', 'Membrane'), t('Tela de Vellum con cortes marcados que se rompe cuando el cerebro la empuja.', 'Vellum cloth with pre-cut lines that tears when the brain pushes through.')],
-        [t('Derretirse', 'Melt'), t('Solver de Vellum modificado para animar la stiffness con keyframes (constraints dinámicas).', 'Vellum solver modified to keyframe the stiffness (dynamic constraints).')],
-        [t('Render', 'Render'), t('Iluminación y render en Maya con Arnold.', 'Lighting and rendering in Maya with Arnold.')],
-        [t('Tele', 'TV'), t('Menús diseñados en Photoshop, animación ASCII y efecto CRT propios en After Effects.', 'Menus designed in Photoshop, my own ASCII animation and CRT effect in After Effects.')],
-        [t('Montaje', 'Edit'), t('Edición y diseño de sonido del corto completo en Premiere.', 'Editing and sound design of the whole film in Premiere.')],
+        [t('Personaje', 'Character'), t('Escultura en ZBrush, retopología en Maya, texturas en Substance.', 'ZBrush sculpt, Maya retopology, Substance textures.')],
+        [t('Escenario', 'Set'), t('Interior de una cabeza con tele de carne, en Maya y Substance.', 'Inside of a head with a flesh TV, in Maya and Substance.')],
+        [t('Patas', 'Legs'), t('Setup procedural de CGWiki adaptado, con VEX y Vellum.', 'Adapted CGWiki procedural setup, with VEX and Vellum.')],
+        [t('Cuerpo', 'Body'), t('Vellum softbody pegado a las patas con una attach constraint.', 'Vellum softbody glued to the legs with an attach constraint.')],
+        [t('Membrana', 'Membrane'), t('Tela de Vellum que se rompe cuando el cerebro la empuja.', 'Vellum cloth that tears when the brain pushes through.')],
+        [t('Derretirse', 'Melt'), t('Constraints dinámicas: stiffness animada con keyframes.', 'Dynamic constraints: keyframed stiffness.')],
+        [t('Render', 'Render'), t('Maya con Arnold, iluminado por la propia tele.', 'Maya with Arnold, lit by the TV itself.')],
+        [t('Tele', 'TV'), t('Menús en Photoshop; ASCII y CRT propios en After Effects.', 'Menus in Photoshop; my own ASCII and CRT in After Effects.')],
+        [t('Montaje', 'Edit'), t('Edición y sonido en Premiere.', 'Editing and sound in Premiere.')],
       ],
       process: [
         [t('El sistema de patas', 'The leg system'), t('En Houdini: el path, los puntos que lo recorren y las patas simuladas con Vellum.', 'In Houdini: the path, the points walking it and the Vellum-simulated legs.'), 'brainrot-legs'],
         [t('Caminando', 'Walking'), t('Flipbook del personaje recorriendo el túnel y entrando en la habitación.', 'Flipbook of the character walking down the tunnel and into the room.'), 'brainrot-walk'],
-        [t('Derretirse', 'Melting'), t('Prueba de la simulación Vellum: la stiffness baja durante la simulación y el cerebro se chafa en el sofá.', 'Vellum sim test: the stiffness drops during the simulation and the brain collapses into the couch.'), 'brainrot-melt'],
+        [t('Derretirse', 'Melting'), t('Vellum fija las propiedades del primer frame. Modifiqué el solver para animar la stiffness y que el cerebro se desinfle.', 'Vellum locks the properties on the first frame. I modified the solver to animate the stiffness so the brain deflates.'), 'brainrot-melt'],
       ],
       tv: {
         title: t('Lo que sale en la tele', 'What’s on the TV'),
-        note: t('La tele es la mente del personaje: lo que ve en ella son los estímulos que le llegan a un cerebro. Todo lo que sale en pantalla lo hice yo en After Effects, con un efecto de tele de tubo propio que añade ruido, deformación, aberración cromática y glow.',
-          'The TV is the character’s mind: what it watches are the stimuli that reach a brain. I made everything on screen in After Effects, with my own CRT effect that adds noise, warping, chromatic aberration and glow.'),
+        note: t('La tele es la mente del personaje: lo que ve son los estímulos que le llegan. Todo lo hice en After Effects, con un efecto CRT propio.', 'The TV is the character’s mind: what it watches are the stimuli it receives. I made it all in After Effects, with my own CRT effect.'),
         groups: [
           { h: t('El look retro en ASCII', 'The retro ASCII look'), items: [
-            ['brainrot-asciibrain', t('El cerebro en ASCII', 'The ASCII brain'), t('Hice en After Effects un efecto propio que pixela la imagen y cambia cada píxel por un carácter según su brillo: @ en las zonas claras, 0 en las oscuras, y X y 1 entre medias, con el color original encima. Aplicado al render del personaje, da este cerebro girando que abre el menú de la tele y luego se queda en una esquina.', 'I built my own After Effects effect that pixelates the image and swaps every pixel for a character based on its brightness: @ in the bright areas, 0 in the dark ones, X and 1 in between, with the original colour on top. Applied to the character render, it gives this spinning brain that opens the TV menu and then stays in a corner.'), '1100/858', 'side'],
-            ['brainrot-boot', t('Encendido', 'Boot screen'), t('Lo primero que sale al encender la tele: un escáner de la cabeza en ASCII y una barra de carga.', 'The first thing on screen when the TV turns on: an ASCII head scan and a loading bar.'), '2048/858'],
-            ['brainrot-menu', t('Menú retro', 'Retro menu'), t('La interfaz, diseñada en Photoshop como un ordenador antiguo y animada en After Effects.', 'The interface, designed in Photoshop like an old computer and animated in After Effects.'), '2048/858'],
-            ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('El escáner del encendido sale del Visible Human Project: cortes muy finos de una cabeza real que, puestos uno detrás de otro, recorren su interior. De izquierda a derecha: las imágenes originales, el mismo vídeo sin fondo y cortado para que acabe en la cabeza, y el resultado con mi efecto ASCII.', 'The boot scan comes from the Visible Human Project: very thin slices of a real head that, played one after another, travel through its inside. Left to right: the original images, the same video with the background removed and cut to end at the head, and the result with my ASCII effect.'), '2048/858', 'wide'],
+            ['brainrot-asciibrain', t('El cerebro en ASCII', 'The ASCII brain'), t('Mi efecto de After Effects cambia cada píxel por un carácter según su brillo (@ en lo claro, 0 en lo oscuro) y le devuelve el color. Así gira el cerebro que abre el menú.', 'My After Effects effect swaps every pixel for a character based on its brightness (@ for bright, 0 for dark) and puts the colour back. That’s the spinning brain that opens the menu.'), '1100/858', 'side'],
+            ['brainrot-boot', t('Encendido', 'Boot screen'), t('Lo primero al encender la tele.', 'The first thing when the TV turns on.'), '2048/858'],
+            ['brainrot-menu', t('Menú retro', 'Retro menu'), t('Diseñado en Photoshop y animado en After Effects.', 'Designed in Photoshop and animated in After Effects.'), '2048/858'],
+            ['brainrot-scan', t('Del escáner al ASCII', 'From scan to ASCII'), t('Cortes reales de una cabeza del Visible Human Project. De izquierda a derecha: el original, sin fondo y con mi efecto ASCII.', 'Real slices of a head from the Visible Human Project. Left to right: the original, without background, and with my ASCII effect.'), '2048/858', 'wide'],
           ] },
           { h: t('El cerebro dentro de la tele', 'The brain inside the TV'),
-            note: t('Para que el personaje se viera a sí mismo en lo que consume, lo metí dentro de dos vídeos: en uno de Bob Ross, el cuadro que pinta es el cerebro, y en un clip de Padre de Familia está sentado a la mesa. Partí de una imagen generada con IA, la retoqué en Photoshop y la integré y animé en After Effects. Estos vídeos son luego parte de lo que el cerebro ve en la tele, y también aparece en las portadas que le recomienda.',
-              'So the character would see itself in what it consumes, I put it inside two videos: in a Bob Ross one, the painting he’s working on is the brain, and in a Family Guy clip it’s sitting at the table. I started from an AI-generated image, fixed it in Photoshop and integrated and animated it in After Effects. These videos then become part of what the brain watches on TV, and it also shows up in the thumbnails it gets recommended.'),
+            note: t('Metí al cerebro en un vídeo de Bob Ross y en un clip de Padre de Familia, que luego forman parte de lo que ve en la tele. Partí de una imagen hecha con IA, retocada en Photoshop e integrada y animada en After Effects.', 'I put the brain inside a Bob Ross video and a Family Guy clip, which then become part of what it watches on TV. I started from an AI-made image, fixed in Photoshop and integrated and animated in After Effects.'),
             items: [
             ['brainrot-bobross', '', '', '16/9'],
             ['brainrot-familyguy', '', '', '16/9'],
           ] },
           { h: t('Los estímulos', 'The stimuli'), items: [
-            ['brainrot-dopamine', t('Estimulación rápida de dopamina', 'Fast dopamine stimulation'), t('Un mosaico de vídeos como los que nos llegan a todos: TikTok, videojuegos y series. Abajo, el nivel de dopamina que el personaje sube con el mando.', 'A wall of videos like the ones that reach all of us: TikTok, video games and TV shows. Below, the dopamine level the character turns up with the remote.'), '2048/858'],
-            ['brainrot-dopamine-film', t('Así se ve en el corto', 'How it looks in the film'), t('Al llegar al máximo, la pantalla se superpone al cerebro justo antes de que se derrita.', 'At the maximum, the screen is laid over the brain just before it melts.'), '2048/858'],
+            ['brainrot-dopamine', t('Estimulación rápida de dopamina', 'Fast dopamine stimulation'), t('TikTok, videojuegos y series, y la barra de dopamina que sube con el mando.', 'TikTok, games and shows, and the dopamine bar it turns up with the remote.'), '2048/858'],
+            ['brainrot-dopamine-film', t('Así se ve en el corto', 'How it looks in the film'), t('Al máximo, la pantalla se superpone al cerebro antes de que se derrita.', 'At the max, the screen overlays the brain right before it melts.'), '2048/858'],
           ] },
         ],
       },
@@ -392,11 +383,6 @@ function indexAt(d) {
     desc: t('Portfolio de Martín Cid, FX artist en Houdini: fuego, humo, agua y destrucción. Reel 2026, planos del máster de FX de Double Jump Academy y Lead FX de «Ramen for Two».',
       'Portfolio of Martín Cid, Houdini FX artist: fire, smoke, water and destruction. 2026 reel, shots from the Double Jump Academy FX Masters and Lead FX on “Ramen for Two”.') })}
 <body>
-<div class="loader" aria-hidden="true">
-  <div class="loader-row"><span class="mono ash">Martín Cid · FX Reel 2026</span><span class="mono ash">${t('Cargando frames', 'Loading frames')}</span></div>
-  <div class="loader-row"><span class="loader-frame">1001</span></div>
-  <div class="loader-bar"><i></i></div>
-</div>
 ${nav(d, '', 'index.html')}
 <main id="main">
 
@@ -588,7 +574,7 @@ ${nav(d, 'work', page)}
 
 ${p.gallery ? `<section class="p-block" aria-labelledby="gal-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="gal-title">${p.gallery.title}</h2></div>
+    <div class="work-head"><h2 class="rv" id="gal-title">${p.gallery.title}</h2><p class="rv rv-d1 ash">${p.gallery.note}</p></div>
     <div class="gal">
       <figure class="gal-model rv"><img src="${a}img/${p.gallery.model[0]}.jpg?v=${V}" alt="${p.gallery.model[1]}" loading="lazy" width="800" height="544"><figcaption>${p.gallery.model[1]}</figcaption></figure>
       <ol class="gal-steps">
@@ -791,8 +777,7 @@ function legalPage() {
     sec('Privacidad', ['Esta web <strong>no tiene formularios ni recoge datos personales</strong>. No hay registro de usuarios, ni analítica, ni publicidad.',
       `Si me escribes por email, usaré tu dirección y lo que me cuentes solo para responderte y para gestionar una posible colaboración o proceso de selección. No los cedo a nadie. Puedes pedir que los borre, acceder a ellos o corregirlos escribiendo a ${mail}. Si crees que no se han tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`,
       'El servidor donde se aloja la web puede guardar registros técnicos de acceso (como la dirección IP) durante un tiempo limitado por motivos de seguridad. Yo no los uso para identificar a nadie.']),
-    sec('Cookies', ['Esta web <strong>no usa cookies</strong>, ni propias ni de terceros, así que no necesita un banner de consentimiento.',
-      'Solo guarda en tu navegador, mientras la pestaña está abierta, una marca técnica (sessionStorage) para no repetir la animación de carga cada vez que cambias de página. Se borra al cerrar la pestaña y no sirve para seguirte.',
+    sec('Cookies', ['Esta web <strong>no usa cookies</strong>, ni propias ni de terceros, y no guarda nada en tu navegador, así que no necesita un banner de consentimiento.',
       'Las tipografías están alojadas en esta misma web: no se hacen peticiones a Google Fonts ni a otros servicios. Los enlaces a LinkedIn y YouTube solo te llevan a esas webs cuando haces clic; a partir de ahí se aplican sus propias políticas.']),
     sec('Enlaces externos', ['Esta web enlaza a LinkedIn y YouTube. No me hago responsable del contenido de esas páginas.']),
   ] : [
@@ -805,8 +790,7 @@ function legalPage() {
     sec('Privacy', ['This site <strong>has no forms and collects no personal data</strong>. There are no user accounts, no analytics and no advertising.',
       `If you email me, I’ll use your address and what you tell me only to reply and to handle a possible collaboration or hiring process. I don’t share it with anyone. You can ask me to access, correct or delete it at ${mail}. If you think it hasn’t been handled properly, you can complain to the Spanish Data Protection Agency (aepd.es).`,
       'The server hosting the site may keep technical access logs (such as IP addresses) for a limited time for security reasons. I don’t use them to identify anyone.']),
-    sec('Cookies', ['This site <strong>does not use cookies</strong>, first-party or third-party, so it doesn’t need a consent banner.',
-      'While the tab is open, it only stores a technical flag in your browser (sessionStorage) so the loading animation doesn’t repeat every time you change page. It is deleted when you close the tab and cannot be used to track you.',
+    sec('Cookies', ['This site <strong>does not use cookies</strong>, first-party or third-party, and stores nothing in your browser, so it doesn’t need a consent banner.',
       'Fonts are hosted on this same site: no requests are made to Google Fonts or other services. The LinkedIn and YouTube links only take you to those sites when you click them; from then on their own policies apply.']),
     sec('External links', ['This site links to LinkedIn and YouTube. I am not responsible for the content of those pages.']),
   ];

@@ -77,15 +77,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 
-/* ---------- Preloader: contador de frames ---------- */
-.loader{position:fixed;inset:0;z-index:150;background:var(--carbon);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);
-  transition:clip-path .9s var(--ease-io);clip-path:inset(0 0 0 0)}
-.loader.out{clip-path:inset(0 0 100% 0)}
-.loader-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.loader-frame{font-family:var(--f-display);font-weight:800;font-stretch:62%;font-size:clamp(88px,18vw,260px);line-height:.8;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.loader-bar{height:2px;background:var(--line);margin-top:24px;position:relative;overflow:hidden}
-.loader-bar i{position:absolute;inset:0;background:var(--blackbody);transform-origin:left;transform:scaleX(0)}
-html.no-loader .loader{display:none}
 
 /* ---------- Cortinilla de transición entre páginas ---------- */
 .curtain{position:fixed;inset:0;z-index:140;pointer-events:none;background:var(--carbon);clip-path:inset(100% 0 0 0);transition:clip-path .55s var(--ease-io)}

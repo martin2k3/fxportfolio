@@ -38,28 +38,9 @@ function splitChars(el) {
 $$('[data-split]').forEach(splitChars);
 
 /* ------------------------------------------------------------------ */
-/* Preloader: cuenta de frames 1001 → 1100 (solo la primera visita)    */
+/* Revelado inicial del hero */
 function ready() { document.documentElement.classList.add('ready'); }
-(function loader() {
-  const el = $('.loader');
-  if (!el) { requestAnimationFrame(ready); return; }
-  if (RM || sessionStorage.getItem('mc-seen')) { el.remove(); requestAnimationFrame(ready); return; }
-  sessionStorage.setItem('mc-seen', '1');
-  const num = $('.loader-frame', el), bar = $('.loader-bar i', el);
-  const t0 = performance.now(), D = 1500;
-  let loaded = false;
-  window.addEventListener('load', () => loaded = true);
-  setTimeout(() => loaded = true, 2600);
-  (function tick(now) {
-    let p = Math.min(1, (now - t0) / D);
-    if (!loaded) p = Math.min(p, .9);
-    const e = 1 - Math.pow(1 - p, 3);
-    num.textContent = 1001 + Math.round(e * 99);
-    bar.style.transform = `scaleX(${e})`;
-    if (p < 1) requestAnimationFrame(tick);
-    else setTimeout(() => { el.classList.add('out'); ready(); setTimeout(() => el.remove(), 1000); }, 150);
-  })(t0);
-})();
+requestAnimationFrame(ready);
 
 /* ------------------------------------------------------------------ */
 /* Navegación: fondo al bajar, se esconde al bajar y vuelve al subir,  */
