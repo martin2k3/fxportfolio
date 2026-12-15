@@ -138,6 +138,51 @@ function projects() {
       breakdown: { src: 'firerain-breakdown', note: t('Breakdown del reel: fuego, humo y chispas por separado.', 'Reel breakdown: fire, smoke and embers on their own.') },
       process: [],
     },
+    {
+      slug: 'brain-rot', key: 'brainrot', title: 'Brain Rot', year: '2025',
+      what: t('Corto experimental con animación procedural en Houdini', 'Experimental short with procedural animation in Houdini'),
+      tags: t('Vellum · VEX · Animación procedural', 'Vellum · VEX · Procedural animation'),
+      context: t('Corto de animación experimental · proyecto individual', 'Experimental animated short · solo project'),
+      role: t('Todo el corto: personaje, sistema de animación, simulación, render, motion graphics, edición y sonido', 'The whole film: character, animation system, simulation, rendering, motion graphics, editing and sound'),
+      software: 'Houdini · Maya · ZBrush · Substance Painter · After Effects · Premiere',
+      disciplines: t('Vellum, VEX, animación procedural', 'Vellum, VEX, procedural animation'),
+      lede: t('Un cerebro con ojos llega a casa, se sienta frente a la tele y sube la dopamina con el mando hasta que se derrite. No hay ni un fotograma animado a mano: todo el movimiento sale de un sistema procedural en Houdini.',
+        'A brain with eyes comes home, sits down in front of the TV and turns the dopamine up with the remote until it melts. Not a single frame is hand-animated: all the motion comes from a procedural system in Houdini.'),
+      ar: '1920/804', final: 'brainrot-final', mode: 'preview', dur: '1:34',
+      finalLabel: t('Corto completo con sonido', 'Full film with sound'),
+      body: [
+        t('El personaje es mío de principio a fin: lo diseñé, lo modelé y lo texturicé. Es un cerebro gelatinoso con dos ojos enormes que camina sobre patas como tentáculos.',
+          'The character is mine from start to finish: I designed, modeled and textured it. It’s a jelly-like brain with two huge eyes that walks on tentacle legs.'),
+        t('Para no animar nada a mano monté un <strong>sistema procedural en Houdini</strong>, a partir de un setup de patas de CGWiki: dibujo un <strong>path</strong> por donde tiene que ir el personaje, genero unos puntos que lo recorren con <strong>VEX</strong>, los convierto en líneas y las simulo con <strong>Vellum</strong> para que se muevan como tentáculos. Después esas líneas se convierten en el mesh de las patas.',
+          'So that nothing had to be hand-animated I built a <strong>procedural system in Houdini</strong>, starting from a CGWiki leg setup: I draw a <strong>path</strong> for the character to follow, generate points that walk along it with <strong>VEX</strong>, turn them into lines and simulate them with <strong>Vellum</strong> so they move like tentacles. Those lines are then turned into the leg mesh.'),
+        t('Encima va el cerebro, pegado a las patas y simulado también con <strong>Vellum</strong> como un cuerpo blando, así que tiembla y se bambolea siguiéndolas. Para el final, la misma simulación hace que el cerebro se <strong>derrita</strong> sobre el sofá.',
+          'The brain sits on top, attached to the legs and also simulated with <strong>Vellum</strong> as a softbody, so it wobbles and jiggles as it follows them. For the ending, the same simulation makes the brain <strong>melt</strong> into the couch.'),
+        t('Todo lo que sale en la pantalla de la tele también es mío, y lo enseño más abajo.',
+          'Everything on the TV screen is mine too, and I show it further down.'),
+      ],
+      did: [
+        [t('Personaje', 'Character'), t('Diseño, modelado y texturizado del cerebro con ojos.', 'Design, modeling and texturing of the brain with eyes.')],
+        [t('Patas', 'Legs'), t('Puntos que recorren un path con VEX, convertidos en líneas y simulados con Vellum.', 'Points walking a path with VEX, turned into lines and simulated with Vellum.')],
+        [t('Cuerpo', 'Body'), t('Cerebro blando con Vellum que sigue a las patas y se derrite al final.', 'Softbody Vellum brain that follows the legs and melts at the end.')],
+        [t('Tele', 'TV'), t('Vídeos editados, menú retro y animación ASCII en After Effects.', 'Edited videos, retro menu and ASCII animation in After Effects.')],
+        [t('Montaje', 'Edit'), t('Edición y diseño de sonido del corto completo en Premiere.', 'Editing and sound design of the whole film in Premiere.')],
+      ],
+      process: [
+        [t('El sistema de patas', 'The leg system'), t('En Houdini: el path, los puntos que lo recorren y las patas simuladas con Vellum.', 'In Houdini: the path, the points walking it and the Vellum-simulated legs.'), 'brainrot-legs'],
+        [t('Caminando', 'Walking'), t('Flipbook del personaje recorriendo el túnel y entrando en la habitación.', 'Flipbook of the character walking down the tunnel and into the room.'), 'brainrot-walk'],
+        [t('Derretirse', 'Melting'), t('Prueba de la simulación Vellum del cerebro derritiéndose en el sofá.', 'Test of the Vellum sim of the brain melting into the couch.'), 'brainrot-melt'],
+      ],
+      tv: {
+        title: t('Lo que sale en la tele', 'What’s on the TV'),
+        note: t('La tele es la mente del personaje. Todo lo que aparece en ella lo hice yo en After Effects.', 'The TV is the character’s mind. Everything that appears on it I made in After Effects.'),
+        items: [
+          ['brainrot-bobross', 'Bob Ross', t('Edité un vídeo de Bob Ross para que el cuadro que pinta sea el propio personaje, y le añadí un filtro de tele de tubo.', 'I edited a Bob Ross video so the painting he’s working on is the character itself, and added a CRT TV filter.'), '2048/858'],
+          ['brainrot-menu', t('Menú retro', 'Retro menu'), t('Interfaz de ordenador antiguo diseñada y animada por mí, con el cerebro girando en ASCII.', 'An old-computer interface I designed and animated, with the brain spinning in ASCII.'), '2048/858'],
+          ['brainrot-boot', t('Encendido', 'Boot screen'), t('Lo que sale al encender la tele: un escáner de una cabeza humana por capas, del Visible Human Project, convertido en ASCII con un efecto propio.', 'What appears when the TV turns on: a slice-by-slice scan of a human head from the Visible Human Project, turned into ASCII with my own effect.'), '2048/858'],
+          ['brainrot-dopamine', t('Dopamina', 'Dopamine'), t('Los ajustes de «estimulación rápida de dopamina» que llevan al cerebro a derretirse.', 'The “fast dopamine stimulation” settings that push the brain to melt.'), '2048/858'],
+        ],
+      },
+    },
   ];
 }
 
@@ -146,7 +191,7 @@ const ramenCard = () => ({
   what: t('Corto de animación candidato a los Goya. Lead FX Artist', 'Goya-candidate animated short. Lead FX Artist'),
   tags: t('Pyro estilizado · Flip · Vellum', 'Stylized Pyro · Flip · Vellum'),
 });
-const order = () => { const p = projects(); return [p[0], p[1], ramenCard(), p[2], p[3]]; };
+const order = () => { const p = projects(); return [p[0], p[1], p[2], p[3], ramenCard(), p[4]]; };
 
 /* ------------------------------------------------------------------ */
 /* RUTAS                                                               */
@@ -391,8 +436,8 @@ ${nav(d, '', 'index.html')}
         ['Flip', t('Líquidos: agua que reacciona a un personaje, espuma o una olla que se desborda.', 'Liquids: water reacting to a character, foam, a pot boiling over.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two']]],
         ['RBD', t('Destrucción por materiales, con constraints y fuerzas para dirigir cómo se rompe cada pieza.', 'Material-based destruction, with constraints and forces to direct how every piece breaks.'), [['UFO', 'ufo']]],
         ['POP', t('Sistemas de partículas: nieve, chispas, burbujas, tornados y ondas de choque.', 'Particle systems: snow, sparks, bubbles, tornadoes and shockwaves.'), [['Snow Integration', 'snow-integration'], ['UFO', 'ufo']]],
-        ['Vellum', t('Tela y softbodies: la capa de Batman o los fideos de un cuenco de ramen.', 'Cloth and softbodies: Batman’s cape or the noodles in a bowl of ramen.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two']]],
-        [t('Comp y edición', 'Comp & editing'), t('Comp en Nuke para cerrar mis planos. Edición y sonido en Premiere, After Effects y DaVinci Resolve.', 'Comp in Nuke to finish my shots. Editing and sound in Premiere, After Effects and DaVinci Resolve.'), [['Reel 2026', '#reel']]],
+        ['Vellum', t('Tela y softbodies: la capa de Batman o los fideos de un cuenco de ramen.', 'Cloth and softbodies: Batman’s cape or the noodles in a bowl of ramen.'), [['The Batman', 'the-batman'], ['Ramen for Two', 'ramen-for-two'], ['Brain Rot', 'brain-rot']]],
+        [t('Comp y edición', 'Comp & editing'), t('Comp en Nuke para cerrar mis planos. Edición y sonido en Premiere, After Effects y DaVinci Resolve.', 'Comp in Nuke to finish my shots. Editing and sound in Premiere, After Effects and DaVinci Resolve.'), [['Reel 2026', '#reel'], ['Brain Rot', 'brain-rot']]],
       ].map(([h, tx, w], i) => `<article class="spot rv${i % 3 ? ' rv-d' + (i % 3) : ''}">
         <div><h3>${h}</h3><p>${tx}</p></div>
         <div class="where">${w.map(([n, s]) => `<a href="${s.startsWith('#') ? s : r + 'proyectos/' + s + '.html'}">${n}</a>`).join('')}</div>
@@ -488,8 +533,8 @@ ${nav(d, 'work', page)}
 
 <section class="p-main" aria-label="${t('Plano final', 'Final shot')}">
   <div class="wrap">
-    <div class="player rv" data-player data-mode="ambient" data-src="${a}media/${p.final}.mp4" data-poster="${a}img/${p.key}.jpg" style="--ar:${p.ar}"></div>
-    <div class="caption mono"><span>${t('Plano final con sonido', 'Final shot with sound')} · ${p.dur}</span><span>${p.disciplines}</span></div>
+    <div class="player rv" data-player data-mode="${p.mode || 'ambient'}"${p.mode === 'preview' ? ` data-label="${t('Ver el corto con sonido', 'Watch the film with sound')}"` : ''} data-src="${a}media/${p.final}.mp4" data-poster="${a}img/${p.key}.jpg" style="--ar:${p.ar}"></div>
+    <div class="caption mono"><span>${p.finalLabel || t('Plano final con sonido', 'Final shot with sound')} · ${p.dur}</span><span>${p.disciplines}</span></div>
   </div>
 </section>
 
@@ -518,12 +563,25 @@ ${p.compare ? `<section class="p-block" aria-labelledby="cmp-title">
   </div>
 </section>` : ''}
 
-<section class="p-block" aria-labelledby="bd-title">
+${p.breakdown ? `<section class="p-block" aria-labelledby="bd-title">
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="bd-title">Breakdown</h2><p class="rv rv-d1 ash">${p.breakdown.note}</p></div>
     <div class="player rv" data-player data-mode="ambient" data-sound="none" data-src="${a}media/${p.breakdown.src}.mp4" data-poster="${a}img/${p.breakdown.src}.jpg" style="aspect-ratio:16/9"></div>
   </div>
-</section>
+</section>` : ''}
+
+${p.tv ? `<section class="p-block" aria-labelledby="tv-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="tv-title">${p.tv.title}</h2><p class="rv rv-d1 ash">${p.tv.note}</p></div>
+    <div class="clips">
+      ${p.tv.items.map(([f, h, tx, ar], i) => `<div class="clip rv${i % 2 ? ' rv-d1' : ''}">
+        <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/${f}.mp4" data-poster="${a}img/${f}.jpg" style="--ar:${ar}"></div>
+        <h3>${h}</h3>
+        <p>${tx}</p>
+      </div>`).join('\n      ')}
+    </div>
+  </div>
+</section>` : ''}
 
 ${processBlock(p.process, a)}
 ${nextBlock(p.slug, d)}
