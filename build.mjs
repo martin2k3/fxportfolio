@@ -218,7 +218,17 @@ const ramenCard = () => ({
   what: t('Corto de animación candidato a los Goya. Lead FX Artist', 'Goya-candidate animated short. Lead FX Artist'),
   tags: t('Pyro estilizado · Flip · Vellum', 'Stylized Pyro · Flip · Vellum'),
 });
-const order = () => { const p = projects(); return [p[0], p[1], p[2], p[3], ramenCard(), p[4]]; };
+const zorboCard = () => ({
+  slug: 'zorbos-repairs', key: 'zorbo', title: 'Zorbo’s Repairs', year: '2026',
+  what: t('Videojuego cooperativo en desarrollo. Diseño, arte y programación', 'Co-op video game in development. Design, art and programming'),
+  tags: 'Game design · Godot · Maya',
+});
+const nodalCard = () => ({
+  slug: 'nodal', key: 'nodal', title: 'NODAL', year: '2026',
+  what: t('Director creativo de una agencia de webs', 'Creative director at a web agency'),
+  tags: t('Diseño web · Dirección de arte · Motion', 'Web design · Art direction · Motion'),
+});
+const order = () => { const p = projects(); return [p[0], p[1], p[2], p[3], ramenCard(), p[4], zorboCard(), nodalCard()]; };
 
 /* ------------------------------------------------------------------ */
 /* RUTAS                                                               */
@@ -345,7 +355,7 @@ const shotModal = () => `<div class="modal" id="shot-modal" aria-hidden="true" r
   <div class="modal-box">
     <button class="modal-close" data-close>${t('Cerrar', 'Close')} <i>✕</i></button>
     <video class="shot-video" controls playsinline loop preload="none"></video>
-    <p class="shot-title mono"></p>
+    <div class="shot-info"><p class="shot-title"></p><p class="shot-desc"><span class="mono">${t('Lo que hice', 'What I did')}</span> <span class="d"></span></p></div>
   </div>
 </div>`;
 
@@ -448,7 +458,9 @@ ${nav(d, '', 'index.html')}
     ${[
       [t('Planos de FX', 'FX shots'), t('Máster de FX · Double Jump Academy', 'FX Masters · Double Jump Academy'), ALL.slice(0, 4)],
       [t('Cortometraje de animación', 'Animated short film'), t('Lead FX · Candidato a los Goya', 'Lead FX · Goya Awards candidate'), ALL.slice(4, 5)],
-      [t('Animación experimental', 'Experimental animation'), t('Proyecto personal · Houdini procedural', 'Personal project · Procedural Houdini'), ALL.slice(5)],
+      [t('Animación experimental', 'Experimental animation'), t('Proyecto personal · Houdini procedural', 'Personal project · Procedural Houdini'), ALL.slice(5, 6)],
+      [t('Videojuego', 'Video game'), t('Proyecto personal · en desarrollo', 'Personal project · in development'), ALL.slice(6, 7)],
+      [t('Diseño web', 'Web design'), t('Director creativo · NODAL', 'Creative director · NODAL'), ALL.slice(7)],
     ].map(([h, sub, list], gi) => `<div class="work-group">
       <div class="work-group-head rv"><h3>${h}</h3><span class="sub">${sub}</span></div>
       <ul class="work-list">
@@ -676,12 +688,12 @@ function ramenPage() {
   const d = L === 'es' ? 1 : 2, a = A(d);
   const page = 'proyectos/ramen-for-two.html';
   const shots = [
-    ['underwater', t('Bajo el agua', 'Underwater'), t('Burbujas: humo con Pyro que arrastra partículas.', 'Bubbles: Pyro smoke driving particles.')],
-    ['stove', t('El fogón', 'The stove'), t('Llama de gas estilizada con Pyro.', 'Stylized Pyro gas flame.')],
-    ['pot', t('La olla', 'The pot'), t('Pyro, espuma y agua que se desborda con Flip.', 'Pyro, plus FLIP foam and water boiling over.')],
-    ['pan', t('La sartén', 'The pan'), t('Llamarada con Pyro al prender la sartén.', 'Pyro flare-up as the pan catches fire.')],
-    ['fire', t('El incendio', 'The fire'), t('Fuego acuarela que llena el plano.', 'Watercolor fire filling the frame.')],
-    ['bowl', t('El bol de ramen', 'The ramen bowl'), t('Fideos con Vellum, caldo, vapor y velas.', 'Vellum noodles, broth, steam and candles.')],
+    ['underwater', t('Bajo el agua', 'Underwater'), t('Burbujas: humo con Pyro que arrastra partículas.', 'Bubbles: Pyro smoke driving particles.'), t('Burbujas estilizadas: simulación de humo con Pyro y partículas advectadas que hacen de burbujas.', 'Stylized bubbles: a Pyro smoke sim with advected particles acting as bubbles.')],
+    ['stove', t('El fogón', 'The stove'), t('Llama de gas estilizada con Pyro.', 'Stylized Pyro gas flame.'), t('Pyro estilizado: todas las simulaciones, el lookdev y el pipeline de comp.', 'Stylized Pyro: all simulations, lookdev and comp pipeline.')],
+    ['pot', t('La olla', 'The pot'), t('Pyro, espuma y agua que se desborda con Flip.', 'Pyro, plus FLIP foam and water boiling over.'), t('Todos los FX: Pyro estilizado, espuma con Flip, agua que se desborda con Flip y burbujas procedurales.', 'All FX: stylized Pyro, FLIP foam, FLIP water boiling over and procedural bubbles.')],
+    ['pan', t('La sartén', 'The pan'), t('Llamarada con Pyro al prender la sartén.', 'Pyro flare-up as the pan catches fire.'), t('Pyro estilizado: todas las simulaciones, el lookdev y el pipeline de comp.', 'Stylized Pyro: all simulations, lookdev and comp pipeline.')],
+    ['fire', t('El incendio', 'The fire'), t('Fuego acuarela que llena el plano.', 'Watercolor fire filling the frame.'), t('Pyro estilizado tipo acuarela: todas las simulaciones, el lookdev y el pipeline de comp.', 'Watercolor-style Pyro: all simulations, lookdev and comp pipeline.')],
+    ['bowl', t('El bol de ramen', 'The ramen bowl'), t('Fideos con Vellum, caldo, vapor y velas.', 'Vellum noodles, broth, steam and candles.'), t('Todos los FX: llama de vela y vapor con Pyro, fideos con Vellum softbody y simulación de fluidos del caldo.', 'All FX: Pyro candle flame and steam, Vellum softbody noodles and fluid sim for the broth.')],
   ];
   const W = [
     ['win', t('Candidata a mejor cortometraje de animación', 'Best Animated Short Film candidate'), t('Premios Goya', 'Goya Awards')],
@@ -732,7 +744,7 @@ ${nav(d, 'work', page)}
         <li class="rv"><span class="t">Flip</span><p>${t('Espuma y agua que se desborda en la olla.', 'Foam and water boiling over in the pot.')}</p></li>
         <li class="rv"><span class="t">Vellum</span><p>${t('Los fideos del ramen, como softbody.', 'The ramen noodles, as softbody.')}</p></li>
         <li class="rv"><span class="t">POP</span><p>${t('Burbujas bajo el agua.', 'Underwater bubbles.')}</p></li>
-        <li class="rv"><span class="t">${t('Más', 'Also')}</span><p>${t('Modelado, texturas, comp y edición.', 'Modeling, texturing, comp and editing.')}</p></li>
+        <li class="rv"><span class="t">${t('Más', 'Also')}</span><p>${t('Modelado y texturas de la cocina de gas, comp y edición.', 'Modeling and texturing of the gas stove, comp and editing.')}</p></li>
       </ul>
     </div>
   </div>
@@ -742,7 +754,7 @@ ${nav(d, 'work', page)}
   <div class="wrap">
     <div class="work-head"><h2 class="rv" id="fx-title">${t('Mis planos', 'My shots')}</h2><p class="rv rv-d1 ash">${t('Toca un plano para verlo en grande.', 'Tap a shot to watch it big.')}</p></div>
     <ul class="shot-grid">
-      ${shots.map(([f, h, de], i) => `<li class="rv${i % 3 ? ' rv-d' + (i % 3) : ''}"><button class="shot-card" data-open-shot data-src="${a}media/ramen-shots/${f}.mp4" data-src-sm="${a}media/ramen-shots/${f}-sm.mp4" data-title="${h}">
+      ${shots.map(([f, h, de, full], i) => `<li class="rv${i % 3 ? ' rv-d' + (i % 3) : ''}"><button class="shot-card" data-open-shot data-src="${a}media/ramen-shots/${f}.mp4" data-src-sm="${a}media/ramen-shots/${f}-sm.mp4" data-title="${h}" data-desc="${full}">
         <span class="shot-thumb"><img src="${a}media/ramen-shots/${f}.jpg" alt="" width="960" height="406" loading="lazy"><span class="shot-play" aria-hidden="true">${ICO.play}</span></span>
         <span class="shot-txt"><b>${h}</b><span>${de}</span></span>
       </button></li>`).join('\n      ')}
@@ -754,28 +766,33 @@ ${nav(d, 'work', page)}
   <div class="wrap p-block-grid">
     <div><h2 class="rv" id="look-title">${t('Fuego estilizado', 'Stylized fire')}</h2><p class="kicker rv rv-d1">Houdini · Maya · Nuke</p></div>
     <div class="prose">
-      <p class="rv">${t('El corto es pictórico, así que el fuego tenía que parecer <strong>acuarela</strong>. Lo simulé con Pyro en Houdini, lo rendericé en Maya y lo convertí en acuarela en comp con Nuke. Un mismo setup para todos los planos.',
-        'The film is painterly, so the fire had to look like <strong>watercolor</strong>. I simulated it with Pyro in Houdini, rendered it in Maya and turned it into watercolor in comp with Nuke. One setup for every shot.')}</p>
+      <p class="rv">${t('El corto alterna dos looks: el presente, más realista, y los recuerdos, pintados en <strong>acuarela</strong>. El fuego tenía que funcionar en los dos. Lo simulé con Pyro en Houdini, lo rendericé en Maya y le di cada look en comp con Nuke.',
+        'The film switches between two looks: the present, more realistic, and the memories, painted in <strong>watercolor</strong>. The fire had to work in both. I simulated it with Pyro in Houdini, rendered it in Maya and gave it each look in comp with Nuke.')}</p>
     </div>
   </div>
   <div class="wrap look-media">
-    <figure class="rv">
-      <div class="player" data-player data-mode="ambient" data-src="${a}media/ramen-fire.mp4" data-poster="${a}img/ramen.jpg" style="--ar:1920/804"></div>
-      <figcaption>${t('En la cocina el fuego es realista. Cuando se descontrola, se vuelve acuarela.', 'In the kitchen the fire is realistic. When it gets out of control, it turns into watercolor.')}</figcaption>
-    </figure>
+    <div class="rv"><div class="player" data-player data-mode="ambient" data-src="${a}media/ramen-fire.mp4" data-poster="${a}img/ramen.jpg" style="--ar:1920/804"></div></div>
     <figure class="rv look-cmp">
       <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/process/ramen-fire-lookdev.mp4" data-poster="${a}media/process/ramen-fire-lookdev.jpg" style="aspect-ratio:16/9"></div>
-      <span class="cmp-tag l">${t('Comp en Nuke', 'Nuke comp')}</span><span class="cmp-tag r">${t('Render de Maya', 'Maya render')}</span>
-      <figcaption>${t('La misma simulación: a la derecha, tal cual sale del render; a la izquierda, después de la comp.', 'The same simulation: on the right, straight out of the render; on the left, after comp.')}</figcaption>
+      <span class="cmp-tag l">${t('Comp acuarela', 'Watercolor comp')}</span><span class="cmp-tag r">${t('Render de Maya', 'Maya render')}</span>
     </figure>
+    <details class="more rv">
+      <summary><span>${t('Ver el proceso', 'See the process')}</span><i aria-hidden="true">+</i></summary>
+      <div class="more-body">
+        <figure><div class="more-pair"><img src="${a}img/ramen-fire/p11_1.jpg" alt="${t('El mismo fuego con comp de acuarela y sin comp', 'The same fire with watercolor comp and without comp')}" loading="lazy"><img src="${a}img/ramen-fire/p11_2.jpg" alt="${t('El fuego con la comp realista', 'The fire with the realistic comp')}" loading="lazy"></div>
+          <figcaption>${t('Una misma simulación y tres acabados: comp acuarela, sin comp y comp realista.', 'One simulation, three finishes: watercolor comp, no comp and realistic comp.')}</figcaption></figure>
+        <figure><img src="${a}img/ramen-fire/p16_1.jpg" alt="${t('Red de nodos de Houdini con una salida por plano', 'Houdini node network with one output per shot')}" loading="lazy">
+          <figcaption>${t('En Houdini, una salida por plano con sus capas de render, para que todos los planos compartan el mismo setup.', 'In Houdini, one output per shot with its render layers, so every shot shares the same setup.')}</figcaption></figure>
+      </div>
+    </details>
   </div>
 </section>
 
 <section class="p-block" aria-labelledby="props-title">
   <div class="wrap">
-    <div class="work-head"><h2 class="rv" id="props-title">${t('Modelado y texturas', 'Modeling & texturing')}</h2><p class="rv rv-d1 ash">${t('También modelé y texturicé parte de la cocina.', 'I also modeled and textured part of the kitchen.')}</p></div>
+    <div class="work-head"><h2 class="rv" id="props-title">${t('La cocina de gas', 'The gas stove')}</h2><p class="rv rv-d1 ash">${t('Un asset de principio a fin: modelado, topología, UVs y texturas.', 'One asset from start to finish: modeling, topology, UVs and textures.')}</p></div>
     <ul class="props">
-      ${[['stove', t('Cocina de gas', 'Gas stove')], ['microwave', t('Microondas', 'Microwave')], ['salt', t('Salero', 'Salt jar')], ['spatula', t('Espátula', 'Spatula')]].map(([f, c], i) => `<li class="rv${i ? ' rv-d' + Math.min(i, 3) : ''}"><img src="${a}img/ramen-props/${f}.jpg" alt="${c}" loading="lazy"><span>${c}</span></li>`).join('\n      ')}
+      ${[['modelo', t('Modelado', 'Modeling')], ['topologia', t('Topología', 'Topology')], ['uvs', 'UVs'], ['texturas', t('Texturas', 'Textures')]].map(([f, c], i) => `<li class="rv${i ? ' rv-d' + Math.min(i, 3) : ''}"><img src="${a}img/ramen-stove/${f}.jpg" alt="${t('Cocina de gas', 'Gas stove')}: ${c}" loading="lazy"><span>${c}</span></li>`).join('\n      ')}
     </ul>
   </div>
 </section>
@@ -798,6 +815,144 @@ ${shotModal()}
 ${scripts(d)}`;
 }
 
+
+/* ------------------------------------------------------------------ */
+/* ZORBO'S REPAIRS                                                     */
+/* ------------------------------------------------------------------ */
+function zorboPage() {
+  const d = L === 'es' ? 1 : 2, a = A(d);
+  const page = 'proyectos/zorbos-repairs.html';
+  const loops = [
+    ['tower', t('La torre', 'The tower'), t('Dos aliens, uno encima del otro y una gabardina: así pasan por humanos.', 'Two aliens, one on top of the other, and a trench coat: that’s how they pass as human.')],
+    ['gun', t('La pistola antigravedad', 'The anti-gravity gun'), t('Las piezas grandes pesan. Entre varios se mueven mejor.', 'Big parts are heavy. They move better with a few of you.')],
+    ['road', t('La carretera', 'The road'), t('Cuanto más cargas, más lento vas. Y los coches no frenan.', 'The more you carry, the slower you go. And cars don’t brake.')],
+  ];
+  return `${head({ depth: d, page, og: 'zorbo', title: t('Zorbo’s Repairs · Martín Cid', 'Zorbo’s Repairs · Martín Cid'),
+    desc: t('Zorbo’s Repairs, videojuego cooperativo en desarrollo de Martín Cid: diseño de juego, modelado, rig, animación y teaser.', 'Zorbo’s Repairs, a co-op video game in development by Martín Cid: game design, modeling, rigging, animation and teaser.') })}
+<body>
+${nav(d, 'work', page)}
+<main id="main">
+<section class="p-hero">
+  <div class="wrap">
+    <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>Zorbo’s Repairs</span></p>
+    <h1 class="p-title" data-split>Zorbo’s Repairs</h1>
+    <div class="p-sub">
+      <p class="lede rv">${t('Un juego cooperativo de aliens torpes que reparan naves estrelladas en la Tierra, disfrazados de humanos. Lo estoy desarrollando yo: el diseño, el arte y el juego.',
+        'A co-op game about clumsy aliens who repair crashed ships on Earth, disguised as humans. I’m developing it myself: the design, the art and the game.')}</p>
+      <div class="rv rv-d1">${specsBlock([[t('Tipo', 'Type'), t('Videojuego · proyecto personal', 'Video game · personal project')], [t('Estado', 'Status'), t('En desarrollo', 'In development')], [t('Jugadores', 'Players'), t('1 a 6, cooperativo', '1 to 6, co-op')], ['Software', 'Godot · Maya · ZBrush · Substance · Premiere']])}</div>
+    </div>
+  </div>
+</section>
+
+<section class="p-main" aria-label="Teaser">
+  <div class="wrap">
+    <div class="player rv" data-player data-mode="preview" data-label="${t('Ver teaser', 'Watch teaser')}" data-src="${a}media/zorbo/teaser.mp4" data-src-sm="${a}media/zorbo/teaser-sm.mp4" data-poster="${a}img/zorbo-teaser.jpg" style="aspect-ratio:16/9"></div>
+    <div class="caption mono"><span>Teaser · 0:47</span><span>${t('Capturado dentro del juego', 'Captured in-game')}</span></div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="role-title">
+  <div class="wrap p-block-grid">
+    <div><h2 class="rv" id="role-title">${t('Qué hago', 'What I do')}</h2><p class="kicker rv rv-d1">${t('Todo el juego', 'The whole game')}</p></div>
+    <div class="prose">
+      <p class="rv">${t('Es un juego de física torpe y caos cooperativo: cargar piezas entre varios, no llamar la atención y despegar antes de que os descubran.',
+        'It’s a game of clumsy physics and co-op chaos: carry parts together, don’t draw attention and take off before you get caught.')}</p>
+      <ul class="did">
+        <li class="rv"><span class="t">${t('Diseño', 'Design')}</span><p>${t('La idea, las mecánicas, los niveles y el documento de diseño.', 'The concept, mechanics, levels and the design document.')}</p></li>
+        <li class="rv"><span class="t">${t('Personajes', 'Characters')}</span><p>${t('El alien y los humanos: esculpido, modelado, rig y animación en Maya.', 'The alien and the humans: sculpting, modeling, rigging and animation in Maya.')}</p></li>
+        <li class="rv"><span class="t">${t('Mundo', 'World')}</span><p>${t('Naves, props y escenario, con su dirección visual.', 'Ships, props and set, with their visual direction.')}</p></li>
+        <li class="rv"><span class="t">${t('Código', 'Code')}</span><p>${t('Programado en Godot con ayuda de Claude.', 'Programmed in Godot with help from Claude.')}</p></li>
+        <li class="rv"><span class="t">Teaser</span><p>${t('Grabación en el juego, montaje y sonido.', 'In-game capture, editing and sound.')}</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="play-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="play-title">${t('Cómo se juega', 'How it plays')}</h2></div>
+    <ul class="loops">
+      ${loops.map(([f, h, tx], i) => `<li class="rv${i ? ' rv-d' + i : ''}"><div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/zorbo/${f}.mp4" data-poster="${a}img/zorbo/${f}.jpg" style="aspect-ratio:16/9"></div><h3>${h}</h3><p>${tx}</p></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>
+
+${nextBlock('zorbos-repairs', d)}
+</main>
+${footer(d)}
+${scripts(d)}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* NODAL · DISEÑO WEB                                                  */
+/* ------------------------------------------------------------------ */
+function nodalPage() {
+  const d = L === 'es' ? 1 : 2, a = A(d);
+  const page = 'proyectos/nodal.html';
+  const web = 'https://nodalagency.es/';
+  return `${head({ depth: d, page, og: 'nodal', title: t('NODAL · Martín Cid, director creativo', 'NODAL · Martín Cid, creative director'),
+    desc: t('Martín Cid es director creativo de NODAL, una agencia de webs, apps y automatizaciones: identidad, dirección de arte, la web de la agencia y su mascota.', 'Martín Cid is creative director at NODAL, a web, app and automation agency: identity, art direction, the agency website and its mascot.') })}
+<body>
+${nav(d, 'work', page)}
+<main id="main">
+<section class="p-hero">
+  <div class="wrap">
+    <p class="crumbs mono"><a href="${R(d)}index.html#proyectos">${t('Proyectos', 'Projects')}</a><span>/</span><span>NODAL</span></p>
+    <h1 class="p-title" data-split>NODAL</h1>
+    <div class="p-sub">
+      <p class="lede rv">${t('Soy director creativo de NODAL, una agencia de webs, apps y automatizaciones. Llevo la parte visual de cada proyecto: la identidad, la dirección de arte y el movimiento.',
+        'I’m creative director at NODAL, a web, app and automation agency. I lead the visual side of every project: identity, art direction and motion.')}</p>
+      <div class="rv rv-d1">${specsBlock([[t('Rol', 'Role'), t('Director creativo', 'Creative director')], [t('Año', 'Year'), '2026'], [t('Qué hago', 'What I do'), t('Diseño web, dirección de arte, motion', 'Web design, art direction, motion')], ['Web', '<a href="' + web + '" target="_blank" rel="noopener">nodalagency.es ↗</a>']])}</div>
+    </div>
+  </div>
+</section>
+
+<section class="p-main" aria-label="${t('La portada de NODAL', 'The NODAL homepage')}">
+  <div class="wrap">
+    <div class="browser rv">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>nodalagency.es</span></div>
+      <div class="player" data-player data-mode="ambient" data-sound="none" data-src="${a}media/nodal/landing.mp4" data-src-sm="${a}media/nodal/landing-sm.mp4" data-poster="${a}img/nodal/landing.jpg" style="aspect-ratio:16/9"></div>
+    </div>
+    <div class="visit rv"><a class="btn btn-solid" href="${web}" target="_blank" rel="noopener">${t('Visitar la web', 'Visit the site')} <span class="arrow">${arrow}</span></a></div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="mascot-title">
+  <div class="wrap p-block-grid">
+    <div><h2 class="rv" id="mascot-title">${t('La mascota', 'The mascot')}</h2><p class="kicker rv rv-d1">${t('Del papel a la web', 'From paper to the web')}</p></div>
+    <div class="prose">
+      <p class="rv">${t('La portada la diseñé yo, y su protagonista es la mascota de la agencia. Nació de un <strong>dibujo mío</strong>: lo pasé a digital y lo animé y programé con ayuda de IA para darle personalidad.',
+        'I designed the homepage, and its star is the agency mascot. It started as <strong>one of my drawings</strong>: I took it digital, then animated and coded it with AI help to give it a personality.')}</p>
+      <ul class="did">
+        <li class="rv"><span class="t">${t('Sola', 'Idle')}</span><p>${t('Flota, gira las antenas y parpadea.', 'It floats, spins its antennae and blinks.')}</p></li>
+        <li class="rv"><span class="t">${t('Cursor', 'Cursor')}</span><p>${t('Se sorprende cuando lo mueves y lo sigue con la mirada.', 'It gets startled when you move it and follows it with its eye.')}</p></li>
+        <li class="rv"><span class="t">${t('Botón', 'Button')}</span><p>${t('Al pasar por «Contacta ya», la pupila se agranda: está atenta.', 'Hover “Contacta ya” and its pupil widens: it’s paying attention.')}</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="p-block" aria-labelledby="client-title">
+  <div class="wrap">
+    <div class="work-head"><h2 class="rv" id="client-title">${t('Para clientes', 'For clients')}</h2></div>
+    <article class="client rv">
+      <a class="client-img" href="${web}proyectos/maderauco/" target="_blank" rel="noopener"><img src="${a}img/nodal/maderauco.jpg" alt="${t('Portada de la web de MADERAUCO', 'MADERAUCO website homepage')}" width="1200" height="750" loading="lazy"></a>
+      <div>
+        <h3>MADERAUCO</h3>
+        <p class="ash">${t('Maderera de Talca, Chile · web en construcción', 'Timber company in Talca, Chile · site in progress')}</p>
+        <p>${t('Llevé la dirección de arte de su web y redibujé su logo en vectores. En la portada, un tronco gira hasta convertirse en un tablón con el nombre de la marca.',
+          'I led the art direction of their website and redrew their logo as vectors. On the homepage, a log turns into a plank carved with the brand name.')}</p>
+        <a class="btn" href="${web}proyectos/maderauco/" target="_blank" rel="noopener">${t('Ver en la web de NODAL', 'See it on the NODAL site')} <span class="arrow">${arrow}</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+${nextBlock('nodal', d)}
+</main>
+${footer(d)}
+${scripts(d)}`;
+}
 
 /* ------------------------------------------------------------------ */
 /* AVISO LEGAL, PRIVACIDAD Y COOKIES                                   */
@@ -858,6 +1013,8 @@ for (const lang of ['es', 'en']) {
   writeFileSync(base + 'index.html', indexAt(lang === 'es' ? 0 : 1));
   projects().forEach(p => writeFileSync(`${base}proyectos/${p.slug}.html`, projectPage(p)));
   writeFileSync(`${base}proyectos/ramen-for-two.html`, ramenPage());
+  writeFileSync(`${base}proyectos/zorbos-repairs.html`, zorboPage());
+  writeFileSync(`${base}proyectos/nodal.html`, nodalPage());
   writeFileSync(`${base}legal.html`, legalPage());
   [['about', 'sobre-mi.html'], ['contact', 'contacto.html']].forEach(([k, f]) => writeFileSync(base + f, screenPage(lang === 'es' ? 0 : 1, k)));
 }

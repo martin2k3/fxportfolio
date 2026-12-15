@@ -137,7 +137,7 @@ function pauseOthers(except) {
 const SMALL = matchMedia('(max-width: 800px)').matches;
 const pickSrc = src => SMALL && /\/(reel|brainrot-final|ramen-fxreel|ramen-fire)\.mp4$/.test(src) ? src.replace(/\.mp4$/, '-sm.mp4') : src;
 function buildPlayer(root) {
-  const src = pickSrc(root.dataset.src), poster = root.dataset.poster || '';
+  const src = SMALL && root.dataset.srcSm ? root.dataset.srcSm : pickSrc(root.dataset.src), poster = root.dataset.poster || '';
   const mode = root.dataset.mode || 'ambient'; // ambient | preview | click
   const label = root.dataset.label || (EN ? 'Play with sound' : 'Ver con sonido');
   const hasSound = root.dataset.sound !== 'none';
@@ -275,12 +275,13 @@ $$('[data-player]').forEach(buildPlayer);
 /* Planos de Ramen: cuadrícula que abre cada plano en grande */
 (function shotModal() {
   const m = $('#shot-modal'); if (!m) return;
-  const v = $('.shot-video', m), title = $('.shot-title', m);
+  const v = $('.shot-video', m), title = $('.shot-title', m), desc = $('.shot-desc .d', m);
   let lastFocus;
   const open = b => {
     lastFocus = b;
     v.src = SMALL && b.dataset.srcSm ? b.dataset.srcSm : b.dataset.src;
     title.textContent = b.dataset.title || '';
+    desc.textContent = b.dataset.desc || '';
     m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
     players.forEach(p => p.v.pause());
     v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
